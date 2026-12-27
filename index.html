@@ -4513,7 +4513,7 @@ html[data-theme] body .totop[hidden]{display:none}
 
 
 /* =====================================================================
-   WILDS — archivo de campo de la Comisión (calco de la vista previa
+   WILDS — HUD (calco de la vista previa
    aprobada vista-previa-diseno-world)
    Solo cambia la piel: mismos datos, ids y funciones. Por defecto la
    tormenta de la maqueta (oscuro); el botón de tema alterna a la
@@ -4728,7 +4728,7 @@ html[data-theme] body .viewtoggle{display:inline-flex;gap:7px}
 html[data-theme] body .fbadge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;margin-left:8px;padding:0 6px;border-radius:0;clip-path:var(--cut-sm);background:#e8a33d;color:#1d1503;font-family:var(--sans);font-size:.85rem;font-weight:700}
 html[data-theme] body .fbadge[hidden]{display:none}
 
-/* ---------- Filtros HUD de la Comisión ---------- */
+/* ---------- Filtros HUD ---------- */
 html[data-theme] body .controls{position:relative;padding:32px 32px 28px;margin-top:8px;background:var(--panel)}
 html[data-theme] body .controls .corner{display:none}
 html[data-theme] body .sheet-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 24px;background:none;border:0;padding:0}
@@ -5319,7 +5319,7 @@ html[data-theme] body .totop[hidden]{display:none}
   html[data-theme] body .hero-kicker{flex:1 1 auto;font-size:.76rem;letter-spacing:.12em;line-height:1.35;
     background:rgba(16,18,13,.62);padding:7px 10px;clip-path:var(--cut-sm)}
   html[data-theme] body .hero .stamp{display:none}
-  html[data-theme] body .hero .themebtn{width:42px;height:42px;min-height:42px;flex:none}
+  html[data-theme] body .hero .themebtn{width:42px;height:42px;min-height:42px;flex:none;margin-left:auto}
   html[data-theme] body .hero h1{font-size:3.05rem;margin-top:12px;line-height:.94}
   html[data-theme] body .hero-sub{margin-top:10px;font-size:.99rem;line-height:1.45;max-width:34ch;
     display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -5783,12 +5783,11 @@ html[data-theme] body .totop[hidden]{display:none}
       <div class="sign-shade" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-top">
-          <span class="hero-kicker">Comisión de Investigación · Tierras Prohibidas</span>
           <span class="stamp">Wilds</span>
           <button class="themebtn" id="themeBtn" type="button" aria-pressed="false" aria-label="Cambiar a la sabana de día" title="Sabana de día"><span id="themeIcon" aria-hidden="true">☀</span></button>
         </div>
         <h1>Monster Hunter <span class="db">Database</span></h1>
-        <p class="hero-sub">El archivo de campo de la Comisión, como en <b>Wilds</b>: <b>310 monstruos de 10 juegos</b>, cada uno con su dibujo en grande sobre su hábitat, su debilidad y su peligro de un vistazo, y el plan de caza pieza a pieza para cada versión. La tormenta se acerca: elige presa.</p>
+        <p class="hero-sub">Prepárate, cazador: la tormenta se acerca.</p>
         <div class="villages" aria-label="Regiones de Wilds">
           <span class="village"><span class="emblem" style="background:#e8a33d" aria-hidden="true"></span><span>Llanuras Azotadas por el Viento</span></span>
           <span class="village"><span class="emblem" style="background:#c65a35" aria-hidden="true"></span><span>Bosque Escarlata</span></span>
@@ -5796,7 +5795,6 @@ html[data-theme] body .totop[hidden]{display:none}
           <span class="village"><span class="emblem" style="background:#7fa3b8" aria-hidden="true"></span><span>Acantilados de Hielo</span></span>
           <span class="village"><span class="emblem" style="background:#b58ad9" aria-hidden="true"></span><span>Ruinas de Wyveria</span></span>
         </div>
-        <div class="stats" id="stats" aria-hidden="true"></div>
         <div class="search-row">
           <label class="search-box paper" for="q">
             <span class="pin red" aria-hidden="true"></span>
@@ -6777,15 +6775,6 @@ function initControls(){
     });
     render();
   });
-  var nBig = MONSTERS.filter(function(m){ return m.kind==="grande"; }).length;
-  var nVar = MONSTERS.filter(isVariant).length;
-  var nSmall = MONSTERS.filter(isSmall).length;
-  $("stats").innerHTML =
-    '<span class="stat"><b>'+MONSTERS.length+'</b> monstruos</span>' +
-    '<span class="stat"><b>'+nBig+'</b> grandes</span>' +
-    '<span class="stat"><b>'+nVar+'</b> variantes especiales</span>' +
-    '<span class="stat"><b>'+nSmall+'</b> pequeños</span>' +
-    '<span class="stat"><b>'+GAME_ORDER.length+'</b> juegos / expansiones</span>';
   initPanel();
   initReverse();
 }
@@ -10506,5 +10495,6 @@ render();
   }catch(e){}
 })();
 </script>
-<script data-goatcounter="https://monsterhunterdatabase.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+<script data-goatcounter="https://monsterhunterdatabase.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
 </html>
