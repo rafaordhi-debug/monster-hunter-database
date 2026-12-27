@@ -43,6 +43,7 @@
 <meta name="twitter:title" content="Monster Hunter Database">
 <meta name="twitter:description" content="310 monstruos de 10 juegos con plan de caza pieza a pieza para la versión que vayas a cazar. Proyecto fan no oficial.">
 <meta name="twitter:image" content="https://rafaordhi-debug.github.io/monster-hunter-database/assets/og-image.png">
+<link rel="preload" as="image" href="assets/hero.svg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Caveat:wght@600;700&family=Cinzel:wght@600;700;900&family=Rye&display=swap" rel="stylesheet">
@@ -3656,6 +3657,56 @@ html[data-theme] body .card .logbtn{white-space:normal}
   html[data-theme] body .card .logbtn{font-size:.78rem;padding:7px 1px;line-height:1.2}
   html[data-theme] body .plank-title{font-size:1.35rem;padding:11px 18px 9px}
 }
+/* ---------- Rendimiento (mismo tablón, menos repintado al hacer scroll) ----------
+   La madera del fondo pasa a una capa fija compuesta por la GPU: antes el
+   navegador repintaba sus 6 capas de gradientes (con vetas repetidas de
+   1px) en cada fotograma de scroll, y en tema claro además con
+   background-attachment:fixed, que en móvil repinta la pantalla entera.
+   Los carteles fuera de pantalla no se pintan ni se maquetan hasta que se
+   acercan (content-visibility), la sombra del cartel se aligera y deja de
+   animarse el filtro al pasar el ratón, la imagen del monstruo pierde su
+   drop-shadow anidado (la sombra de suelo pasa al fondo del marco) y el
+   velo de los diálogos deja de desenfocar lo que hay detrás. */
+html[data-theme] body{background:#2b180a}
+html[data-theme="light"] body{background:#75502a}
+html[data-theme] body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  transform:translate3d(0,0,0);
+  background:
+    radial-gradient(ellipse 90% 480px at 50% -60px,rgba(255,190,90,.34),transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 0%,transparent 55%,rgba(0,0,0,.55)),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.5) 0 3px,transparent 3px 178px),
+    repeating-linear-gradient(90deg,rgba(255,215,160,.05) 0 1px,transparent 1px 9px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 46px),
+    linear-gradient(180deg,#4a2d17,#38200f 42%,#2b180a);
+}
+html[data-theme="light"] body::before{
+  background:
+    radial-gradient(ellipse 90% 480px at 50% -60px,rgba(255,220,150,.55),transparent 70%),
+    repeating-linear-gradient(90deg,rgba(60,35,10,.45) 0 3px,transparent 3px 178px),
+    repeating-linear-gradient(90deg,rgba(255,235,190,.10) 0 1px,transparent 1px 9px),
+    repeating-linear-gradient(0deg,rgba(60,35,10,.12) 0 1px,transparent 1px 46px),
+    linear-gradient(180deg,#8a5f36,#75502a 42%,#654321);
+}
+html[data-theme] .card{
+  content-visibility:auto;contain-intrinsic-size:auto 720px;
+  filter:drop-shadow(0 14px 16px rgba(0,0,0,.55));
+  transition:transform .18s;
+}
+html[data-theme] .card:hover{filter:drop-shadow(0 20px 22px rgba(0,0,0,.65))}
+html[data-theme] .grid.list .card{contain-intrinsic-size:auto 380px}
+@media(max-width:820px){
+  html[data-theme] .card{contain-intrinsic-size:auto 760px}
+  html[data-theme] .grid.list .card{contain-intrinsic-size:auto 760px}
+}
+html[data-theme] .card .photo{
+  background:
+    radial-gradient(ellipse 62% 16% at 50% 86%,rgba(60,35,10,.45),transparent 70%),
+    radial-gradient(ellipse 80% 74% at 50% 60%,rgba(200,150,70,.4),transparent 72%),
+    linear-gradient(180deg,rgba(255,248,228,.5),rgba(190,150,90,.28));
+}
+html[data-theme] .card .photo img{filter:sepia(.22)}
+html[data-theme] dialog::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
 </style>
 </head>
 <body>
@@ -3663,7 +3714,7 @@ html[data-theme] body .card .logbtn{white-space:normal}
 
   <header class="hero">
     <div class="sign">
-      <img class="hero-bg" src="assets/hero.svg" alt="Arte oficial de Monster Hunter Wilds: Arkveld, el wyvern encadenado blanco, abalanzándose sobre una cazadora con su arma en una caverna">
+      <img class="hero-bg" src="assets/hero.svg" fetchpriority="high" decoding="async" alt="Arte oficial de Monster Hunter Wilds: Arkveld, el wyvern encadenado blanco, abalanzándose sobre una cazadora con su arma en una caverna">
       <div class="sign-shade" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-top">
@@ -4584,7 +4635,7 @@ function imgTag(m, eager){
   var badge = isVariant(m) ? '<span class="kindbadge">'+m.kind+'</span>' :
     (isSmall(m) ? '<span class="kindbadge">Pequeño</span>' : '');
   var alt = "Imagen de "+m.name;
-  return badge + '<img src="'+imgSrc(m)+'" alt="'+alt+'" '+(eager?'':'loading="lazy" ')+
+  return badge + '<img src="'+imgSrc(m)+'" alt="'+alt+'" '+(eager?'':'loading="lazy" fetchpriority="low" ')+
     'decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">' +
     '<span class="fallback" style="background:'+EL_COLOR[m.w1]+'" aria-hidden="true">'+m.name.charAt(0)+'</span>';
 }
@@ -4687,34 +4738,7 @@ function elChip(el, stars){
 function pips(d){ return "★".repeat(d) + '<span style="opacity:.35">'+"☆".repeat(5-d)+"</span>"; }
 
 var PAGE_SIZE = 24;
-function render(){
-  var list = filtered();
-  /* Si cambian los filtros, la tanda vuelve a empezar; si solo se pide
-     «Ver más», se conserva lo ya mostrado. El filtro siempre busca en los 310. */
-  var fk = [state.game,state.q,state.cls,state.weak,state.kind,state.sort,state.logFilter].join("|");
-  if(state._fk !== fk){ state._fk = fk; state.shown = PAGE_SIZE; }
-  if(!state.shown) state.shown = PAGE_SIZE;
-  var visible = list.slice(0, state.shown);
-  $("count").textContent = list.length + (list.length===1 ? " monstruo" : " monstruos") +
-    (visible.length < list.length ? " · mostrando " + visible.length : "");
-  var more = $("moreBtn");
-  if(more){
-    more.hidden = visible.length >= list.length;
-    more.textContent = "Ver más monstruos (" + (list.length - visible.length) + " restantes)";
-  }
-  var fb = $("filtersBadge");
-  if(fb){
-    var nActive = [state.game,state.cls,state.weak,state.kind,state.logFilter]
-      .filter(function(v){ return !!v; }).length;
-    fb.hidden = !nActive;
-    fb.textContent = nActive;
-  }
-  var grid = $("grid");
-  if(!list.length){
-    grid.innerHTML = '<div class="empty"><b>Sin rastro…</b>Ningún monstruo coincide con esos filtros. Prueba a quitar el juego o la categoría.</div>';
-    return;
-  }
-  grid.innerHTML = visible.map(function(m, vi){
+function cardHTML(m, vi){
     var idx = MONSTERS.indexOf(m);
     var game = gameFor(m);
     var version = versionFor(m, game);
@@ -4725,10 +4749,10 @@ function render(){
     var vOptions = versionsFor(m, game).map(function(o){
       return '<option value="'+o.id+'"'+(o.id===version ? ' selected' : '')+'>'+o.label+'</option>';
     }).join("");
-    return '<article class="card paper">' +
+  return '<article class="card paper">' +
       '<span class="pin'+(vi%3===1?' red':vi%3===2?' brass':'')+'" aria-hidden="true"></span>' +
       '<span class="wanted" aria-hidden="true">Se busca</span>' +
-      '<div class="photo'+(isSmall(m)?' small':'')+(SCENE_IMG[slug(m.name)]?' scene':'')+'"'+photoAttrs(m)+'>'+imgTag(m, vi < 24)+'</div>' +
+      '<div class="photo'+(isSmall(m)?' small':'')+(SCENE_IMG[slug(m.name)]?' scene':'')+'"'+photoAttrs(m)+'>'+imgTag(m, vi < 4)+'</div>' +
       '<div class="cardbody">' +
       '<div class="top">' +
         '<div><h2>'+m.name+'</h2><div class="cls">'+m.cls+(isVariant(m)?' · '+m.kind:isSmall(m)?' · Pequeño':'')+'</div></div>' +
@@ -4752,12 +4776,12 @@ function render(){
       '<div class="spot">Punto débil: <b>'+m.spot+'</b> · Estados útiles: <b>'+m.status+'</b></div>' +
       (isSmall(m)
         ? '<div class="weapon">Materiales: <b>'+smallLootLine(m)+'</b> · detalle en la ficha</div>'
-        : '<details class="plandetails"><summary data-role="plansummary">'+planSummary(m, game, version)+'</summary>' +
+        : '<details class="plandetails" data-idx="'+idx+'"><summary data-role="plansummary">'+planSummary(m, game, version)+'</summary>' +
           '<div class="planboxes">' +
-          '<div class="weapon" data-role="weapon">'+weaponLine(m, game, version)+'</div>' +
-          '<div class="weapon" data-role="armor">'+armorLine(m, game, version)+'</div>' +
-          '<div class="weapon" data-role="gear">'+gearLine(m, game, version)+'</div>' +
-          '<div class="weapon" data-role="defense">'+defenseLine(m, game, version)+'</div>' +
+          '<div class="weapon" data-role="weapon"></div>' +
+          '<div class="weapon" data-role="armor"></div>' +
+          '<div class="weapon" data-role="gear"></div>' +
+          '<div class="weapon" data-role="defense"></div>' +
           '</div></details>') +
       '<div class="logrow" role="group" aria-label="Registro de '+m.name+'">' +
         '<button class="logbtn fav" type="button" data-act="fav" data-idx="'+idx+'" aria-pressed="'+!!log.fav[m.name]+'">★ Favorito</button>' +
@@ -4768,22 +4792,7 @@ function render(){
       '<span class="guild-line" aria-hidden="true">Recompensa del gremio</span>' +
       '</div>' +
     '</article>';
-  }).join("");
-  grid.querySelectorAll(".go").forEach(function(b){
-    b.addEventListener("click", function(){ openDetail(MONSTERS[parseInt(b.dataset.idx,10)]); });
-  });
-  grid.querySelectorAll(".logbtn").forEach(function(b){
-    b.addEventListener("click", function(){
-      var m = MONSTERS[parseInt(b.dataset.idx,10)];
-      toggleLog(m, b.dataset.act);
-      if(state.logFilter){ render(); return; }
-      var row = b.closest(".logrow");
-      row.querySelectorAll(".logbtn").forEach(function(x){
-        var act = x.dataset.act;
-        x.setAttribute("aria-pressed", act==="fav" ? !!log.fav[m.name] : log.status[m.name]===act);
-      });
-    });
-  });
+}
   function refreshCard(card, m, game){
     var version = versionFor(m, game);
     var vsel = card.querySelector(".versionSelect");
@@ -4816,7 +4825,33 @@ function render(){
       t.classList.toggle("selected", t.dataset.game === game);
     });
   }
-  grid.querySelectorAll(".huntSelect").forEach(function(sel){
+function bindCards(grid, start){
+  /* Solo dentro de los carteles recién insertados: recortar la lista global
+     por número de tarjetas reenlazaría botones antiguos (hay 3 .logbtn por
+     cartel) y saltaría controles de los nuevos (los pequeños no tienen
+     .versionSelect ni .plandetails). */
+  function q(sel){
+    var out = [];
+    for(var i = start; i < grid.children.length; i++)
+      grid.children[i].querySelectorAll(sel).forEach(function(el){ out.push(el); });
+    return out;
+  }
+  q(".go").forEach(function(b){
+    b.addEventListener("click", function(){ openDetail(MONSTERS[parseInt(b.dataset.idx,10)]); });
+  });
+  q(".logbtn").forEach(function(b){
+    b.addEventListener("click", function(){
+      var m = MONSTERS[parseInt(b.dataset.idx,10)];
+      toggleLog(m, b.dataset.act);
+      if(state.logFilter){ render(); return; }
+      var row = b.closest(".logrow");
+      row.querySelectorAll(".logbtn").forEach(function(x){
+        var act = x.dataset.act;
+        x.setAttribute("aria-pressed", act==="fav" ? !!log.fav[m.name] : log.status[m.name]===act);
+      });
+    });
+  });
+  q(".huntSelect").forEach(function(sel){
     sel.addEventListener("change", function(){
       var m = MONSTERS[parseInt(sel.dataset.idx,10)];
       setHuntGame(m, sel.value);
@@ -4824,7 +4859,7 @@ function render(){
       refreshCard(sel.closest(".card"), m, sel.value);
     });
   });
-  grid.querySelectorAll(".versionSelect").forEach(function(sel){
+  q(".versionSelect").forEach(function(sel){
     sel.addEventListener("change", function(){
       var m = MONSTERS[parseInt(sel.dataset.idx,10)];
       var game = gameFor(m);
@@ -4832,6 +4867,63 @@ function render(){
       refreshCard(sel.closest(".card"), m, game);
     });
   });
+  q(".plandetails").forEach(function(d){
+    d.addEventListener("toggle", function(){
+      if(!d.open) return;
+      var w = d.querySelector('[data-role="weapon"]');
+      if(!w || w.innerHTML) return;
+      var m = MONSTERS[parseInt(d.dataset.idx,10)];
+      var game = gameFor(m), version = versionFor(m, game);
+      w.innerHTML = weaponLine(m, game, version);
+      d.querySelector('[data-role="armor"]').innerHTML = armorLine(m, game, version);
+      d.querySelector('[data-role="gear"]').innerHTML = gearLine(m, game, version);
+      d.querySelector('[data-role="defense"]').innerHTML = defenseLine(m, game, version);
+    });
+  });
+}
+function render(){
+  var list = filtered();
+  /* Si cambian los filtros, la tanda vuelve a empezar; si solo se pide
+     «Ver más», se añaden los carteles nuevos sin repintar los ya mostrados
+     (antes se reconstruía toda la parrilla y se redecodificaban las
+     imágenes). El filtro siempre busca en los 310. */
+  var fk = [state.game,state.q,state.cls,state.weak,state.kind,state.sort,state.logFilter].join("|");
+  var same = state._fk === fk;
+  if(!same){ state._fk = fk; state.shown = PAGE_SIZE; state._rendered = 0; }
+  if(!state.shown) state.shown = PAGE_SIZE;
+  var visible = list.slice(0, state.shown);
+  $("count").textContent = list.length + (list.length===1 ? " monstruo" : " monstruos") +
+    (visible.length < list.length ? " · mostrando " + visible.length : "");
+  var more = $("moreBtn");
+  if(more){
+    more.hidden = visible.length >= list.length;
+    more.textContent = "Ver más monstruos (" + (list.length - visible.length) + " restantes)";
+  }
+  var fb = $("filtersBadge");
+  if(fb){
+    var nActive = [state.game,state.cls,state.weak,state.kind,state.logFilter]
+      .filter(function(v){ return !!v; }).length;
+    fb.hidden = !nActive;
+    fb.textContent = nActive;
+  }
+  var grid = $("grid");
+  if(!list.length){
+    grid.innerHTML = '<div class="empty"><b>Sin rastro…</b>Ningún monstruo coincide con esos filtros. Prueba a quitar el juego o la categoría.</div>';
+    state._rendered = 0;
+    return;
+  }
+  if(same && state._rendered > 0 && state.shown > state._rendered &&
+     grid.children.length === state._rendered){
+    var from = state._rendered;
+    grid.insertAdjacentHTML("beforeend", visible.slice(from).map(function(m, i){
+      return cardHTML(m, from + i);
+    }).join(""));
+    bindCards(grid, from);
+  } else {
+    grid.innerHTML = visible.map(cardHTML).join("");
+    bindCards(grid, 0);
+  }
+  state._rendered = visible.length;
 }
 
 /* ================= Recomendaciones ================= */
