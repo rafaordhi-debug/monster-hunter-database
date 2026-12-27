@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#f6ead0">
-<script>document.documentElement.dataset.theme = "light";</script>
-<style>html{background:#e8d3a4;color-scheme:light}html[data-theme="dark"]{background:#241809;color-scheme:dark}</style>
+<meta name="theme-color" content="#16242e">
+<script>document.documentElement.dataset.theme = "dark";</script>
+<style>html{background:#0d151b;color-scheme:dark}html[data-theme="light"]{background:#b9c9d2;color-scheme:light}</style>
 <link rel="canonical" href="https://rafaordhi-debug.github.io/monster-hunter-database/">
 <meta name="robots" content="index,follow">
 <meta name="author" content="Monster Hunter Database (proyecto fan)">
@@ -45,7 +45,7 @@
 <meta name="twitter:image" content="https://rafaordhi-debug.github.io/monster-hunter-database/assets/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,600;0,700;1,500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans+SC:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#141a1e; --bg2:#1b2329; --card:#202a31; --card2:#26323b;
@@ -1661,6 +1661,508 @@ html[data-theme] .elbar .val{font-size:.95rem;letter-spacing:.04em;white-space:n
 }
 @media (prefers-reduced-motion:reduce){.card,.toolbtn,.qlink,.quizbtn{transition:none}}
 
+
+/* ============================================================
+   CALCO DE LA MAQUETA CLÁSICA APROBADA (vista-previa-diseno-world):
+   Monster Hunter clásicos PSP/3DS — cajas azul grisáceo con borde
+   plateado, texto blanco con sombra, cursor ▶ parpadeante, fila
+   seleccionada en azul claro, mostrador del gremio, pantalla de
+   estado, notas del cazador ◎ ○ △ ✕, botín por rareza, caja de
+   suministros, plan pieza a pieza, indicadores ✕ ○ △ □ y L/R.
+   Sin numeritos decorativos. Tema por defecto = clásico azul;
+   el botón alterna a clásico claro (azul grisáceo pálido).
+   Solo piel: mismos datos, funciones y dibujos.
+   ============================================================ */
+:root,html[data-theme="dark"]{
+  --bg:#0d151b; --bg2:#16242e; --card:rgba(16,30,40,.94); --card2:rgba(24,42,54,.94);
+  --chip:rgba(8,16,22,.75); --inset:rgba(8,16,22,.75);
+  --paper:rgba(16,30,40,.94); --paper2:rgba(24,42,54,.94); --paper3:#1a2f3d; --parchment:rgba(20,36,48,.94);
+  --ink:#f2f7f9; --ink-soft:#c3d5dd; --ink-faint:#8fa9b5; --muted:#c3d5dd;
+  --edge:#d7e6ec; --edge-dim:rgba(165,195,210,.45); --edge-faint:rgba(165,195,210,.18);
+  --line:rgba(165,195,210,.45); --line-soft:rgba(165,195,210,.18);
+  --brown:#a5c3d2; --brown-dark:#ffffff; --leather:#0a141b;
+  --sel1:#57a8cf; --sel2:#2e6f9e; --sel-deep:#1f527a;
+  --green:#2e6f9e; --green-hi:#57a8cf; --green-deep:#1f527a; --green-pale:rgba(87,168,207,.25);
+  --hp:#63c74d; --stam:#f2c531;
+  --red:#ff8a7a; --red-bright:#e04a3a;
+  --star:#ffd34d; --star-blue:#7fd4ff; --star-orange:#ffa53d;
+  --amber:#ffd34d; --amber2:#f2c531; --teal:#7fd4ff; --teal-deep:#2e6f9e;
+  --gold-bright:#ffffff; --goldline:rgba(165,195,210,.45); --goldsoft:rgba(87,168,207,.16);
+  --goldgrad:linear-gradient(180deg,#57a8cf,#2e6f9e 55%,#1f527a);
+  --plate-a:rgba(24,42,54,.94); --plate-b:rgba(16,30,40,.94);
+  --photo-a:#1c303f; --photo-b:#16262f; --photo-c:#101e28;
+  --shadow:0 18px 40px rgba(0,0,0,.55);
+  --pixel:"DotGothic16","M PLUS Rounded 1c",sans-serif;
+  --serif:"DotGothic16","M PLUS Rounded 1c",sans-serif;
+  --sans:"M PLUS Rounded 1c","Segoe UI",system-ui,sans-serif;
+  --sc:"DotGothic16","M PLUS Rounded 1c",sans-serif;
+}
+html[data-theme="light"]{
+  --bg:#b9c9d2; --bg2:#c9d6de; --card:rgba(232,240,244,.96); --card2:rgba(220,232,238,.96);
+  --chip:rgba(255,255,255,.65); --inset:rgba(255,255,255,.65);
+  --paper:rgba(232,240,244,.96); --paper2:rgba(220,232,238,.96); --paper3:#d3e0e7; --parchment:rgba(226,236,241,.96);
+  --ink:#16242e; --ink-soft:#33485a; --ink-faint:#5a7684; --muted:#33485a;
+  --edge:#5a7684; --edge-dim:rgba(58,84,100,.5); --edge-faint:rgba(58,84,100,.2);
+  --line:rgba(58,84,100,.5); --line-soft:rgba(58,84,100,.2);
+  --brown:#3a5464; --brown-dark:#16242e; --leather:#8fa9b5;
+  --green-pale:rgba(87,168,207,.3);
+  --red:#b03427; --amber:#8a6208; --amber2:#8a6208; --teal:#1f6f9e;
+  --gold-bright:#16242e; --goldline:rgba(58,84,100,.5); --goldsoft:rgba(87,168,207,.2);
+  --plate-a:rgba(232,240,244,.96); --plate-b:rgba(220,232,238,.96);
+  --photo-a:#dbe7ed; --photo-b:#c9d9e2; --photo-c:#b4c9d4;
+  --shadow:0 14px 32px rgba(22,36,46,.3);
+}
+html[data-theme] body{
+  color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45;
+  background:
+    radial-gradient(1000px 520px at 50% -120px, rgba(70,130,160,.35), transparent 65%),
+    radial-gradient(700px 420px at 92% 108%, rgba(50,110,90,.22), transparent 65%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.016) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg,#1a2b36 0%,#16242e 34%,#0d151b 100%);
+  background-attachment:fixed;background-color:#0d151b;
+  text-shadow:0 1px 2px rgba(0,0,0,.65);
+}
+html[data-theme="light"] body{
+  background:
+    radial-gradient(1000px 520px at 50% -120px, rgba(87,168,207,.4), transparent 65%),
+    repeating-linear-gradient(45deg, rgba(22,36,46,.03) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg,#d3e0e7 0%,#c9d6de 34%,#b9c9d2 100%);
+  background-color:#b9c9d2;text-shadow:none;
+}
+html[data-theme] ::selection{background:var(--sel2);color:#fff}
+html[data-theme] :focus-visible{outline:3px solid var(--star);outline-offset:2px}
+html[data-theme="light"] :focus-visible{outline-color:#1f6f9e}
+html[data-theme] .wrap{max-width:1220px;padding:18px 14px 96px}
+html[data-theme] h1,html[data-theme] h2,html[data-theme] h3{font-family:var(--pixel);font-weight:400}
+
+/* ---- Caja clásica azul (panel de la maqueta) ---- */
+html[data-theme] .book,html[data-theme] .card,html[data-theme] .sheet,
+html[data-theme] .panelbox,html[data-theme] .support,html[data-theme] .empty,
+html[data-theme] .controls,html[data-theme] .searchbar{
+  position:relative;border:2px solid var(--edge);border-radius:4px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.07),transparent 90px),
+    linear-gradient(180deg,var(--card2),var(--card));
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.55),inset 0 0 0 4px rgba(120,170,200,.22),0 18px 40px rgba(0,0,0,.55);
+}
+html[data-theme="light"] .book,html[data-theme="light"] .card,html[data-theme="light"] .sheet,
+html[data-theme="light"] .panelbox,html[data-theme="light"] .support,html[data-theme="light"] .empty,
+html[data-theme="light"] .controls,html[data-theme="light"] .searchbar{
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),inset 0 0 0 4px rgba(90,140,170,.25),0 14px 32px rgba(22,36,46,.3);
+}
+html[data-theme] .book::before{display:none}
+html[data-theme] .corner{width:16px;height:16px;border-color:var(--teal);opacity:.85}
+html[data-theme] .corner.tl{top:4px;left:4px}html[data-theme] .corner.tr{top:4px;right:4px}
+html[data-theme] .corner.bl{bottom:4px;left:4px}html[data-theme] .corner.br{bottom:4px;right:4px}
+html[data-theme] .corner::after{display:none}
+
+/* Barra de título de pantalla */
+html[data-theme] .screen-bar{
+  background:linear-gradient(180deg,#2c4657,#1a2f3d);color:#f2f7f9;
+  padding:10px 18px;border-bottom:2px solid var(--edge-dim);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -8px 14px rgba(0,0,0,.35);
+}
+html[data-theme="light"] .screen-bar{background:linear-gradient(180deg,#7d9cae,#5a7d92)}
+html[data-theme] .screen-bar .crumb{font-family:var(--pixel);font-size:1.18rem;letter-spacing:.03em;color:#fff;font-weight:400}
+html[data-theme] .screen-bar .crumb .sep{color:var(--teal);margin:0 .4em}
+html[data-theme="light"] .screen-bar .crumb .sep{color:#cdeafc}
+html[data-theme] .screen-bar .crumb .here{color:var(--star)}
+html[data-theme] .stamp{
+  color:#ff6b57;border:2.5px solid #ff6b57;border-radius:3px;font-family:var(--pixel);
+  letter-spacing:.16em;padding:2px 12px 1px;transform:rotate(-4deg);
+  background:rgba(20,10,8,.55);text-shadow:0 0 6px rgba(255,90,70,.55);box-shadow:none;font-weight:400;
+}
+html[data-theme] .stamp.small{font-size:.76rem;border-width:2px;padding:1px 8px}
+
+/* Indicaciones de mando: ✕ ○ △ □ y L/R */
+html[data-theme] .prompts{
+  background:linear-gradient(180deg,rgba(10,20,27,.96),rgba(6,13,18,.98));
+  color:var(--ink-soft);padding:9px 18px;font-size:.92rem;border-top:2px solid var(--edge-dim);
+}
+html[data-theme="light"] .prompts{background:linear-gradient(180deg,#33485a,#22384a);color:#d7e6ec}
+html[data-theme] .btn-pad{
+  width:25px;height:25px;font-weight:800;font-size:.92rem;
+  background:radial-gradient(circle at 35% 30%,#4a5a63,#232f36 70%);
+  border:2px solid #b9cdd6;box-shadow:0 2px 4px rgba(0,0,0,.6),inset 0 -3px 5px rgba(0,0,0,.5);
+  text-shadow:0 1px 2px #000;
+}
+html[data-theme] .btn-pad.cross{color:#7fb6ff}html[data-theme] .btn-pad.circle{color:#ff7a6b}
+html[data-theme] .btn-pad.triangle{color:#7fe08a}html[data-theme] .btn-pad.square{color:#ff9ecf}
+html[data-theme] .btn-shoulder{
+  min-width:34px;height:22px;padding:0 8px;border-radius:6px 6px 3px 3px;
+  background:linear-gradient(180deg,#5a6d77,#2c3b44);color:#fff;
+  font-family:var(--pixel);font-size:.85rem;font-weight:400;border:1.5px solid #b9cdd6;
+  box-shadow:0 2px 3px rgba(0,0,0,.55);
+}
+
+/* ---- Mostrador del gremio (hero) ---- */
+html[data-theme] .hero{margin:0 0 22px;overflow:hidden}
+html[data-theme] .quest-figure{margin:16px 26px 0;border:2px solid var(--edge);outline:none;border-radius:3px;background:#0a141b;box-shadow:inset 0 0 0 2px rgba(0,0,0,.6)}
+html[data-theme] .quest-figure img{height:190px;object-position:center 34%}
+html[data-theme] .quest-figure figcaption{padding:6px 12px;color:var(--ink-soft);font-size:.92rem;font-style:normal;border-top:1.5px solid var(--edge-dim);background:rgba(16,30,40,.92)}
+html[data-theme="light"] .quest-figure figcaption{background:rgba(220,232,238,.95)}
+html[data-theme] .hero .txt{padding:20px 26px 22px;color:var(--ink)}
+html[data-theme] .hero h1{font-family:var(--pixel);font-weight:400;font-size:clamp(1.9rem,4.6vw,3.05rem);line-height:1.08;margin:0;color:var(--brown-dark);text-shadow:0 3px 0 rgba(0,0,0,.55),0 0 22px rgba(87,168,207,.35)}
+html[data-theme="light"] .hero h1{text-shadow:0 2px 0 rgba(255,255,255,.7)}
+html[data-theme] .hero h1 .db,html[data-theme="dark"] .hero h1 .db{color:var(--teal)}
+html[data-theme] .hero p{margin:8px 0 0;color:var(--ink-soft);font-size:1.03rem;max-width:64ch}
+html[data-theme] .hero p b{color:var(--brown-dark)}
+html[data-theme] .hero .stats{margin-top:14px}
+html[data-theme] .hero .stat,html[data-theme="dark"] .hero .stat{
+  font-family:var(--pixel);font-size:.92rem;color:var(--ink-soft);
+  border:1.5px solid var(--edge-dim);border-radius:3px;padding:3px 10px;background:var(--inset);
+}
+html[data-theme] .hero .stat b,html[data-theme="dark"] .hero .stat b{color:var(--star);font-weight:400}
+html[data-theme="light"] .hero .stat b{color:#1f6f9e}
+
+/* ---- Buscador, filtros (pantalla de estado) y menús ---- */
+html[data-theme] .searchbar{padding:12px 14px;margin-bottom:12px}
+html[data-theme] .field label,html[data-theme] .chipslabel{
+  font-family:var(--pixel);letter-spacing:.06em;font-size:.98rem;color:var(--ink-soft);text-transform:none;font-weight:400;
+}
+html[data-theme] .field input,html[data-theme] .field select,
+html[data-theme] .panelbox .field input,html[data-theme] .panelbox .field select,
+html[data-theme] .cmpfield select,html[data-theme] .huntgame select,
+html[data-theme] .calccontrols .field input,html[data-theme] .calccontrols .field select,
+html[data-theme] .weaponpick select,html[data-theme] .notes{
+  background:var(--inset);border:2px solid var(--edge-dim);border-radius:3px;color:var(--ink);
+  box-shadow:inset 0 3px 7px rgba(0,0,0,.65);font-weight:500;
+}
+html[data-theme="light"] .field input,html[data-theme="light"] .field select,
+html[data-theme="light"] .panelbox .field input,html[data-theme="light"] .panelbox .field select,
+html[data-theme="light"] .cmpfield select,html[data-theme="light"] .huntgame select,
+html[data-theme="light"] .calccontrols .field input,html[data-theme="light"] .calccontrols .field select,
+html[data-theme="light"] .weaponpick select,html[data-theme="light"] .notes{
+  box-shadow:inset 0 2px 5px rgba(22,36,46,.2);
+}
+html[data-theme] .field select,html[data-theme] .huntgame select,html[data-theme] .cmpfield select{
+  appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:34px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%237fd4ff' fill='none' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+}
+html[data-theme] .field input:focus,html[data-theme] .field select:focus,
+html[data-theme] .huntgame select:focus,html[data-theme] .notes:focus{outline:none;border-color:var(--teal)}
+html[data-theme] .searchbar .field input{font-size:1.08rem;padding:12px 14px;border:2px solid var(--edge);box-shadow:inset 0 3px 8px rgba(0,0,0,.7),inset 0 0 0 1px rgba(120,170,200,.25)}
+html[data-theme] .searchbar .field input::placeholder{color:var(--ink-faint);font-style:normal}
+html[data-theme] .controls{margin-bottom:12px;overflow:hidden}
+html[data-theme] .controls .equip{padding:18px 22px 20px}
+html[data-theme] .equip-note{margin:12px 2px 0;color:var(--ink-faint);font-size:.94rem}
+html[data-theme] .toolbtn,html[data-theme] .qlink,html[data-theme] .quizbtn,html[data-theme] .clearbtn,
+html[data-theme] .copybtn,html[data-theme] .minibtn,html[data-theme] .logbtn,
+html[data-theme] .gchip,html[data-theme] .pchip,html[data-theme] .themebtn{
+  font-family:var(--pixel);letter-spacing:.04em;color:var(--ink);border-radius:3px;
+  background:linear-gradient(180deg,#22384a,#15262f);border:2px solid var(--edge-dim);box-shadow:none;
+}
+html[data-theme="light"] .toolbtn,html[data-theme="light"] .qlink,html[data-theme="light"] .quizbtn,
+html[data-theme="light"] .clearbtn,html[data-theme="light"] .copybtn,html[data-theme="light"] .minibtn,
+html[data-theme="light"] .logbtn,html[data-theme="light"] .gchip,html[data-theme="light"] .pchip,
+html[data-theme="light"] .themebtn{background:linear-gradient(180deg,#e8f0f4,#d3e0e7)}
+html[data-theme] .toolbtn:hover,html[data-theme] .qlink:hover,html[data-theme] .quizbtn:hover,
+html[data-theme] .clearbtn:hover,html[data-theme] .copybtn:hover,html[data-theme] .minibtn:hover,
+html[data-theme] .logbtn:hover,html[data-theme] .gchip:hover,html[data-theme] .pchip:hover,
+html[data-theme] .themebtn:hover{background:rgba(87,168,207,.16);color:var(--ink);border-color:var(--edge-dim);box-shadow:none;text-shadow:inherit}
+html[data-theme] .toolbtn[aria-pressed="true"],html[data-theme] .viewtoggle .toolbtn[aria-pressed="true"],
+html[data-theme] .gchip[aria-pressed="true"],html[data-theme] .pchip[aria-pressed="true"],
+html[data-theme] .logbtn[aria-pressed="true"],html[data-theme] .logbtn.fav[aria-pressed="true"],
+html[data-theme] .minibtn[aria-pressed="true"],html[data-theme] .togglebtn{
+  background:linear-gradient(180deg,var(--sel1),var(--sel2) 55%,var(--sel-deep));color:#fff;
+  border-color:#eaf6fc;text-shadow:0 1px 2px rgba(0,0,0,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 9px rgba(0,0,0,.5);
+}
+html[data-theme] .togglebtn{font-family:var(--pixel);letter-spacing:.04em;border-radius:3px;border:2px solid #eaf6fc}
+html[data-theme] .togglebtn[aria-pressed="false"]{background:linear-gradient(180deg,#22384a,#15262f);color:var(--ink);border-color:var(--edge-dim);box-shadow:none}
+html[data-theme="light"] .togglebtn[aria-pressed="false"]{background:linear-gradient(180deg,#e8f0f4,#d3e0e7)}
+html[data-theme] .viewtoggle{border:2px solid var(--edge-dim);border-radius:3px;overflow:hidden}
+html[data-theme] .viewtoggle .toolbtn{border:none;border-radius:0}
+html[data-theme] .fbadge{background:var(--red-bright);color:#fff;border-radius:3px;font-family:var(--pixel)}
+html[data-theme] .quicklinks .qlink::after{content:none}
+html[data-theme] .resultline .n{font-family:var(--pixel);font-weight:400;font-size:1.15rem;color:var(--ink)}
+html[data-theme] .resultline .hint{color:var(--ink-faint)}
+html[data-theme] .notes-bar{border:2px solid var(--edge);border-radius:4px;margin-top:18px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.55)}
+
+/* ---- Tarjetas: filas de las notas del cazador ---- */
+html[data-theme] .grid{gap:16px}
+html[data-theme] .card{overflow:hidden}
+html[data-theme] .card:hover{border-color:var(--edge);transform:none}
+html[data-theme] .photo,html[data-theme="dark"] .photo{
+  border-bottom:2px solid var(--edge-dim);
+  background:
+    radial-gradient(ellipse 72% 68% at 50% 58%,rgba(90,160,195,.4),rgba(30,60,80,.25) 62%,transparent),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 26px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 26px),
+    linear-gradient(180deg,#1c303f,#101e28);
+}
+html[data-theme="light"] .photo{
+  background:
+    radial-gradient(ellipse 72% 68% at 50% 58%,rgba(87,168,207,.45),rgba(120,170,200,.25) 62%,transparent),
+    repeating-linear-gradient(0deg,rgba(22,36,46,.05) 0 1px,transparent 1px 26px),
+    repeating-linear-gradient(90deg,rgba(22,36,46,.05) 0 1px,transparent 1px 26px),
+    linear-gradient(180deg,#dbe7ed,#c9d9e2);
+}
+html[data-theme] .photo img,html[data-theme] .dphoto img{filter:drop-shadow(0 10px 12px rgba(0,0,0,.65))}
+html[data-theme] .photo .fallback,html[data-theme] .dphoto .fallback{
+  font-family:var(--pixel);color:var(--teal);border:2px solid var(--edge-dim);border-radius:3px;background:rgba(0,0,0,.3);
+}
+html[data-theme] .kindbadge{
+  background:linear-gradient(180deg,#c73e2e,#9c2a1d);color:#fff;font-family:var(--pixel);
+  letter-spacing:.08em;font-size:.76rem;border:1.5px solid #ffb3a6;border-radius:2px;
+  box-shadow:0 3px 8px rgba(0,0,0,.55);text-transform:none;
+}
+html[data-theme] .card h2{font-family:var(--pixel);font-weight:400;font-size:1.22rem;color:var(--brown-dark)}
+html[data-theme] .card .cls{color:var(--teal);font-family:var(--pixel);letter-spacing:.06em;font-size:.86rem}
+html[data-theme] .diff{color:var(--ink-faint);font-family:var(--pixel);letter-spacing:.06em;font-size:.78rem}
+html[data-theme] .diff .pips{color:var(--star);font-size:.95rem;letter-spacing:2px;text-shadow:0 0 7px rgba(255,211,77,.5)}
+html[data-theme] .tag{background:var(--inset);border:1.5px solid var(--edge-dim);border-radius:3px;color:var(--ink-soft)}
+html[data-theme] .tag.selected{background:linear-gradient(180deg,var(--sel1),var(--sel2) 55%,var(--sel-deep));border-color:#eaf6fc;color:#fff}
+html[data-theme] .huntgame,html[data-theme="dark"] .huntgame{
+  background:rgba(87,168,207,.14);border:2px solid var(--sel1);border-radius:3px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.4);
+}
+html[data-theme] .huntgame label{font-family:var(--pixel);font-weight:400;color:var(--ink);letter-spacing:.04em}
+html[data-theme] .weakrow .lbl{font-family:var(--pixel);letter-spacing:.08em;color:var(--ink-faint);text-transform:none;font-size:.88rem}
+html[data-theme] .el{border:1.5px solid rgba(255,255,255,.65);border-radius:4px;padding:3px 11px;font-weight:800;
+  box-shadow:inset 0 -4px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5),0 1px 3px rgba(0,0,0,.55)}
+html[data-theme] .el .stars{font-size:.95rem;letter-spacing:0}
+html[data-theme] .card .spot{color:var(--ink-soft)}html[data-theme] .card .spot b{color:var(--brown-dark)}
+html[data-theme] .plandetails,html[data-theme="dark"] .plandetails{background:var(--inset);border:2px solid var(--edge-dim);border-radius:3px}
+html[data-theme] .plandetails>summary b{color:var(--star)}
+html[data-theme="light"] .plandetails>summary b{color:#1f6f9e}
+html[data-theme] .planmore{color:var(--ink-faint)}
+html[data-theme] .card .weapon,html[data-theme="dark"] .card .weapon{background:rgba(87,168,207,.12);border:1.5px solid var(--edge-dim);border-radius:3px;color:var(--ink-soft)}
+html[data-theme] .card .weapon b{color:var(--brown-dark)}
+html[data-theme] .card .go,html[data-theme] .morebtn{
+  position:relative;background:linear-gradient(180deg,var(--sel1),var(--sel2) 55%,var(--sel-deep));
+  color:#fff;border:2px solid #eaf6fc;border-radius:3px;font-family:var(--pixel);font-weight:400;
+  letter-spacing:.04em;font-size:1.02rem;text-shadow:0 1px 2px rgba(0,0,0,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 9px rgba(0,0,0,.5);
+}
+html[data-theme] .card .go::before{content:"▶";position:absolute;left:12px;color:var(--star);text-shadow:0 0 7px rgba(255,211,77,.8);animation:cursor-blink 1s steps(2,start) infinite}
+@keyframes cursor-blink{50%{opacity:.25}}
+html[data-theme] .card .go:hover,html[data-theme] .morebtn:hover{filter:brightness(1.1)}
+html[data-theme] .empty{color:var(--ink-soft)}html[data-theme] .empty b{font-family:var(--pixel);font-weight:400;color:var(--brown-dark)}
+
+/* ---- Ficha: notas del cazador con pestañas L/R ---- */
+html[data-theme] dialog::backdrop{background:rgba(4,10,14,.72);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+html[data-theme] .sheet{overflow:auto}
+html[data-theme] .sheet .head{background:rgba(0,0,0,.18);border-bottom:2px solid var(--edge-faint)}
+html[data-theme="light"] .sheet .head{background:rgba(255,255,255,.35)}
+html[data-theme] .sheet .head h2{font-family:var(--pixel);font-weight:400;color:var(--brown-dark);text-shadow:0 3px 0 rgba(0,0,0,.45)}
+html[data-theme="light"] .sheet .head h2{text-shadow:none}
+html[data-theme] .sheet .head .sub{color:var(--ink-faint);font-weight:500}
+html[data-theme] .dphoto,html[data-theme="dark"] .dphoto{
+  border:2px solid var(--edge-dim);border-radius:3px;
+  background:
+    radial-gradient(ellipse 72% 68% at 50% 58%,rgba(90,160,195,.4),rgba(30,60,80,.25) 62%,transparent),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 26px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 26px),
+    linear-gradient(180deg,#1c303f,#101e28);
+  box-shadow:inset 0 0 44px rgba(0,0,0,.4);
+}
+html[data-theme="light"] .dphoto{
+  background:
+    radial-gradient(ellipse 72% 68% at 50% 58%,rgba(87,168,207,.45),rgba(120,170,200,.25) 62%,transparent),
+    linear-gradient(180deg,#dbe7ed,#c9d9e2);
+}
+html[data-theme] .closebtn{background:linear-gradient(180deg,#2c4657,#1a2f3d);border:2px solid var(--edge-dim);border-radius:3px;color:#fff}
+html[data-theme] .closebtn:hover{border-color:var(--teal);color:#fff;background:linear-gradient(180deg,#2c4657,#1a2f3d)}
+html[data-theme] .dtabs{background:rgba(0,0,0,.22);border-bottom:2px solid var(--edge);padding:12px 18px 0}
+html[data-theme="light"] .dtabs{background:rgba(255,255,255,.3)}
+html[data-theme] .dtabs::before{content:"L";min-width:34px;height:22px;padding:0 8px;margin:0 8px 8px 0;
+  border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#5a6d77,#2c3b44);color:#fff;
+  font-family:var(--pixel);font-size:.85rem;font-weight:400;border:1.5px solid #b9cdd6;box-shadow:0 2px 3px rgba(0,0,0,.55)}
+html[data-theme] .dtabs::after{content:"R";min-width:34px;height:22px;padding:0 8px;margin:0 0 8px 8px;
+  border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#5a6d77,#2c3b44);color:#fff;
+  font-family:var(--pixel);font-size:.85rem;font-weight:400;border:1.5px solid #b9cdd6;box-shadow:0 2px 3px rgba(0,0,0,.55)}
+html[data-theme] .dtab{
+  cursor:pointer;border:2px solid var(--edge-dim);border-bottom:0;border-radius:4px 4px 0 0;clip-path:none;
+  background:linear-gradient(180deg,#22384a,#15262f);color:var(--ink-faint);
+  font-family:var(--pixel);letter-spacing:.06em;font-size:1rem;padding:8px 18px 7px;
+}
+html[data-theme="light"] .dtab{background:linear-gradient(180deg,#c9d9e2,#b4c9d4);color:#33485a}
+html[data-theme] .dtab:hover{color:#fff}
+html[data-theme="light"] .dtab:hover{color:#16242e}
+html[data-theme] .dtab[aria-current="true"],html[data-theme="dark"] .dtab[aria-current="true"]{
+  background:linear-gradient(180deg,var(--sel1),var(--sel2));color:#fff;border-color:#eaf6fc;
+  padding-top:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 -3px 10px rgba(0,0,0,.45);
+}
+html[data-theme] .sheet .body>section,html[data-theme="dark"] .sheet .body>section,
+html[data-theme] .gamepicker,html[data-theme="dark"] .gamepicker,
+html[data-theme] .rec,html[data-theme="dark"] .rec,
+html[data-theme] .attack,html[data-theme="dark"] .attack,
+html[data-theme] .phasebox,html[data-theme="dark"] .phasebox{
+  border:2px solid var(--edge-dim);border-radius:3px;background:var(--inset);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1);
+}
+html[data-theme] .sheet h3{
+  font-family:var(--pixel);font-weight:400;letter-spacing:.12em;font-size:1rem;color:var(--teal);
+  text-transform:none;padding-bottom:6px;border-bottom:1.5px solid var(--edge-dim);
+}
+html[data-theme] .sheet h3::before{content:"◆";color:var(--star);font-size:.68rem;margin-right:8px}
+html[data-theme="light"] .sheet h3::before{color:#1f6f9e}
+html[data-theme] .sheet h3::after{display:none}
+html[data-theme] .pickernote{color:var(--ink-faint)}
+html[data-theme] .rec .big{font-family:var(--sans);font-weight:800;color:var(--brown-dark)}
+html[data-theme] .rec .tagline{color:var(--ink-faint)}
+html[data-theme] .slot{
+  font-family:var(--pixel);letter-spacing:.08em;font-size:.9rem;color:var(--teal);
+  background:transparent;border:none;border-radius:0;text-transform:none;text-align:left;min-width:104px;
+}
+html[data-theme] ul.pieces li,html[data-theme] ul.gear li{border-bottom:1px solid var(--edge-faint);padding:8px 4px}
+html[data-theme] ul.gear li{border-top:none}
+html[data-theme] ul.pieces .pname,html[data-theme] ul.gear .gname{font-weight:800;color:var(--brown-dark)}
+html[data-theme] ul.pieces .pwhy,html[data-theme] ul.gear .gwhy{color:var(--ink-faint)}
+html[data-theme] .defcell,html[data-theme="dark"] .defcell{
+  background:var(--inset);border:2px solid var(--edge-dim);border-radius:3px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6);text-align:center;
+}
+html[data-theme] .defcell .num{font-family:var(--pixel);font-weight:400;font-size:2.1rem;color:#8fe388;text-shadow:none}
+html[data-theme="light"] .defcell .num{color:#2e7d32}
+html[data-theme] .defcell .lbl{font-family:var(--pixel);letter-spacing:.12em;font-size:.88rem;color:var(--ink-soft);font-weight:400}
+html[data-theme] .defcell .sub{color:var(--ink-faint)}
+html[data-theme] .elbar{font-weight:700}
+html[data-theme] .elbar .track{
+  height:14px;border-radius:2px;border:2px solid #0a0f12;outline:1.5px solid var(--edge-dim);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 1px,transparent 1px 14px),#24333d;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.7);overflow:hidden;
+}
+html[data-theme="light"] .elbar .track{background:repeating-linear-gradient(90deg,rgba(22,36,46,.15) 0 1px,transparent 1px 14px),#a9bfca}
+html[data-theme] .elbar .fill{border-radius:0;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.3)}
+html[data-theme] .elbar .val{font-size:1.15rem;color:var(--star);text-shadow:0 0 8px rgba(255,211,77,.5)}
+html[data-theme="light"] .elbar .val{color:#8a6208;text-shadow:none}
+html[data-theme] table.parts,html[data-theme] table.loot,html[data-theme] table.hz,html[data-theme] table.calc{
+  background:var(--inset);border:2px solid var(--edge-dim);border-collapse:collapse;
+}
+html[data-theme] table.parts th,html[data-theme] table.loot th,html[data-theme] table.hz th,html[data-theme] table.calc th{
+  font-family:var(--pixel);font-weight:400;letter-spacing:.1em;font-size:.92rem;color:#fff;
+  background:linear-gradient(180deg,#2c4657,#1a2f3d);text-transform:none;
+  border-bottom:1px solid var(--edge-faint);padding:8px 12px;
+}
+html[data-theme="light"] table.parts th,html[data-theme="light"] table.loot th,
+html[data-theme="light"] table.hz th,html[data-theme="light"] table.calc th{background:linear-gradient(180deg,#7d9cae,#5a7d92)}
+html[data-theme] table.parts td,html[data-theme] table.loot td,html[data-theme] table.hz td,html[data-theme] table.calc td{
+  border-bottom:1px solid var(--edge-faint);padding:8px 12px;color:var(--ink-soft);
+}
+html[data-theme] table.parts td b,html[data-theme] table.loot td b,html[data-theme] table.hz td b{color:var(--brown-dark)}
+html[data-theme] table.parts tbody tr:nth-child(even),html[data-theme] table.loot tbody tr:nth-child(even),
+html[data-theme] table.hz tbody tr:nth-child(even),html[data-theme] table.calc tbody tr:nth-child(even){background:rgba(255,255,255,.04)}
+html[data-theme="light"] table.parts tbody tr:nth-child(even),html[data-theme="light"] table.loot tbody tr:nth-child(even),
+html[data-theme="light"] table.hz tbody tr:nth-child(even),html[data-theme="light"] table.calc tbody tr:nth-child(even){background:rgba(22,36,46,.05)}
+html[data-theme] .hz-good{color:#8fe388}html[data-theme] .hz-mid{color:var(--star)}html[data-theme] .hz-bad{color:#ff8a7a}
+html[data-theme="light"] .hz-good{color:#2e7d32}html[data-theme="light"] .hz-mid{color:#8a6208}html[data-theme="light"] .hz-bad{color:#b03427}
+html[data-theme] .rare{font-family:var(--pixel);color:var(--star)}
+html[data-theme="light"] .rare{color:#8a6208}
+html[data-theme] .dtype{font-family:var(--pixel);letter-spacing:.04em;background:var(--inset);border:1.5px solid var(--edge-dim);border-radius:3px;color:var(--ink-soft)}
+html[data-theme] .dtype.mine{background:linear-gradient(180deg,var(--sel1),var(--sel2));border-color:#eaf6fc;color:#fff}
+html[data-theme] .tip{border-left:none;background:rgba(87,168,207,.12);border:2px solid var(--edge-dim);border-radius:3px;padding:10px 14px;font-style:normal;color:var(--ink-soft)}
+html[data-theme] .warn{color:#ff8a7a}html[data-theme="light"] .warn{color:#b03427}
+html[data-theme] .unv{color:#ff8a7a}html[data-theme="light"] .unv{color:#b03427}
+html[data-theme] .badge{font-family:var(--pixel);letter-spacing:.04em;background:var(--inset);border:1.5px solid var(--edge-dim);border-radius:3px;color:var(--ink-soft)}
+html[data-theme] .badge.exact{color:#8fe388;border-color:#8fe388}
+html[data-theme="light"] .badge.exact{color:#2e7d32;border-color:#2e7d32}
+html[data-theme] .badge.orient{color:#ff8a7a;border-color:#ff8a7a}
+html[data-theme="light"] .badge.orient{color:#b03427;border-color:#b03427}
+html[data-theme] .calcbar{background:linear-gradient(180deg,#9be8ff,#3f9fd0 50%,#2a76a3);border-radius:2px;height:8px}
+
+/* ---- Paneles superpuestos: otra caja del menú ---- */
+html[data-theme] .panelhead{background:linear-gradient(180deg,#2c4657,#1a2f3d);border-bottom:2px solid var(--edge-dim)}
+html[data-theme="light"] .panelhead{background:linear-gradient(180deg,#7d9cae,#5a7d92)}
+html[data-theme] .panelhead h2,html[data-theme] .panelbox h2{font-family:var(--pixel);font-weight:400;color:#fff;letter-spacing:.03em}
+html[data-theme] .panelbox .sub{color:var(--ink-soft)}
+html[data-theme] .foldhint{color:var(--ink-faint)}
+html[data-theme] details.fold>summary::after{color:var(--star)}
+html[data-theme="light"] details.fold>summary::after{color:#1f6f9e}
+html[data-theme] .farmlist li,html[data-theme] .revitem{background:var(--inset);border:2px solid var(--edge-dim);border-radius:3px;color:var(--ink-soft)}
+html[data-theme] .farmlist .fname{color:var(--brown-dark)}
+html[data-theme] .farmlist .fsrc,html[data-theme] .revmain .fsrc{color:var(--ink-faint)}
+html[data-theme] .farmlist .qty{font-family:var(--pixel);color:var(--star);font-weight:400}
+html[data-theme="light"] .farmlist .qty{color:#1f6f9e}
+html[data-theme] .storagenote,html[data-theme] .confirmbox{background:var(--inset);border:2px solid var(--edge-dim);border-radius:3px;color:var(--ink-soft)}
+html[data-theme] .storagenote b,html[data-theme] .confirmbox p b{color:var(--brown-dark)}
+html[data-theme] .storagenote .storagestatus{color:#8fe388}
+html[data-theme="light"] .storagenote .storagestatus{color:#2e7d32}
+html[data-theme] .revhead{font-family:var(--pixel);font-weight:400;color:var(--teal);letter-spacing:.08em}
+html[data-theme] .revlbl{color:var(--ink-faint)}
+html[data-theme] .planlist li.farmgroup{font-family:var(--pixel);font-weight:400;color:var(--teal);background:transparent;border:none}
+html[data-theme] .farmsummary{color:var(--ink-soft)}
+html[data-theme] .minibtn.danger{color:#ff8a7a;border-color:#ff8a7a}
+html[data-theme="light"] .minibtn.danger{color:#b03427;border-color:#b03427}
+html[data-theme] .emptyfarm{color:var(--ink-faint)}
+
+/* ---- Modo reto ---- */
+html[data-theme] .quizsheet h2{font-family:var(--pixel);font-weight:400;color:var(--brown-dark)}
+html[data-theme] .quizscore{color:var(--ink-soft)}html[data-theme] .quizscore b{color:var(--star)}
+html[data-theme="light"] .quizscore b{color:#1f6f9e}
+html[data-theme] .quizstage{
+  border:2px solid var(--edge-dim);border-radius:3px;
+  background:
+    radial-gradient(ellipse 72% 68% at 50% 58%,rgba(90,160,195,.4),rgba(30,60,80,.25) 62%,transparent),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 26px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 26px),
+    linear-gradient(180deg,#1c303f,#101e28);
+  box-shadow:inset 0 0 44px rgba(0,0,0,.4);
+}
+html[data-theme="light"] .quizstage{background:radial-gradient(ellipse 72% 68% at 50% 58%,rgba(87,168,207,.45),transparent 70%),linear-gradient(180deg,#dbe7ed,#c9d9e2)}
+html[data-theme] .quizstage img{filter:drop-shadow(0 12px 14px rgba(0,0,0,.65))}
+html[data-theme] .quizclue{color:var(--ink-soft)}html[data-theme] .quizclue b{color:var(--star)}
+html[data-theme="light"] .quizclue b{color:#1f6f9e}
+html[data-theme] .quizopt{
+  position:relative;font-family:var(--sans);font-weight:800;color:var(--ink);border-radius:3px;
+  background:linear-gradient(180deg,#22384a,#15262f);border:2px solid transparent;padding-left:34px;
+}
+html[data-theme="light"] .quizopt{background:linear-gradient(180deg,#e8f0f4,#d3e0e7)}
+html[data-theme] .quizopt::before{content:"▶";position:absolute;left:12px;color:var(--star);opacity:0;text-shadow:0 0 7px rgba(255,211,77,.8)}
+html[data-theme] .quizopt:hover,html[data-theme] .quizopt:focus-visible{
+  background:linear-gradient(180deg,var(--sel1),var(--sel2) 55%,var(--sel-deep));color:#fff;border-color:#eaf6fc;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 9px rgba(0,0,0,.5);
+}
+html[data-theme] .quizopt:hover::before,html[data-theme] .quizopt:focus-visible::before{opacity:1;animation:cursor-blink 1s steps(2,start) infinite}
+html[data-theme] .quizopt.ok{background:linear-gradient(180deg,#93e67c,#63c74d 50%,#3d9429);border-color:#d8f5c8;color:#0d2a08}
+html[data-theme] .quizopt.bad{background:linear-gradient(180deg,#e04a3a,#9c2a1d);border-color:#ffb3a6;color:#fff}
+html[data-theme] .quizmsg{color:var(--ink)}
+
+/* ---- Pie, Ko-fi y volver arriba ---- */
+html[data-theme] footer{border-top:2px solid var(--edge-dim);color:var(--ink-faint)}
+html[data-theme] footer a{color:var(--teal)}
+html[data-theme] .support .support-txt b{font-family:var(--pixel);font-weight:400;color:var(--brown-dark);letter-spacing:.03em}
+html[data-theme] details.sources summary{font-family:var(--pixel);letter-spacing:.06em;color:var(--teal)}
+html[data-theme] .kofibtn{
+  font-family:var(--pixel);letter-spacing:.04em;border-radius:3px;
+  background:linear-gradient(180deg,var(--sel1),var(--sel2) 55%,var(--sel-deep));color:#fff;
+  border:2px solid #eaf6fc;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 22px rgba(0,0,0,.55);
+}
+html[data-theme] .kofibtn:hover{filter:brightness(1.1);background:linear-gradient(180deg,var(--sel1),var(--sel2) 55%,var(--sel-deep))}
+html[data-theme] .kofibtn.compact{border-radius:50%}
+html[data-theme] .totop{background:linear-gradient(180deg,#2c4657,#1a2f3d);border:2px solid var(--edge-dim);border-radius:3px;color:#fff}
+html[data-theme] .totop:hover{border-color:var(--teal);color:#fff;background:linear-gradient(180deg,#2c4657,#1a2f3d)}
+
+/* ---- Móvil ---- */
+@media(max-width:640px){
+  html[data-theme] .wrap{padding:12px 8px 96px}
+  html[data-theme] .quest-figure{margin:12px 14px 0}
+  html[data-theme] .quest-figure img{height:150px}
+  html[data-theme] .hero .txt{padding:16px 16px 18px}
+  html[data-theme] .controls .equip{padding:14px 14px 18px}
+  html[data-theme] .screen-bar{padding:10px 14px}
+  html[data-theme] .prompts{padding:9px 14px;gap:8px 16px}
+  html[data-theme] .dtabs{padding:10px 10px 0}
+  html[data-theme] .dtab{padding:8px 12px 7px;font-size:.92rem}
+  html[data-theme] .slot{min-width:84px}
+  html[data-theme] table.parts td,html[data-theme] table.loot td,html[data-theme] table.hz td{padding:7px 8px}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-theme] .card .go::before,html[data-theme] .quizopt:hover::before{animation:none}
+}
+
+
+/* Ajustes del calco: «Tu arma» como fila seleccionada, etiqueta de punto débil y símbolos sin cortar */
+html[data-theme] .controls .field:has(#fWeapon){background:linear-gradient(180deg,rgba(87,168,207,.34),rgba(46,111,158,.3));box-shadow:inset 0 0 0 2px var(--sel1);border-radius:3px}
+html[data-theme] .controls .field:has(#fWeapon) label,html[data-theme="dark"] .controls .field:has(#fWeapon) label{color:#fff;font-weight:400}
+html[data-theme="light"] .controls .field:has(#fWeapon) label{color:#16242e}
+html[data-theme] .dphoto::after{font-family:var(--pixel);font-size:.68rem;letter-spacing:.04em;padding:2px 7px;top:6px;left:6px;max-width:calc(100% - 12px);white-space:nowrap;background:linear-gradient(180deg,#c73e2e,#9c2a1d);border:1.5px solid #ffb3a6;border-radius:2px;box-shadow:0 3px 8px rgba(0,0,0,.55)}
+html[data-theme] .elbar{grid-template-columns:58px minmax(0,1fr) 112px}
+html[data-theme] .elbar .val{font-size:1rem;white-space:nowrap}
+html[data-theme] .hero .stat{text-transform:none;letter-spacing:.02em}
+@media(max-width:560px){html[data-theme] .elbar{grid-template-columns:50px minmax(0,1fr) 104px}html[data-theme] .elbar .val{font-size:.92rem}}
 </style>
 </head>
 <body>
@@ -1668,20 +2170,14 @@ html[data-theme] .elbar .val{font-size:.95rem;letter-spacing:.04em;white-space:n
 
   <header class="hero book">
     <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-    <div class="screen-bar"><span class="crumb">Tablón de misiones<span class="sep">&gt;</span><span class="here">Aceptar nueva misión</span></span><span class="spacer"></span><span class="stamp">¡Completado!</span></div>
-    <figure class="quest-figure"><img src="assets/hero.svg" alt="Arte oficial de Monster Hunter Wilds: Arkveld, el wyvern encadenado blanco, abalanzándose sobre una cazadora con su arma en una caverna"><figcaption>Objetivo: consulta la guía de campo y prepara tu equipo antes de salir de caza.</figcaption></figure>
+    <div class="screen-bar"><span class="crumb">Mostrador del gremio<span class="sep">&gt;</span><span class="here">Tablón de misiones</span></span><span class="spacer"></span><span class="stamp">¡Completado!</span></div>
+    <figure class="quest-figure"><img src="assets/hero.svg" alt="Arte oficial de Monster Hunter Wilds: Arkveld, el wyvern encadenado blanco, abalanzándose sobre una cazadora con su arma en una caverna"><figcaption>Objetivo: consulta las notas del cazador y prepara tu equipo antes de salir de la aldea.</figcaption></figure>
     <div class="txt">
       <h1>Monster Hunter <span class="db">Database</span></h1>
-      <p>¿Contra qué cazas hoy? <b>310 monstruos de 10 juegos</b> con plan de caza pieza a pieza para cada versión, como las notas del cazador de Astera y Seliana.</p>
-      <div class="quest-facts">
-        <div class="fact"><div class="k">Recompensa</div><div class="v">14.400 <span class="z">z</span></div></div>
-        <div class="fact"><div class="k">Límite de tiempo</div><div class="v">50 min</div></div>
-        <div class="fact"><div class="k">Condiciones</div><div class="v">RC 4 o superior</div></div>
-        <div class="fact"><div class="k">Cliente</div><div class="v">Comisión de Investigación</div></div>
-      </div>
+      <p>¿Contra qué cazas hoy? <b>310 monstruos de 10 juegos</b> con plan de caza pieza a pieza para cada versión, como las notas del cazador de los Monster Hunter clásicos.</p>
       <div class="stats" id="stats"></div>
     </div>
-    <div class="prompts" aria-hidden="true"><span class="prompt"><span class="btn-pad a">A</span> Confirmar</span><span class="prompt"><span class="btn-pad b">B</span> Volver</span><span class="prompt"><span class="btn-pad x">X</span> Buscar</span><span class="prompt"><span class="btn-shoulder">LB</span><span class="btn-shoulder">RB</span> Cambiar de pantalla</span></div>
+    <div class="prompts" aria-hidden="true"><span class="prompt"><span class="btn-pad cross">✕</span> Confirmar</span><span class="prompt"><span class="btn-pad circle">○</span> Volver</span><span class="prompt"><span class="btn-pad triangle">△</span> Buscar</span><span class="prompt"><span class="btn-pad square">□</span> Ordenar</span><span class="prompt"><span class="btn-shoulder">L</span><span class="btn-shoulder">R</span> Cambiar de pantalla</span></div>
   </header>
 
   <section class="searchbar" aria-label="Buscar monstruo y modo reto">
@@ -1690,7 +2186,7 @@ html[data-theme] .elbar .val{font-size:.95rem;letter-spacing:.04em;white-space:n
       <input id="q" type="search" placeholder="Ej.: Rathian Dorada, Rajang, Arkveld…" autocomplete="off">
     </div>
     <button class="quizbtn" id="quizOpen" type="button">Modo reto</button>
-    <button class="themebtn" id="themeBtn" type="button" aria-pressed="false" aria-label="Cambiar a tema oscuro" title="Pergamino de noche / de día"><span id="themeIcon" aria-hidden="true">☾</span></button>
+    <button class="themebtn" id="themeBtn" type="button" aria-pressed="false" aria-label="Cambiar a clásico claro" title="Clásico claro / clásico azul"><span id="themeIcon" aria-hidden="true">☾</span></button>
   </section>
 
   <div class="toolbar">
@@ -1709,7 +2205,7 @@ html[data-theme] .elbar .val{font-size:.95rem;letter-spacing:.04em;white-space:n
 
   <section class="controls book" id="controlsBox" aria-label="Filtros">
     <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-    <div class="screen-bar"><span class="crumb">Equipo<span class="sep">&gt;</span><span class="here">Filtros de cacería</span></span><span class="spacer"></span><span class="stamp small">¡Nuevo!</span></div>
+    <div class="screen-bar"><span class="crumb">Estado<span class="sep">&gt;</span><span class="here">Equipo y filtros</span></span></div>
     <div class="equip"><div class="row">
       <div class="field">
         <label for="fClass">Categoría</label>
@@ -1749,10 +2245,10 @@ html[data-theme] .elbar .val{font-size:.95rem;letter-spacing:.04em;white-space:n
     <div class="gamechips" id="gameChips" role="group" aria-labelledby="gameChipsLabel"></div>
     <p class="equip-note">El selector «Tu arma» vive aquí, dentro de Filtros: cámbialo y el plan de caza de cada ficha se adapta.</p>
     </div>
-    <div class="prompts" aria-hidden="true"><span class="prompt"><span class="btn-pad a">A</span> Confirmar</span><span class="prompt"><span class="btn-pad b">B</span> Volver</span><span class="prompt"><span class="btn-pad y">Y</span> Ordenar</span></div>
+    <div class="prompts" aria-hidden="true"><span class="prompt"><span class="btn-pad cross">✕</span> Confirmar</span><span class="prompt"><span class="btn-pad circle">○</span> Volver</span><span class="prompt"><span class="btn-pad square">□</span> Ordenar</span></div>
   </section>
 
-  <div class="screen-bar notes-bar"><span class="crumb">Notas del cazador<span class="sep">&gt;</span><span class="here">Monstruos grandes</span></span><span class="spacer"></span><span class="stamp small">¡Completado!</span></div>
+  <div class="screen-bar notes-bar"><span class="crumb">Notas del cazador<span class="sep">&gt;</span><span class="here">Monstruos grandes</span></span></div>
   <div class="resultline">
     <span class="n" id="count"></span>
     <span class="hint">Elige juego y versión en cada tarjeta: el plan se recalcula al instante.</span>
@@ -1834,7 +2330,7 @@ html[data-theme] .elbar .val{font-size:.95rem;letter-spacing:.04em;white-space:n
 
 <dialog id="detail" aria-labelledby="dTitle">
   <div class="sheet book">
-    <div class="screen-bar"><span class="crumb">Notas del cazador<span class="sep">&gt;</span><span class="here">Guía de campo</span></span><span class="spacer"></span><span class="stamp small">Ecología</span></div>
+    <div class="screen-bar"><span class="crumb">Notas del cazador<span class="sep">&gt;</span><span class="here">Guía de campo</span></span><span class="spacer"></span><span class="stamp small">¡Completado!</span></div>
     <div class="head">
       <button class="closebtn" id="dClose" type="button" aria-label="Cerrar">✕</button>
       <div class="dphoto" id="dPhoto"><img id="dImg" alt=""><span class="fallback" id="dFallback" aria-hidden="true"></span></div>
@@ -1846,7 +2342,7 @@ html[data-theme] .elbar .val{font-size:.95rem;letter-spacing:.04em;white-space:n
     </div>
     <nav class="dtabs" id="dTabs" aria-label="Secciones de la ficha"></nav>
     <div class="body" id="dBody"></div>
-    <div class="prompts" aria-hidden="true"><span class="prompt"><span class="btn-shoulder">LB</span><span class="btn-shoulder">RB</span> Cambiar pestaña</span><span class="prompt"><span class="btn-pad a">A</span> Confirmar</span><span class="prompt"><span class="btn-pad b">B</span> Volver</span></div>
+    <div class="prompts" aria-hidden="true"><span class="prompt"><span class="btn-shoulder">L</span><span class="btn-shoulder">R</span> Cambiar pestaña</span><span class="prompt"><span class="btn-pad cross">✕</span> Confirmar</span><span class="prompt"><span class="btn-pad circle">○</span> Volver</span></div>
   </div>
 </dialog>
 
@@ -2685,7 +3181,8 @@ function elStars(m, el){
   return el===m.w1 ? 3 : el===m.w2 ? 2 : el===m.atk ? 0 : 1;
 }
 function elChip(el, stars){
-  return '<span class="el '+el+'">'+el+' <span class="stars">'+"★".repeat(stars)+"</span></span>";
+  var sym = stars===3 ? "◎" : stars===2 ? "○" : stars===1 ? "△" : "✕";
+  return '<span class="el '+el+'">'+el+' <span class="stars">'+sym+"</span></span>";
 }
 function pips(d){ return "◆".repeat(d) + '<span style="opacity:.35">'+"◇".repeat(5-d)+"</span>"; }
 
@@ -5785,7 +6282,7 @@ function renderDetail(m, game, version){
   var elements = ["Fuego","Agua","Rayo","Hielo","Draco"];
   var bars = elements.map(function(el){
     var stars = elStars(m, el);
-    var label = stars===3 ? "★★★ débil" : stars===2 ? "★★ normal" : stars===1 ? "★ poco" : "inmune";
+    var label = stars===3 ? "◎ muy débil" : stars===2 ? "○ débil" : stars===1 ? "△ poco" : "✕ inmune";
     return '<div class="elbar"><span>'+el+'</span><span class="track"><span class="fill" style="display:block;width:'+(stars/3*100)+'%;background:'+EL_COLOR[el]+'"></span></span><span class="val">'+label+'</span></div>';
   }).join("");
 
@@ -6111,8 +6608,8 @@ function initChrome(){
     var light = document.documentElement.dataset.theme === "light";
     $("themeIcon").textContent = light ? "☾" : "☀";
     themeBtn.setAttribute("aria-pressed", light ? "true" : "false");
-    themeBtn.setAttribute("aria-label", light ? "Cambiar a tema oscuro" : "Cambiar a tema claro");
-    themeBtn.title = light ? "Tema oscuro estilo cazador" : "Tema claro estilo cazador";
+    themeBtn.setAttribute("aria-label", light ? "Cambiar a clásico azul" : "Cambiar a clásico claro");
+    themeBtn.title = light ? "Clásico azul (PSP/3DS)" : "Clásico claro (azul grisáceo)";
   }
   themeBtn.addEventListener("click", function(){
     document.documentElement.dataset.theme =
