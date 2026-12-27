@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0a1210">
-<script>document.documentElement.dataset.theme = "dark";</script>
-<style>html{background:#0a1210;color-scheme:dark}html[data-theme="light"]{background:#e3e6d3;color-scheme:light}</style>
+<meta name="theme-color" content="#f6ead0">
+<script>document.documentElement.dataset.theme = "light";</script>
+<style>html{background:#e8d3a4;color-scheme:light}html[data-theme="dark"]{background:#241809;color-scheme:dark}</style>
 <link rel="canonical" href="https://rafaordhi-debug.github.io/monster-hunter-database/">
 <meta name="robots" content="index,follow">
 <meta name="author" content="Monster Hunter Database (proyecto fan)">
@@ -45,7 +45,7 @@
 <meta name="twitter:image" content="https://rafaordhi-debug.github.io/monster-hunter-database/assets/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Cinzel+Decorative:wght@700;900&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans+SC:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,600;0,700;1,500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans+SC:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#141a1e; --bg2:#1b2329; --card:#202a31; --card2:#26323b;
@@ -1277,21 +1277,411 @@ html[data-theme="light"] .totop:hover{background:var(--inset)}
   .card,.toolbtn,.qlink,.quizbtn{transition:none}
   .card:hover{transform:none}
 }
+
+/* ============================================================
+   CALCO DE LA MAQUETA APROBADA (vista-previa-diseno-world):
+   libro de pergamino crema, tablón de misiones, notas del
+   cazador. Mismos colores/tipografías/componentes, sin reinterpretar.
+   Tema por defecto = pergamino; el botón alterna a pergamino de noche.
+   ============================================================ */
+:root{
+  --paper:#f6ead0; --paper2:#efdcb4; --paper3:#e6cf9e; --parchment:#f1e2bd;
+  --ink:#3d2a16; --ink-soft:#5d4526; --ink-faint:#8a6f47; --muted:#5d4526;
+  --brown:#6e4a26; --brown-dark:#4c3013; --leather:#5a3a1c;
+  --green:#5c8a38; --green-hi:#7cb84c; --green-deep:#44682a; --green-pale:#e2ebc9;
+  --red:#b03427; --red-bright:#c93b2a;
+  --star:#e9a916; --star-blue:#35749e; --star-orange:#dd7326;
+  --line:#b99a63; --line-soft:#d3ba87;
+  --bg:#e8d3a4; --bg2:#f1e2bd; --card:#f6ead0; --card2:#efdcb4; --chip:#fbf3da;
+  --amber:#6e4a26; --amber2:#4c3013; --teal:#44682a; --teal-deep:#44682a;
+  --gold-bright:#4c3013; --goldline:#b99a63; --goldsoft:rgba(246,234,208,.7);
+  --goldgrad:linear-gradient(180deg,#7cb84c,#5c8a38 55%,#44682a);
+  --plate-a:#f6ead0; --plate-b:#f1e2bd; --inset:rgba(255,250,232,.7);
+  --photo-a:#f3e3ba; --photo-b:#f3e3ba; --photo-c:#e8d2a0;
+  --shadow:0 22px 44px rgba(60,38,12,.35);
+  --serif:"Alegreya",Georgia,serif; --sans:"Alegreya Sans","Segoe UI",system-ui,sans-serif; --sc:"Alegreya Sans SC","Alegreya Sans",sans-serif;
+}
+html[data-theme="dark"]{
+  --paper:#33240f; --paper2:#2b1d0c; --paper3:#241809; --parchment:#2e2110;
+  --ink:#f6ead0; --ink-soft:#e2cf9f; --ink-faint:#c9ab72; --muted:#e2cf9f;
+  --brown:#c9a35f; --brown-dark:#ffe9b0; --leather:#170e04;
+  --green-pale:#3d4a22; --line:#8a6535; --line-soft:#6e5228;
+  --bg:#241809; --bg2:#2e2110; --card:#33240f; --card2:#2b1d0c; --chip:#3d2c14;
+  --amber:#e9c979; --amber2:#ffe9b0; --teal:#a8d47c; --teal-deep:#7cb84c;
+  --gold-bright:#ffe9b0; --goldline:#8a6535; --goldsoft:rgba(61,44,20,.7);
+  --plate-a:#33240f; --plate-b:#2b1d0c; --inset:rgba(61,44,20,.75);
+  --photo-a:#4a3517; --photo-b:#4a3517; --photo-c:#33240f;
+  --shadow:0 22px 44px rgba(0,0,0,.6);
+}
+body{color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45;background:
+  radial-gradient(900px 480px at 50% -80px, rgba(255,248,225,.9), transparent 65%),
+  repeating-linear-gradient(0deg, rgba(110,74,38,.05) 0 2px, transparent 2px 5px),
+  linear-gradient(180deg,#e8d3a4,#dcc08d 55%,#cdb07c)}
+html[data-theme="dark"] body{background:
+  radial-gradient(900px 480px at 50% -80px, rgba(201,163,95,.22), transparent 65%),
+  repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 2px, transparent 2px 5px),
+  linear-gradient(180deg,#33240f,#241809 55%,#170e04)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:1220px;padding:18px 14px 96px}
+h1,h2,h3,.card h2,.sheet .head h2{font-family:var(--serif)}
+
+/* ---- El libro / pergamino (maqueta) ---- */
+.book{position:relative;border:3px solid var(--brown-dark);border-radius:6px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 60% 40% at 18% 8%, rgba(190,150,80,.20), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 88% 92%, rgba(170,125,60,.22), transparent 70%),
+    radial-gradient(ellipse 30% 20% at 70% 20%, rgba(200,165,95,.16), transparent 70%),
+    linear-gradient(180deg,var(--paper),var(--parchment) 60%,var(--paper2));
+  box-shadow:0 0 0 2px #8a6535,0 0 0 5px var(--leather),0 22px 44px rgba(60,38,12,.45),inset 0 0 60px rgba(160,115,55,.28)}
+.book::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.32 0 0 0 0 0.14 0 0 0 0.10 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.corner{position:absolute;width:34px;height:34px;z-index:3;pointer-events:none;border-color:var(--brown);border-style:solid}
+.corner.tl{top:7px;left:7px;border-width:2px 0 0 2px}.corner.tr{top:7px;right:7px;border-width:2px 2px 0 0}
+.corner.bl{bottom:7px;left:7px;border-width:0 0 2px 2px}.corner.br{bottom:7px;right:7px;border-width:0 2px 2px 0}
+.corner::after{content:"◆";position:absolute;color:var(--brown);font-size:10px;line-height:1}
+.corner.tl::after{top:-6px;left:-6px}.corner.tr::after{top:-6px;right:-6px}
+.corner.bl::after{bottom:-6px;left:-6px}.corner.br::after{bottom:-6px;right:-6px}
+.screen-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:2;
+  background:linear-gradient(180deg,#6b4520,#52320f);color:#f6ead0;padding:10px 18px;
+  border-bottom:3px double #c9a35f;box-shadow:inset 0 1px 0 rgba(255,235,190,.35)}
+.screen-bar .crumb{font-family:var(--serif);font-size:1.22rem;font-weight:700;letter-spacing:.02em}
+.screen-bar .crumb .sep{color:#d9b878;margin:0 .35em}.screen-bar .crumb .here{color:#ffe9b0}
+.screen-bar .spacer{flex:1}
+.stamp{display:inline-block;color:var(--red-bright);border:3px double var(--red-bright);border-radius:3px;
+  font-family:var(--sc);font-weight:700;letter-spacing:.14em;padding:2px 12px 1px;transform:rotate(-5deg);
+  background:rgba(246,234,208,.85);text-shadow:0 0 1px rgba(201,59,42,.6);
+  box-shadow:inset 0 0 0 1px rgba(201,59,42,.35);white-space:nowrap}
+.stamp.small{font-size:.78rem;border-width:2px;padding:1px 8px}
+.prompts{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;position:relative;z-index:2;
+  background:linear-gradient(180deg,rgba(82,50,15,.92),rgba(64,38,10,.95));color:#f0dfba;
+  padding:9px 18px;font-size:.92rem;border-top:2px solid #c9a35f}
+.prompt{display:inline-flex;align-items:center;gap:7px}
+.btn-pad{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;
+  font-weight:800;font-size:.82rem;color:#fff;border:2px solid rgba(255,255,255,.85);
+  box-shadow:0 2px 4px rgba(0,0,0,.45),inset 0 -3px 5px rgba(0,0,0,.3);flex:none}
+.btn-pad.a{background:#5c9a3a}.btn-pad.b{background:#c0392b}.btn-pad.x{background:#35749e}.btn-pad.y{background:#d9a416}
+.btn-shoulder{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:22px;padding:0 8px;
+  border-radius:5px;background:linear-gradient(180deg,#fdf6e0,#e6d3a4);color:#4c3013;
+  font-weight:800;font-size:.78rem;border:1.5px solid #6e4a26;box-shadow:0 2px 3px rgba(0,0,0,.35);flex:none}
+
+/* ---- Tablón de misiones (hero) ---- */
+.hero{margin:0 0 22px;border-radius:6px}
+.hero::after{display:none}
+.quest-figure{margin:18px 26px 0;border:2px solid var(--brown);outline:1px solid var(--line);outline-offset:3px;background:#e9d7ae;position:relative;z-index:1}
+.quest-figure img{width:100%;height:220px;object-fit:cover;object-position:center 34%}
+.quest-figure figcaption{padding:6px 12px;font-style:italic;color:#5d4526;font-size:.92rem;border-top:1px solid var(--line-soft);background:rgba(246,234,208,.85)}
+.hero .veil{display:none}
+.hero .txt{position:relative;left:auto;right:auto;bottom:auto;padding:20px 26px 22px;color:var(--ink);z-index:1}
+.hero h1{font-family:var(--serif);font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.05;margin:0;color:var(--brown-dark);text-shadow:none;font-weight:700}
+.hero h1 .db{color:var(--green-deep)}
+html[data-theme="dark"] .hero h1 .db{color:#a8d47c}
+.hero p{margin:6px 0 0;color:var(--ink-soft);font-size:1.05rem;max-width:62ch}
+.hero p b{color:var(--ink)}
+.quest-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:16px;border:1.5px solid var(--line);background:rgba(255,250,232,.55)}
+html[data-theme="dark"] .quest-facts{background:rgba(61,44,20,.55)}
+.fact{padding:9px 14px;border-right:1px solid var(--line-soft)}.fact:last-child{border-right:0}
+.fact .k{font-family:var(--sc);letter-spacing:.14em;font-size:.74rem;color:var(--ink-faint)}
+.fact .v{font-weight:700;color:var(--brown-dark);font-size:1.05rem}
+.fact .v .z{color:var(--star-orange);font-family:var(--serif)}
+.hero .stats{margin-top:14px}
+.hero .stat{background:rgba(255,250,232,.7);border:1.5px solid var(--brown);border-radius:3px;padding:5px 13px;font-size:.9rem;font-weight:600;color:var(--ink)}
+html[data-theme="dark"] .hero .stat{background:rgba(61,44,20,.8)}
+.hero .stat b{color:var(--green-deep)}
+html[data-theme="dark"] .hero .stat b{color:#a8d47c}
+
+/* ---- Buscador + menú del cazador (toolbar) ---- */
+.searchbar{position:relative;z-index:1}
+.searchbar .field label,.field label{font-family:var(--sc);letter-spacing:.12em;font-size:.92rem;color:var(--brown-dark);text-transform:none}
+.field input,.field select,.panelbox .field input,.panelbox .field select,.cmpfield select,.huntgame select{
+  background:rgba(255,251,238,.9);border:1.5px solid var(--brown);border-radius:3px;color:#3d2a16;
+  box-shadow:inset 0 2px 5px rgba(110,74,38,.18);font-weight:500}
+html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[data-theme="dark"] .panelbox .field input,
+html[data-theme="dark"] .panelbox .field select,html[data-theme="dark"] .cmpfield select,html[data-theme="dark"] .huntgame select{
+  background:rgba(61,44,20,.92);color:#f6ead0}
+.field input:focus,.field select:focus{outline:2px solid var(--green);outline-offset:1px}
+.searchbar .field input{font-size:1.08rem;padding:12px 14px;border-width:2px}
+.searchbar .field input::placeholder{color:var(--ink-faint);font-style:italic}
+.toolbtn,.qlink,.quizbtn,.clearbtn,.copybtn,.minibtn,.logbtn,.gchip,.pchip{
+  font-family:var(--sc);letter-spacing:.1em;color:var(--ink);border-radius:3px;
+  background:rgba(255,250,232,.65);border:1.5px solid var(--brown);box-shadow:none}
+html[data-theme="dark"] .toolbtn,html[data-theme="dark"] .qlink,html[data-theme="dark"] .quizbtn,
+html[data-theme="dark"] .clearbtn,html[data-theme="dark"] .copybtn,html[data-theme="dark"] .minibtn,
+html[data-theme="dark"] .logbtn,html[data-theme="dark"] .gchip,html[data-theme="dark"] .pchip{background:rgba(61,44,20,.8)}
+.toolbtn::before,.qlink::before,.quizbtn::before{color:#fff}
+.toolbtn:hover,.qlink:hover,.quizbtn:hover,.clearbtn:hover,.copybtn:hover,.minibtn:hover,.logbtn:hover,.gchip:hover,.pchip:hover,
+.toolbtn:focus-visible,.qlink:focus-visible,.quizbtn:focus-visible{
+  background:linear-gradient(180deg,var(--green-hi),var(--green) 55%,var(--green-deep));color:#fff;
+  border-color:var(--green-deep);text-shadow:0 1px 2px rgba(0,0,0,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 6px rgba(68,104,42,.45)}
+.toolbtn[aria-pressed="true"],.viewtoggle .toolbtn[aria-pressed="true"],.gchip[aria-pressed="true"],
+.pchip[aria-pressed="true"],.logbtn[aria-pressed="true"],.logbtn.fav[aria-pressed="true"],.minibtn[aria-pressed="true"]{
+  background:linear-gradient(180deg,var(--green-hi),var(--green) 55%,var(--green-deep));color:#fff;
+  border-color:var(--green-deep);text-shadow:0 1px 2px rgba(0,0,0,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 6px rgba(68,104,42,.45)}
+.toolbtn[aria-pressed="true"]::before{color:#fff;opacity:1}
+.qlink::after{margin-left:8px;letter-spacing:.08em}
+.quicklinks .qlink:nth-child(1)::after{content:"★★★★";color:var(--star-blue)}
+.quicklinks .qlink:nth-child(2)::after{content:"★★★";color:var(--star-blue)}
+.quicklinks .qlink:nth-child(3)::after{content:"★★★★★";color:var(--star-orange)}
+.qlink:hover::after{color:#ffe9a8}
+.themebtn{background:rgba(255,250,232,.85);border:2px solid var(--brown);border-radius:3px;color:var(--brown-dark)}
+.themebtn:hover{background:var(--green-pale)}
+.fbadge{background:var(--red-bright);color:#fff;border-radius:2px}
+.viewtoggle{border:0;background:transparent}
+
+/* ---- Equipo / Filtros ---- */
+.controls{padding:0;border-radius:6px}
+.controls::before,.controls::after,.card::before,.card::after,.panelbox::before,.panelbox::after{display:none}
+.equip{padding:18px 22px 20px;position:relative;z-index:1}
+.controls .field{padding:8px 12px;border-bottom:1px solid var(--line-soft);border-radius:3px}
+.controls .field:has(#fWeapon){background:linear-gradient(180deg,rgba(124,184,76,.35),rgba(92,138,56,.28));box-shadow:inset 0 0 0 1.5px var(--green)}
+.controls .field:has(#fWeapon) label{color:var(--green-deep);font-weight:700}
+html[data-theme="dark"] .controls .field:has(#fWeapon) label{color:#cde8a8}
+.chipslabel{font-family:var(--sc);letter-spacing:.14em;color:var(--brown);text-transform:none;font-size:.95rem}
+.equip-note{margin:12px 2px 0;color:var(--ink-soft);font-style:italic;font-size:.94rem}
+.notes-bar{margin-top:26px;border:3px solid var(--brown-dark);border-bottom:3px double #c9a35f;border-radius:6px 6px 0 0;
+  box-shadow:0 0 0 2px #8a6535,0 0 0 5px var(--leather)}
+.resultline .n{font-family:var(--serif);color:var(--brown-dark);font-size:1.3rem}
+.resultline .n::after{background:linear-gradient(90deg,var(--brown),transparent)}
+.resultline .hint{color:var(--ink-soft);font-style:italic}
+
+/* ---- Tarjetas: página de las notas ---- */
+.card{background:linear-gradient(180deg,var(--paper),var(--parchment));border:2px solid var(--brown);border-radius:4px;
+  box-shadow:inset 0 0 0 1px var(--line-soft),inset 0 0 24px rgba(180,140,75,.18),0 10px 24px rgba(60,38,12,.30)}
+.card:hover{border-color:var(--green-deep);transform:none;
+  box-shadow:inset 0 0 0 1px var(--line-soft),0 0 0 2px var(--green),0 12px 26px rgba(60,38,12,.35)}
+.photo,.dphoto,html[data-theme="dark"] .photo,html[data-theme="dark"] .dphoto,html[data-theme="light"] .photo,html[data-theme="light"] .dphoto{
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 58%,rgba(255,250,230,.95),rgba(240,220,175,.55) 65%,transparent),
+    repeating-radial-gradient(circle at 78% 22%,transparent 0 26px,rgba(150,115,60,.16) 26px 27px),
+    linear-gradient(180deg,#f3e3ba,#e8d2a0);
+  border-bottom:2px solid var(--line)}
+.photo::after{inset:6px;border:1px solid rgba(110,74,38,.35);border-radius:0}
+.photo img,.dphoto img{filter:drop-shadow(0 14px 16px rgba(90,58,20,.45))}
+.kindbadge{font-family:var(--sc);letter-spacing:.12em;color:#fff;background:var(--red);
+  border:1.5px solid #7e1f14;border-radius:2px;box-shadow:0 3px 7px rgba(90,30,15,.4)}
+.card h2{font-family:var(--serif);font-weight:700;color:var(--brown-dark)}
+.card .cls{font-family:var(--sc);letter-spacing:.14em;color:var(--green-deep);text-transform:none}
+html[data-theme="dark"] .card .cls{color:#a8d47c}
+.diff{font-family:var(--sc);letter-spacing:.12em;color:var(--ink-faint)}
+.diff .pips{color:var(--star-orange);text-shadow:none;letter-spacing:.08em}
+.tag{font-family:var(--sc);letter-spacing:.08em;background:rgba(255,250,232,.7);border:1.5px solid var(--brown);border-radius:3px;color:var(--ink-soft)}
+html[data-theme="dark"] .tag{background:rgba(61,44,20,.8)}
+.tag.selected{background:linear-gradient(180deg,var(--green-hi),var(--green));border-color:var(--green-deep);color:#fff}
+.huntgame{background:rgba(255,250,232,.6);border:2px solid var(--brown);border-radius:4px;
+  box-shadow:inset 0 0 0 1px var(--line-soft)}
+html[data-theme="dark"] .huntgame{background:rgba(61,44,20,.6)}
+.huntgame label{font-family:var(--sc);letter-spacing:.12em;color:var(--brown-dark);font-weight:700}
+.weakrow .lbl{font-family:var(--sc);letter-spacing:.16em;color:var(--ink-faint)}
+.el{font-family:var(--sc);letter-spacing:.08em;border:1.5px solid rgba(76,48,19,.55);border-radius:3px;
+  box-shadow:inset 0 -3px 5px rgba(0,0,0,.25),0 1px 3px rgba(90,58,20,.35)}
+.el .stars{color:#ffe9a8;text-shadow:0 1px 0 #9a6a08}
+.card .spot{color:var(--ink-soft)} .card .spot b{color:var(--ink)}
+.card .weapon,.planboxes .weapon,.plandetails{background:rgba(255,250,232,.62);border:2px solid var(--brown);border-radius:4px;
+  box-shadow:inset 0 0 0 1px var(--line-soft),inset 0 0 24px rgba(180,140,75,.18)}
+html[data-theme="dark"] .card .weapon,html[data-theme="dark"] .planboxes .weapon,html[data-theme="dark"] .plandetails{background:rgba(61,44,20,.62)}
+.card .weapon b{color:var(--green-deep)} html[data-theme="dark"] .card .weapon b{color:#a8d47c}
+.plandetails>summary b{font-family:var(--sc);letter-spacing:.1em;color:var(--brown-dark)}
+.card .go,.morebtn{font-family:var(--sc);letter-spacing:.14em;font-weight:700;border-radius:3px;
+  background:linear-gradient(180deg,var(--green-hi),var(--green) 55%,var(--green-deep));color:#fff;
+  border:2px solid var(--green-deep);text-shadow:0 1px 2px rgba(0,0,0,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 6px rgba(68,104,42,.45)}
+.card .go:hover,.morebtn:hover{filter:brightness(1.06);color:#fff;
+  background:linear-gradient(180deg,var(--green-hi),var(--green) 55%,var(--green-deep))}
+.empty{background:rgba(255,250,232,.55);border:2px dashed var(--brown);border-radius:4px;font-style:italic;color:var(--ink-soft)}
+.empty b{font-family:var(--serif);color:var(--brown-dark);font-style:normal}
+.grid.list .card:hover{background:linear-gradient(180deg,rgba(124,184,76,.30),rgba(92,138,56,.22)),linear-gradient(180deg,var(--paper),var(--parchment))}
+
+/* ---- Ficha: notas del cazador ---- */
+dialog::backdrop{background:rgba(64,42,14,.55);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.sheet{border-radius:6px;color:var(--ink)}
+.sheet .head{background:transparent;border-bottom:2px solid var(--line-soft);position:relative;z-index:2}
+html[data-theme="light"] .sheet .head,html[data-theme="dark"] .sheet .head{background:transparent}
+.sheet .head h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,4.4vw,2.7rem);color:var(--brown-dark);line-height:1.05}
+.sheet .head .sub{font-family:var(--sc);letter-spacing:.14em;color:var(--green-deep);text-transform:none;font-weight:700}
+html[data-theme="dark"] .sheet .head .sub{color:#a8d47c}
+.dphoto{border:2px solid var(--line);border-radius:3px}
+.dphoto::after{content:"Punto débil";position:absolute;top:8px;left:8px;z-index:2;background:var(--red);color:#fff;
+  font-family:var(--sc);font-weight:700;letter-spacing:.1em;font-size:.72rem;padding:3px 9px 2px;
+  border:1.5px solid #7e1f14;border-radius:2px;box-shadow:0 3px 7px rgba(90,30,15,.4);white-space:nowrap}
+.closebtn{background:rgba(255,250,232,.9);border:2px solid var(--brown);border-radius:3px;color:var(--brown-dark)}
+.closebtn:hover{background:var(--green-pale);color:var(--brown-dark);border-color:var(--green-deep)}
+.dtabs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;padding:12px 18px 0;border-bottom:2px solid var(--brown);position:relative;z-index:2}
+.dtabs::before{content:"LB";display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:22px;padding:0 8px;margin:0 4px 8px 0;
+  border-radius:5px;background:linear-gradient(180deg,#fdf6e0,#e6d3a4);color:#4c3013;font-weight:800;font-size:.78rem;
+  border:1.5px solid #6e4a26;box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.dtabs::after{content:"RB";display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:22px;padding:0 8px;margin:0 0 8px 4px;
+  border-radius:5px;background:linear-gradient(180deg,#fdf6e0,#e6d3a4);color:#4c3013;font-weight:800;font-size:.78rem;
+  border:1.5px solid #6e4a26;box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.dtab{cursor:pointer;border:2px solid var(--brown);border-bottom:0;border-radius:7px 7px 0 0;clip-path:none;
+  background:linear-gradient(180deg,#e2cd9c,#d5ba7f);color:#5d4526;
+  font-family:var(--sc);letter-spacing:.08em;font-size:.95rem;padding:8px 18px 7px;min-height:2.5rem;
+  box-shadow:inset 0 1px 0 rgba(255,250,230,.7)}
+html[data-theme="dark"] .dtab{background:linear-gradient(180deg,#5a421f,#463213);color:#e2cf9f}
+.dtab:hover{color:var(--ink)}
+.dtab[aria-current="true"]{background:linear-gradient(180deg,#fdf3d7,var(--paper));color:var(--brown-dark);font-weight:700;
+  padding-top:12px;box-shadow:0 -3px 8px rgba(110,74,38,.25);border-color:var(--brown)}
+.sheet .body{position:relative;z-index:1}
+.sheet .body>section{border:2px solid var(--brown);border-radius:4px;background:rgba(255,250,232,.62);
+  box-shadow:inset 0 0 0 1px var(--line-soft),inset 0 0 24px rgba(180,140,75,.18);padding:14px 18px 16px}
+html[data-theme="dark"] .sheet .body>section{background:rgba(61,44,20,.62)}
+.sheet h3{font-family:var(--sc);letter-spacing:.16em;font-size:.98rem;color:var(--brown-dark);text-transform:none;
+  padding-bottom:6px;border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:8px}
+.sheet h3::before{content:"◆";color:var(--green);font-size:.7rem}
+.sheet h3::after{display:none}
+.gamepicker{background:rgba(255,250,232,.62);border:2px solid var(--brown)}
+html[data-theme="dark"] .gamepicker{background:rgba(61,44,20,.62)}
+.pickernote{color:var(--ink-soft)}
+.rec,.attack,.phasebox,.defcell,.storagenote,.confirmbox,.farmlist li,.revitem,.notes{
+  background:rgba(255,250,232,.6);border:1.5px solid var(--line);border-radius:4px;box-shadow:none;color:var(--ink)}
+html[data-theme="dark"] .rec,html[data-theme="dark"] .attack,html[data-theme="dark"] .phasebox,html[data-theme="dark"] .defcell,
+html[data-theme="dark"] .storagenote,html[data-theme="dark"] .confirmbox,html[data-theme="dark"] .farmlist li,
+html[data-theme="dark"] .revitem,html[data-theme="dark"] .notes{background:rgba(61,44,20,.6)}
+.rec .big{font-family:var(--serif);color:var(--brown-dark)}
+.rec .tagline,.rec .anote,ul.pieces .pwhy,ul.gear .gwhy{color:var(--ink-faint)}
+.slot{font-family:var(--sc);letter-spacing:.12em;background:transparent;border:0;color:var(--brown);border-radius:0;text-transform:none}
+ul.gear li{border-top:1px dotted var(--line-soft)}
+.defcell .num{font-family:var(--serif);color:var(--green-deep);text-shadow:none}
+html[data-theme="dark"] .defcell .num{color:#a8d47c}
+.defcell .lbl{font-family:var(--sc);letter-spacing:.14em;color:var(--ink-soft)}
+.defcell .sub{color:var(--ink-faint)}
+.elbar{font-weight:500;border-bottom:1px dotted var(--line-soft);padding:5px 2px}
+.elbar .track{height:10px;border-radius:2px;background:rgba(255,250,232,.8);border:1.5px solid var(--brown);overflow:hidden}
+html[data-theme="dark"] .elbar .track{background:rgba(36,24,9,.8)}
+.elbar .fill{border-radius:0}
+.elbar .val{color:var(--star);font-size:1.02rem;letter-spacing:.1em;font-weight:800;
+  text-shadow:0 1px 0 #9a6a08,0 0 6px rgba(233,169,22,.45)}
+table.parts,table.loot,table.hz,table.calc{background:rgba(255,250,232,.55);border:2px solid var(--brown)}
+html[data-theme="dark"] table.parts,html[data-theme="dark"] table.loot,html[data-theme="dark"] table.hz,html[data-theme="dark"] table.calc{background:rgba(61,44,20,.55)}
+table.parts th,table.loot th,table.hz th,table.calc th{font-family:var(--sc);letter-spacing:.12em;font-size:.82rem;
+  color:#f6ead0;background:linear-gradient(180deg,#7a5228,#5f3d17);font-weight:700;text-transform:none}
+table.parts td,table.loot td,table.hz td,table.calc td{border-bottom:1px solid var(--line-soft)}
+table.parts tbody tr:nth-child(even),table.loot tbody tr:nth-child(even),table.hz tbody tr:nth-child(even){background:rgba(185,154,99,.10)}
+.hz-good{color:var(--green-deep)} .hz-mid{color:var(--star-orange)} .hz-bad{color:var(--red-bright)}
+html[data-theme="dark"] .hz-good{color:#a8d47c}
+.dtype{font-family:var(--sc);letter-spacing:.08em;background:rgba(255,250,232,.7);border:1.5px solid var(--brown);border-radius:3px;color:var(--ink-soft)}
+.dtype.mine{background:linear-gradient(180deg,var(--green-hi),var(--green));border-color:var(--green-deep);color:#fff}
+.tip{border-left:3px solid var(--red);background:rgba(255,250,232,.6);border-radius:0;font-style:italic}
+html[data-theme="dark"] .tip{background:rgba(61,44,20,.6)}
+.warn{color:var(--red-bright)}
+.badge{font-family:var(--sc);letter-spacing:.08em;background:rgba(255,250,232,.7);border:1.5px solid var(--brown);border-radius:3px}
+.calcbar{background:linear-gradient(90deg,var(--green),var(--star))}
+
+/* ---- Paneles superpuestos: otra página del libro ---- */
+.panelhead{background:linear-gradient(180deg,#6b4520,#52320f);border-bottom:3px double #c9a35f}
+html[data-theme="light"] .panelhead,html[data-theme="dark"] .panelhead{background:linear-gradient(180deg,#6b4520,#52320f)}
+.panelhead h2{font-family:var(--serif);color:#ffe9b0}
+.panelbox{background:linear-gradient(180deg,var(--paper),var(--parchment));border:2px solid var(--brown);border-radius:4px;
+  box-shadow:inset 0 0 0 1px var(--line-soft),0 14px 34px rgba(60,38,12,.35)}
+.panelbox h2,details.fold>summary h2{font-family:var(--serif);color:var(--brown-dark)}
+.panelbox .sub{color:var(--ink-soft)}
+.togglebtn{font-family:var(--sc);letter-spacing:.1em;border-radius:3px;
+  background:linear-gradient(180deg,var(--green-hi),var(--green) 55%,var(--green-deep));color:#fff;
+  border:2px solid var(--green-deep);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.togglebtn[aria-pressed="false"]{background:rgba(255,250,232,.65);color:var(--ink);border-color:var(--brown);text-shadow:none}
+.farmlist .qty{color:var(--star-orange)}
+.minibtn.danger{color:var(--red-bright);border-color:var(--red-bright)}
+
+/* ---- Modo reto ---- */
+.quizsheet h2{font-family:var(--serif);color:var(--brown-dark)}
+.quizstage{background:
+    radial-gradient(ellipse 75% 70% at 50% 58%,rgba(255,250,230,.95),rgba(240,220,175,.55) 65%,transparent),
+    repeating-radial-gradient(circle at 78% 22%,transparent 0 26px,rgba(150,115,60,.16) 26px 27px),
+    linear-gradient(180deg,#f3e3ba,#e8d2a0);
+  border:2px solid var(--line);border-radius:3px}
+.quizclue b{color:var(--green-deep)}
+.quizopt{font-family:var(--sc);letter-spacing:.08em;border-radius:3px;color:var(--ink);
+  background:rgba(255,250,232,.7);border:1.5px solid var(--brown)}
+.quizopt:hover{background:linear-gradient(180deg,var(--green-hi),var(--green) 55%,var(--green-deep));color:#fff;border-color:var(--green-deep)}
+
+/* ---- Pie, Ko-fi, volver arriba ---- */
+footer{border-top:2px solid var(--brown);color:var(--ink-soft)}
+footer a{color:var(--green-deep);font-weight:700}
+html[data-theme="dark"] footer a{color:#a8d47c}
+.support{background:linear-gradient(180deg,var(--paper),var(--parchment));border:2px solid var(--brown);border-radius:4px;
+  box-shadow:inset 0 0 0 1px var(--line-soft)}
+.support .support-txt b{font-family:var(--serif);color:var(--brown-dark)}
+details.sources summary{font-family:var(--sc);letter-spacing:.12em;color:var(--brown-dark)}
+.kofibtn{font-family:var(--sc);letter-spacing:.12em;border-radius:3px;background:var(--red-bright);color:#fff;
+  border:2px solid #7e1f14;box-shadow:0 10px 24px rgba(90,30,15,.45);text-shadow:0 1px 2px rgba(0,0,0,.3)}
+html[data-theme="light"] .kofibtn,html[data-theme="dark"] .kofibtn{color:#fff}
+.kofibtn:hover{background:#a82c1c;filter:none}
+.totop{background:rgba(255,250,232,.92);border:2px solid var(--brown);border-radius:3px;color:var(--brown-dark)}
+.totop:hover{background:var(--green-pale);color:var(--brown-dark);border-color:var(--green-deep)}
+
+@media(max-width:980px){.quest-facts{grid-template-columns:1fr 1fr}.fact{border-bottom:1px solid var(--line-soft)}}
+@media(max-width:640px){
+  .wrap{padding:12px 8px 96px}
+  .hero{margin:0 0 14px}.quest-figure{margin:14px 14px 0}.quest-figure img{height:150px}
+  .hero .txt{padding:18px 16px 20px}.hero h1{font-size:1.9rem}
+  .equip{padding:14px 14px 18px}.controls .field{padding:8px}
+  .screen-bar{padding:10px 14px}.screen-bar .crumb{font-size:1.05rem}
+  .prompts{padding:9px 14px;gap:8px 16px}
+  .dtabs{padding:10px 10px 0}.dtab{padding:8px 12px 7px;font-size:.88rem}
+  .sheet .body>section{padding:12px 14px}
+  .stamp{font-size:.8rem;padding:2px 8px 1px}
+}
+
+/* Anula restos del tema anterior con mayor especificidad (calco) */
+html[data-theme] .hero h1{color:var(--brown-dark);background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:currentColor;text-shadow:none;letter-spacing:.01em}
+html[data-theme] .hero h1 .db{color:var(--green-deep)}
+html[data-theme="dark"] .hero h1 .db{color:#a8d47c}
+html[data-theme] .hero .txt{text-align:left}
+html[data-theme] .hero .stats{justify-content:flex-start}
+html[data-theme] .searchbar{background:rgba(255,250,232,.65);border:1.5px solid var(--brown);border-radius:4px;box-shadow:inset 0 0 0 1px var(--line-soft)}
+html[data-theme="dark"] .searchbar{background:rgba(61,44,20,.75)}
+html[data-theme] .toolbtn,html[data-theme] .qlink,html[data-theme] .quizbtn,html[data-theme] .gchip,html[data-theme] .pchip,html[data-theme] .logbtn{background:rgba(255,250,232,.65);color:var(--ink)}
+html[data-theme="dark"] .toolbtn,html[data-theme="dark"] .qlink,html[data-theme="dark"] .quizbtn,html[data-theme="dark"] .gchip,html[data-theme="dark"] .pchip,html[data-theme="dark"] .logbtn{background:rgba(61,44,20,.8);color:var(--ink)}
+html[data-theme] .toolbtn:hover,html[data-theme] .qlink:hover,html[data-theme] .quizbtn:hover,html[data-theme] .gchip:hover,html[data-theme] .pchip:hover,html[data-theme] .logbtn:hover,
+html[data-theme] .toolbtn[aria-pressed="true"],html[data-theme] .gchip[aria-pressed="true"],html[data-theme] .pchip[aria-pressed="true"],html[data-theme] .logbtn[aria-pressed="true"]{
+  background:linear-gradient(180deg,var(--green-hi),var(--green) 55%,var(--green-deep));color:#fff;border-color:var(--green-deep)}
+html[data-theme] .kindbadge{background:var(--red);color:#fff;border-color:#7e1f14}
+html[data-theme] .tag{background:rgba(255,250,232,.7);color:var(--ink-soft)}
+html[data-theme="dark"] .tag{background:rgba(61,44,20,.8)}
+html[data-theme] .tag.selected{background:linear-gradient(180deg,var(--green-hi),var(--green));color:#fff}
+html[data-theme] .huntgame,html[data-theme] .plandetails,html[data-theme] .card .weapon{background:rgba(255,250,232,.62)}
+html[data-theme="dark"] .huntgame,html[data-theme="dark"] .plandetails,html[data-theme="dark"] .card .weapon{background:rgba(61,44,20,.62)}
+html[data-theme] .card .go,html[data-theme] .morebtn{background:linear-gradient(180deg,var(--green-hi),var(--green) 55%,var(--green-deep));color:#fff;border-color:var(--green-deep)}
+html[data-theme] .dtab{background:linear-gradient(180deg,#e2cd9c,#d5ba7f);color:#5d4526}
+html[data-theme="dark"] .dtab{background:linear-gradient(180deg,#5a421f,#463213);color:#e2cf9f}
+html[data-theme] .dtab[aria-current="true"]{background:linear-gradient(180deg,#fdf3d7,var(--paper));color:var(--brown-dark)}
+html[data-theme] .sheet .body>section,html[data-theme] .gamepicker,html[data-theme] .rec,html[data-theme] .attack,html[data-theme] .phasebox,html[data-theme] .defcell{background:rgba(255,250,232,.62)}
+html[data-theme="dark"] .sheet .body>section,html[data-theme="dark"] .gamepicker,html[data-theme="dark"] .rec,html[data-theme="dark"] .attack,html[data-theme="dark"] .phasebox,html[data-theme="dark"] .defcell{background:rgba(61,44,20,.62)}
+html[data-theme] .kofibtn{background:var(--red-bright);color:#fff}
+html[data-theme] .fbadge{background:var(--red-bright);color:#fff}
+html[data-theme] .togglebtn{background:linear-gradient(180deg,var(--green-hi),var(--green) 55%,var(--green-deep));color:#fff}
+html[data-theme] .togglebtn[aria-pressed="false"]{background:rgba(255,250,232,.65);color:var(--ink)}
+
+html[data-theme] .elbar{grid-template-columns:58px minmax(0,1fr) 96px}
+html[data-theme] .elbar .val{font-size:.95rem;letter-spacing:.04em;white-space:nowrap}
+@media(max-width:560px){
+  html[data-theme] .dphoto{width:88px;height:88px}
+  html[data-theme] .sheet .head h2{font-size:1.65rem}
+  html[data-theme] .sheet .head .tag{padding:2px 7px;font-size:.74rem}
+}
+@media (prefers-reduced-motion:reduce){.card,.toolbtn,.qlink,.quizbtn{transition:none}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <header class="hero">
-    <img src="assets/hero.svg" alt="Arte oficial de Monster Hunter Wilds: Arkveld, el wyvern encadenado blanco, abalanzándose sobre una cazadora con su arma en una caverna">
-    <div class="veil"></div>
+  <header class="hero book">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <div class="screen-bar"><span class="crumb">Tablón de misiones<span class="sep">&gt;</span><span class="here">Aceptar nueva misión</span></span><span class="spacer"></span><span class="stamp">¡Completado!</span></div>
+    <figure class="quest-figure"><img src="assets/hero.svg" alt="Arte oficial de Monster Hunter Wilds: Arkveld, el wyvern encadenado blanco, abalanzándose sobre una cazadora con su arma en una caverna"><figcaption>Objetivo: consulta la guía de campo y prepara tu equipo antes de salir de caza.</figcaption></figure>
     <div class="txt">
-      <div class="quest-counter">Mostrador de misiones · Astera — Seliana</div>
-      <h1>¿Contra qué cazas hoy?</h1>
-      <p>310 monstruos de 10 juegos con plan de caza pieza a pieza para cada versión.</p>
-      <div class="hero-rule" aria-hidden="true"><span>◆ ◆ ◆</span></div>
+      <h1>Monster Hunter <span class="db">Database</span></h1>
+      <p>¿Contra qué cazas hoy? <b>310 monstruos de 10 juegos</b> con plan de caza pieza a pieza para cada versión, como las notas del cazador de Astera y Seliana.</p>
+      <div class="quest-facts">
+        <div class="fact"><div class="k">Recompensa</div><div class="v">14.400 <span class="z">z</span></div></div>
+        <div class="fact"><div class="k">Límite de tiempo</div><div class="v">50 min</div></div>
+        <div class="fact"><div class="k">Condiciones</div><div class="v">RC 4 o superior</div></div>
+        <div class="fact"><div class="k">Cliente</div><div class="v">Comisión de Investigación</div></div>
+      </div>
       <div class="stats" id="stats"></div>
     </div>
+    <div class="prompts" aria-hidden="true"><span class="prompt"><span class="btn-pad a">A</span> Confirmar</span><span class="prompt"><span class="btn-pad b">B</span> Volver</span><span class="prompt"><span class="btn-pad x">X</span> Buscar</span><span class="prompt"><span class="btn-shoulder">LB</span><span class="btn-shoulder">RB</span> Cambiar de pantalla</span></div>
   </header>
 
   <section class="searchbar" aria-label="Buscar monstruo y modo reto">
@@ -1300,7 +1690,7 @@ html[data-theme="light"] .totop:hover{background:var(--inset)}
       <input id="q" type="search" placeholder="Ej.: Rathian Dorada, Rajang, Arkveld…" autocomplete="off">
     </div>
     <button class="quizbtn" id="quizOpen" type="button">Modo reto</button>
-    <button class="themebtn" id="themeBtn" type="button" aria-pressed="false" aria-label="Cambiar a tema claro" title="Tema claro / oscuro estilo cazador"><span id="themeIcon" aria-hidden="true">☀</span></button>
+    <button class="themebtn" id="themeBtn" type="button" aria-pressed="false" aria-label="Cambiar a tema oscuro" title="Pergamino de noche / de día"><span id="themeIcon" aria-hidden="true">☾</span></button>
   </section>
 
   <div class="toolbar">
@@ -1317,8 +1707,10 @@ html[data-theme="light"] .totop:hover{background:var(--inset)}
     </nav>
   </div>
 
-  <section class="controls" id="controlsBox" aria-label="Filtros">
-    <div class="row">
+  <section class="controls book" id="controlsBox" aria-label="Filtros">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <div class="screen-bar"><span class="crumb">Equipo<span class="sep">&gt;</span><span class="here">Filtros de cacería</span></span><span class="spacer"></span><span class="stamp small">¡Nuevo!</span></div>
+    <div class="equip"><div class="row">
       <div class="field">
         <label for="fClass">Categoría</label>
         <select id="fClass"><option value="">Todas</option></select>
@@ -1355,8 +1747,12 @@ html[data-theme="light"] .totop:hover{background:var(--inset)}
     </div>
     <div class="chipslabel" id="gameChipsLabel">Filtrar la lista por juego (opcional)</div>
     <div class="gamechips" id="gameChips" role="group" aria-labelledby="gameChipsLabel"></div>
+    <p class="equip-note">El selector «Tu arma» vive aquí, dentro de Filtros: cámbialo y el plan de caza de cada ficha se adapta.</p>
+    </div>
+    <div class="prompts" aria-hidden="true"><span class="prompt"><span class="btn-pad a">A</span> Confirmar</span><span class="prompt"><span class="btn-pad b">B</span> Volver</span><span class="prompt"><span class="btn-pad y">Y</span> Ordenar</span></div>
   </section>
 
+  <div class="screen-bar notes-bar"><span class="crumb">Notas del cazador<span class="sep">&gt;</span><span class="here">Monstruos grandes</span></span><span class="spacer"></span><span class="stamp small">¡Completado!</span></div>
   <div class="resultline">
     <span class="n" id="count"></span>
     <span class="hint">Elige juego y versión en cada tarjeta: el plan se recalcula al instante.</span>
@@ -1437,7 +1833,8 @@ html[data-theme="light"] .totop:hover{background:var(--inset)}
 </dialog>
 
 <dialog id="detail" aria-labelledby="dTitle">
-  <div class="sheet">
+  <div class="sheet book">
+    <div class="screen-bar"><span class="crumb">Notas del cazador<span class="sep">&gt;</span><span class="here">Guía de campo</span></span><span class="spacer"></span><span class="stamp small">Ecología</span></div>
     <div class="head">
       <button class="closebtn" id="dClose" type="button" aria-label="Cerrar">✕</button>
       <div class="dphoto" id="dPhoto"><img id="dImg" alt=""><span class="fallback" id="dFallback" aria-hidden="true"></span></div>
@@ -1449,6 +1846,7 @@ html[data-theme="light"] .totop:hover{background:var(--inset)}
     </div>
     <nav class="dtabs" id="dTabs" aria-label="Secciones de la ficha"></nav>
     <div class="body" id="dBody"></div>
+    <div class="prompts" aria-hidden="true"><span class="prompt"><span class="btn-shoulder">LB</span><span class="btn-shoulder">RB</span> Cambiar pestaña</span><span class="prompt"><span class="btn-pad a">A</span> Confirmar</span><span class="prompt"><span class="btn-pad b">B</span> Volver</span></div>
   </div>
 </dialog>
 
@@ -5836,16 +6234,16 @@ render();
   function shortLabel(t){
     t = t.replace(/\s+/g, " ").trim();
     if(/^¿En qué juego/.test(t)) return "Cacería";
-    if(/^Debilidades/.test(t)) return "Debilidades";
-    if(/^Arma recomendada/.test(t)) return "Arma";
+    if(/^Debilidades/.test(t)) return "Ecología";
+    if(/^Arma recomendada/.test(t)) return "Plan de caza";
     if(/^Partes rompibles/.test(t)) return "Partes";
-    if(/^Zonas de impacto/.test(t)) return "Zonas";
+    if(/^Zonas de impacto/.test(t)) return "Fisiología";
     if(/^Calculadora/.test(t)) return "Calculadora";
     if(/^Armadura/.test(t)) return "Armadura";
     if(/^Equipo/.test(t)) return "Equipo";
     if(/^Comparador/.test(t)) return "Comparador";
     if(/^Objetos/.test(t)) return "Objetos";
-    if(/^Botín/.test(t)) return "Botín";
+    if(/^Botín/.test(t)) return "Recompensas";
     if(/ataque/i.test(t)) return "Ataques";
     if(/enfurecimiento|fases/i.test(t)) return "Fases";
     if(/^Tu registro/.test(t)) return "Registro";
@@ -5914,6 +6312,5 @@ render();
   }catch(e){}
 })();
 </script>
-<script data-goatcounter="https://monsterhunterdatabase.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body>
+<script data-goatcounter="https://monsterhunterdatabase.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
 </html>
