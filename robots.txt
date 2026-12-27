@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rafaordhi-debug.github.io/monster-hunter-database/sitemap.xml

@@ -7,10 +7,31 @@
 <meta name="theme-color" content="#0b0e11">
 <script>document.documentElement.dataset.theme = "dark";</script>
 <style>html{background:#0b0e11;color-scheme:dark}html[data-theme="light"]{background:#e6ddc9;color-scheme:light}</style>
-<link rel="icon" href="data:,">
+<link rel="canonical" href="https://rafaordhi-debug.github.io/monster-hunter-database/">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Monster Hunter Database (proyecto fan)">
+<meta name="application-name" content="Monster Hunter Database">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MH Database">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Monster Hunter Database",
+"url":"https://rafaordhi-debug.github.io/monster-hunter-database/",
+"description":"Base de datos fan de Monster Hunter: 310 monstruos de 10 juegos con debilidades, zonas de impacto, botín y plan de caza pieza a pieza (arma, armadura, joyas y talismán) para la versión que vayas a cazar.",
+"applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"es",
+"image":"https://rafaordhi-debug.github.io/monster-hunter-database/assets/og-image.png",
+"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+"isAccessibleForFree":true}
+</script>
 <title>Monster Hunter Database</title>
 <meta name="description" content="Base de datos fan de Monster Hunter: 310 monstruos de 10 juegos con debilidades, zonas de impacto, botín y plan de caza pieza a pieza (arma, armadura, joyas y talismán) para la versión que vayas a cazar.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Monster Hunter Database">
+<meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Monster Hunter Database">
 <meta property="og:description" content="310 monstruos de 10 juegos: debilidades, zonas de impacto, botín exacto donde hay fuente y plan de caza pieza a pieza para cada versión. Proyecto fan no oficial.">
 <meta property="og:url" content="https://rafaordhi-debug.github.io/monster-hunter-database/">
@@ -655,6 +676,11 @@ html[data-theme="light"] .cmpfield select,html[data-theme="light"] .huntgame sel
 html[data-theme="light"] .quizbtn:hover{color:#fff7e8}
 .themebtn{border-radius:9px;background:var(--inset);border-color:var(--goldline)}
 .toolbar{gap:8px}
+.weaponpick{display:flex;align-items:center;gap:7px;font-weight:700}
+.weaponpick select{min-height:2.75rem;border-radius:10px;padding:0 10px;background:var(--card2);color:var(--ink);border:1px solid var(--goldline,var(--line));font:inherit;font-weight:600;max-width:46vw}
+.gamepicker .weaponpick{margin-top:14px;flex-wrap:wrap}
+.gamepicker .weaponpick select{max-width:100%}
+#installBtn[hidden]{display:none}
 .toolbtn,.qlink,.clearbtn{border-radius:9px;background:linear-gradient(180deg,var(--plate-a),var(--plate-b));
   border:1px solid var(--line);letter-spacing:.03em;
   box-shadow:inset 0 1px 0 rgba(243,234,216,.06)}
@@ -878,6 +904,10 @@ html[data-theme="light"] .totop:hover{color:#fff7e8}
       <button class="toolbtn" id="viewGrid" type="button" aria-pressed="true">Parrilla</button>
       <button class="toolbtn" id="viewList" type="button" aria-pressed="false">Lista</button>
     </div>
+    <label class="weaponpick" for="tWeapon">Tu arma
+      <select id="tWeapon" aria-label="Tu tipo de arma"></select>
+    </label>
+    <button class="toolbtn" id="installBtn" type="button" hidden>Instalar app</button>
     <nav class="quicklinks" aria-label="Paneles de cazador">
       <button class="qlink" type="button" data-open="progFold" aria-haspopup="dialog">Progreso</button>
       <button class="qlink" type="button" data-open="logFold" aria-haspopup="dialog">Registro</button>
@@ -945,9 +975,9 @@ html[data-theme="light"] .totop:hover{color:#fff7e8}
     <p class="data-note">Los datos son <b>exactos</b> donde hay una fuente fiable completa y <b>orientativos</b> en el resto; cada ficha marca cuál de los dos es, así que cuando vayan marcados como orientativos tómalos como guía de farmeo, no como cifra oficial.</p>
     <details class="sources">
       <summary>Fuentes y notas de datos</summary>
-    <p>Catálogo de monstruos grandes, pequeños y variantes especiales (Mutantes de Generations, Apex de Rise, Elevados de Sunbreak, curtidos y archicurtidos de World/Iceborne y Wilds y Guardianes de Wilds) de las entregas principales, de la 1ª a la 6ª generación. Las debilidades son las habituales de cada monstruo en la saga; algún juego concreto puede ajustar valores, así que confirma en tus notas de cazador si vas a por un récord. El botín y las zonas de impacto son <b>exactos</b> donde hay fuente fiable completa, según Kiranico en español (Wilds y Rise/Sunbreak) y Monster Hunter World Chronicles en español (World/Iceborne): en Wilds, zonas de impacto de 40 monstruos del catálogo y botín de rango alto (también válido para curtido/archicurtido, que comparten materiales) de 39 de ellos —las fichas curtidas/archicurtidas usan los datos de su forma base—; en Rise/Sunbreak, zonas y botín por rango de los 78 monstruos grandes con ficha en la fuente; en World/Iceborne, botín por rango de 69 de los 70 monstruos grandes del catálogo (tablas de rango bajo de 18, de rango alto de 36 y de rango maestro de 60; solo Fatalis no tiene tabla de despiece/captura en la fuente y su botín sigue orientativo, igual que el rango maestro de Nergigante, Vaal Hazak, Deviljho y Bazelgeuse, sin tabla en la fuente) y zonas de impacto completas de 35 de ellos, los que tienen todas las partes nombradas en la fuente (en rango maestro se fusionan las zonas que cambian con el resto de la tabla) —en los otros 35 faltan nombres de parte, así que sus zonas siguen orientativas aunque su botín sea exacto—; y en Omega Planetes. Quedan fuera, con datos orientativos marcados como tales, entre otros Odogaron Ébano en Wilds, el botín de Arkveld Guardián (su fuente no lo lista) y Valstrax en Rise/Sunbreak. En el resto de juegos y monstruos siguen siendo rangos orientativos según la rareza del material y la zona, marcados como tales en cada ficha: tómalos como guía de farmeo, no como cifra oficial. En las fichas de Wilds de rango alto en adelante se añade la alternativa endgame artesana/Gogma como receta de qué buscar (infusiones, refuerzos y habilidades), porque depende de los rolls de cada jugador y no es un arma fabricable con nombre fijo; cada ficha incluye un comparador para ver dos planes del mismo monstruo lado a lado, una calculadora de daño por zona (exacta solo en los monstruos con zonas exactas ya metidas —40 de Wilds, 78 de Rise/Sunbreak, 35 de World/Iceborne y Omega— y estimación marcada en el resto) y, en cada plan, el botón «Qué me falta para este plan»: suma los materiales del arma, las cinco piezas, las joyas y el talismán, ordenados por lo que desbloquea antes una versión usable, con el monstruo y la parte de origen de cada material y la opción de marcar lo que ya tienes. Las cantidades de esa lista son exactas solo donde la receta está verificada (piezas de Wilds y Rise/Sunbreak de los planes y último paso de la katana final en Wilds, Rise/Sunbreak, World/Iceborne y Generations Ultimate, según gamertw y Kiranico en español); en el resto la cantidad va marcada como orientativa/sin verificar. El buscador inverso busca por material, joya, pieza o habilidad e indica qué monstruos lo sueltan, en qué juego y en qué fichas aparece recomendado, distinguiendo exacto de orientativo. El arma recomendada es la forma final del árbol indicado para el juego que elijas en «Cazar en» en la tarjeta o en la ficha de cada monstruo (por defecto, el juego del filtro o, si no filtras, el más reciente en el que aparece), con una alternativa de daño bruto y otra más fácil de conseguir. El selector «Versión que vas a cazar» es independiente de tu progreso: solo ofrece las versiones que existen de verdad en ese juego (rango bajo, rango alto, rango maestro o G, curtido y archicurtido en World/Iceborne y Wilds, anómalo y elevado en Sunbreak, y la versión brutal «Protocolo Planetes (brutal)» de Omega Planetes en Wilds) y al cambiarla se recalculan el peligro efectivo, el nivel de arma, las cinco piezas de armadura, las joyas y el talismán, los objetos, el botín y las notas de ataques. «Mi progreso» ya no rebaja el plan: solo te avisa de si esa versión está por encima de tu punto. La defensa recomendada (mínima para que su golpe fuerte no te mate de una y cómoda para aguantar dos) es un rango orientativo calculado para la escala de cada juego —400 de defensa en Wilds no equivalen a 400 en World— y depende también de tu vida total, la comida, la resistencia elemental y el ataque concreto que te pegue, así que no es una garantía matemática. La armadura se concreta pieza a pieza (cabeza, pecho, brazos, cintura y piernas) para ese mismo juego, con una alternativa y, contra cada monstruo, las joyas concretas con su nombre y cantidad y el talismán concreto que ponerte (en los juegos donde el talismán sale al azar, la habilidad y ranuras exactas que buscar); nunca se recomienda un set forjado con materiales del propio monstruo al que vas a cazar.</p>
+    <p>Catálogo de monstruos grandes, pequeños y variantes especiales (Mutantes de Generations, Apex de Rise, Elevados de Sunbreak, curtidos y archicurtidos de World/Iceborne y Wilds y Guardianes de Wilds) de las entregas principales, de la 1ª a la 6ª generación. Las debilidades son las habituales de cada monstruo en la saga; algún juego concreto puede ajustar valores, así que confirma en tus notas de cazador si vas a por un récord. El botín y las zonas de impacto son <b>exactos</b> donde hay fuente fiable completa, según Kiranico en español (Wilds y Rise/Sunbreak) y Monster Hunter World Chronicles en español (World/Iceborne): en Wilds, zonas de impacto de 40 monstruos del catálogo y botín de rango alto (también válido para curtido/archicurtido, que comparten materiales) de 39 de ellos —las fichas curtidas/archicurtidas usan los datos de su forma base—; en Rise/Sunbreak, zonas y botín por rango de los 78 monstruos grandes con ficha en la fuente; en World/Iceborne, botín por rango de 69 de los 70 monstruos grandes del catálogo (tablas de rango bajo de 18, de rango alto de 36 y de rango maestro de 60; solo Fatalis no tiene tabla de despiece/captura en la fuente y su botín sigue orientativo, igual que el rango maestro de Nergigante, Vaal Hazak, Deviljho y Bazelgeuse, sin tabla en la fuente) y zonas de impacto completas de 35 de ellos, los que tienen todas las partes nombradas en la fuente (en rango maestro se fusionan las zonas que cambian con el resto de la tabla) —en los otros 35 faltan nombres de parte, así que sus zonas siguen orientativas aunque su botín sea exacto—; y en Omega Planetes. Quedan fuera, con datos orientativos marcados como tales, entre otros Odogaron Ébano en Wilds, el botín de Arkveld Guardián (su fuente no lo lista) y Valstrax en Rise/Sunbreak. En el resto de juegos y monstruos siguen siendo rangos orientativos según la rareza del material y la zona, marcados como tales en cada ficha: tómalos como guía de farmeo, no como cifra oficial. En las fichas de Wilds de rango alto en adelante se añade la alternativa endgame artesana/Gogma como receta de qué buscar (infusiones, refuerzos y habilidades), porque depende de los rolls de cada jugador y no es un arma fabricable con nombre fijo; cada ficha incluye un comparador para ver dos planes del mismo monstruo lado a lado, una calculadora de daño por zona (exacta solo en los monstruos con zonas exactas ya metidas —40 de Wilds, 78 de Rise/Sunbreak, 35 de World/Iceborne y Omega— y estimación marcada en el resto) y, en cada plan, el botón «Qué me falta para este plan»: suma los materiales del arma, las cinco piezas, las joyas y el talismán, ordenados por lo que desbloquea antes una versión usable, con el monstruo y la parte de origen de cada material y la opción de marcar lo que ya tienes. Las cantidades de esa lista son exactas solo donde la receta está verificada (piezas de Wilds y Rise/Sunbreak de los planes y último paso de la katana final en Wilds, Rise/Sunbreak, World/Iceborne y Generations Ultimate, según gamertw y Kiranico en español); en el resto la cantidad va marcada como orientativa/sin verificar. El buscador inverso busca por material, joya, pieza o habilidad e indica qué monstruos lo sueltan, en qué juego y en qué fichas aparece recomendado, distinguiendo exacto de orientativo. El selector «Tu arma» (visible en la barra superior, en Filtros, en Mi progreso y dentro de cada ficha, siempre sincronizado) adapta el arma recomendada y las joyas propias de cada tipo (guardia para lanza y lanza pistola, artillería para lanza pistola y hacha cargada, As de la cornamusa para cuerno de caza, potenciadores de disparo y elemento para arco y ballestas, etc.), también en Omega Planetes, cuyo set exacto de katana solo se muestra si llevas katana. Los nombres exactos de forma final por tipo de arma constan en 81 de 84 combinaciones elemento-tipo en Wilds (faltan lanza, hacha espada y hacha cargada de hielo, sin árbol de Jin Dahaad), 59 de 84 en World/Iceborne (no hay ballesta pesada de Alatreon) y 14 de 84 en Rise/Sunbreak, verificados en gamertw, Monster Hunter World Chronicles y Mtwildwood en español; el resto sigue marcado «sin verificar». El arma recomendada es la forma final del árbol indicado para el juego que elijas en «Cazar en» en la tarjeta o en la ficha de cada monstruo (por defecto, el juego del filtro o, si no filtras, el más reciente en el que aparece), con una alternativa de daño bruto y otra más fácil de conseguir. El selector «Versión que vas a cazar» es independiente de tu progreso: solo ofrece las versiones que existen de verdad en ese juego (rango bajo, rango alto, rango maestro o G, curtido y archicurtido en World/Iceborne y Wilds, anómalo y elevado en Sunbreak, y la versión brutal «Protocolo Planetes (brutal)» de Omega Planetes en Wilds) y al cambiarla se recalculan el peligro efectivo, el nivel de arma, las cinco piezas de armadura, las joyas y el talismán, los objetos, el botín y las notas de ataques. «Mi progreso» ya no rebaja el plan: solo te avisa de si esa versión está por encima de tu punto. La defensa recomendada (mínima para que su golpe fuerte no te mate de una y cómoda para aguantar dos) es un rango orientativo calculado para la escala de cada juego —400 de defensa en Wilds no equivalen a 400 en World— y depende también de tu vida total, la comida, la resistencia elemental y el ataque concreto que te pegue, así que no es una garantía matemática. La armadura se concreta pieza a pieza (cabeza, pecho, brazos, cintura y piernas) para ese mismo juego, con una alternativa y, contra cada monstruo, las joyas concretas con su nombre y cantidad y el talismán concreto que ponerte (en los juegos donde el talismán sale al azar, la habilidad y ranuras exactas que buscar); nunca se recomienda un set forjado con materiales del propio monstruo al que vas a cazar.</p>
     <p>Las imágenes de cada monstruo son su <b>dibujo/icono oficial de tablón de misiones</b> (el ilustrado que sale junto al objetivo de caza), no el render 3D: <b>307 de los 310</b> monstruos llevan su icono propio, incluidos los curtidos y archicurtidos con su marco de color, recopilados de Kiranico y de la wiki de la comunidad. Solo quedan <b>3 excepciones con su render oficial</b>, porque no se ha podido conseguir un icono oficial propio para ellos: <b>Fatalis Carmesí, Fatalis Blanco y Wudwud</b>. La ilustración de cabecera y de la tarjeta social es <b>arte oficial de Monster Hunter Wilds</b> (Arkveld frente a una cazadora). Monster Hunter, sus monstruos y ese arte son propiedad de Capcom.</p>
-    <p>Los nombres de armas, piezas de armadura, joyas, talismanes y materiales concretos van con el <b>nombre oficial en español de cada juego</b> y el nombre en inglés entre paréntesis, para que puedas buscarlos en guías. La localización cambia entre entregas (la misma joya no se llama igual en World, Rise y Wilds, y en los clásicos hay abreviaturas oficiales tal cual), así que cada nombre está verificado contra su juego. Donde no se ha podido verificar el nombre oficial en español, el nombre queda en inglés marcado como <b>«sin verificar»</b> en vez de inventar una traducción. El recuento actual tras esta revisión: <b>0 combinaciones pieza-juego sin verificar</b> (las de Generations, Generations Ultimate y MH3 Ultimate quedaron resueltas contra Kiranico en español y la wiki de MH3 Ultimate; donde un set recomendado no existía en ese juego —Tigrex S en Generations y en MH3 Ultimate— se sustituyó por el set real equivalente, Tigrex EX S y Lagiacrus S), <b>25 piezas de Portable 3rd sin localización española</b> y <b>0 nombres de joya sin verificar</b>: la antigua «Joya de sutura 1» de Rise/Sunbreak resultó no existir —en ese juego no hay joya antisangrado— y la ficha ahora lo dice tal cual, con la alternativa de pez sushi/filetes y agacharse. La versión brutal de Omega Planetes también quedó verificada contra Capcom en español: es la misión permanente de dificultad superalta «Protocolo Planetes (brutal)» y da Datos Omega 2.0 (Omega Data 2.0) para el equipo Omega α y las armas verdaderas; ya es una versión seleccionable en su ficha. De los árboles de arma, <b>29 de las 60 combinaciones juego-elemento</b> tienen ya el nombre exacto de la katana final verificado en español (Wilds salvo hielo, Rise/Sunbreak, World/Iceborne, Generations Ultimate y Generations, contra Kiranico en español y gamertw/Mtwildwood en español); quedan <b>31 combinaciones sin nombre exacto de katana</b> —Freedom Unite, Tri, Portable 3rd (sin localización española), MH3 Ultimate, MH4 Ultimate y el hielo de Wilds, donde no hay katana de Jin Dahaad—, descritas por su árbol («la katana de Zinogre») y marcadas. Para los demás tipos de arma el nombre exacto de la forma final sigue sin verificar, salvo la artesana/Gogma de Wilds. Siguen también sin verificar los materiales genéricos («escama/gema/manto de X») de las fichas sin botín exacto; en las fichas con botín exacto los materiales ya van con su nombre oficial en español. Portable 3rd nunca salió de Japón, así que no tiene localización española: sus nombres van en inglés marcados como «sin localización española». Los árboles de arma («la katana de Zinogre») y los materiales genéricos («escama/gema/manto de X») describen el árbol o el tipo de material, no son el nombre oficial exacto de cada arma o material en cada juego, y van marcados como «sin verificar» allí donde aparecen; cuando el nombre oficial concreto está verificado, se cita entre «» con su inglés entre paréntesis.</p>
+    <p>Los nombres de armas, piezas de armadura, joyas, talismanes y materiales concretos van con el <b>nombre oficial en español de cada juego</b> y el nombre en inglés entre paréntesis, para que puedas buscarlos en guías. La localización cambia entre entregas (la misma joya no se llama igual en World, Rise y Wilds, y en los clásicos hay abreviaturas oficiales tal cual), así que cada nombre está verificado contra su juego. Donde no se ha podido verificar el nombre oficial en español, el nombre queda en inglés marcado como <b>«sin verificar»</b> en vez de inventar una traducción. El recuento actual tras esta revisión: <b>0 combinaciones pieza-juego sin verificar</b> (las de Generations, Generations Ultimate y MH3 Ultimate quedaron resueltas contra Kiranico en español y la wiki de MH3 Ultimate; donde un set recomendado no existía en ese juego —Tigrex S en Generations y en MH3 Ultimate— se sustituyó por el set real equivalente, Tigrex EX S y Lagiacrus S), <b>25 piezas de Portable 3rd sin localización española</b> y <b>0 nombres de joya sin verificar</b>: la antigua «Joya de sutura 1» de Rise/Sunbreak resultó no existir —en ese juego no hay joya antisangrado— y la ficha ahora lo dice tal cual, con la alternativa de pez sushi/filetes y agacharse. La versión brutal de Omega Planetes también quedó verificada contra Capcom en español: es la misión permanente de dificultad superalta «Protocolo Planetes (brutal)» y da Datos Omega 2.0 (Omega Data 2.0) para el equipo Omega α y las armas verdaderas; ya es una versión seleccionable en su ficha. De los árboles de arma, <b>30 de las 60 combinaciones juego-elemento</b> tienen ya el nombre exacto de la katana final verificado en español (Wilds —en hielo la de Blangonga, «Blangongadón», porque no hay katana de Jin Dahaad—, Rise/Sunbreak, World/Iceborne, Generations Ultimate y Generations, contra Kiranico en español y gamertw/Mtwildwood en español); quedan <b>30 combinaciones sin nombre exacto de katana</b> —Freedom Unite, Tri, Portable 3rd (sin localización española), MH3 Ultimate y MH4 Ultimate—, descritas por su árbol («la katana de Zinogre») y marcadas. Para los demás tipos de arma el nombre exacto de la forma final consta en <b>81 de 84 combinaciones elemento-tipo en Wilds, 59 de 84 en World/Iceborne y 14 de 84 en Rise/Sunbreak</b>; el resto sigue marcado «sin verificar», salvo la artesana/Gogma de Wilds, que es receta y no nombre fijo. Siguen también sin verificar los materiales genéricos («escama/gema/manto de X») de las fichas sin botín exacto; en las fichas con botín exacto los materiales ya van con su nombre oficial en español. Portable 3rd nunca salió de Japón, así que no tiene localización española: sus nombres van en inglés marcados como «sin localización española». Los árboles de arma («la katana de Zinogre») y los materiales genéricos («escama/gema/manto de X») describen el árbol o el tipo de material, no son el nombre oficial exacto de cada arma o material en cada juego, y van marcados como «sin verificar» allí donde aparecen; cuando el nombre oficial concreto está verificado, se cita entre «» con su inglés entre paréntesis.</p>
     <p>Fuentes consultadas:
       <a href="https://monsterhunter.fandom.com/es/wiki/MHWI:_Monstruos" target="_blank" rel="noopener">Wiki Monster Hunter (monstruos por juego)</a> ·
       <a href="https://samurai-gamers.com/monsterhunterworld/monster-elemental-weaknesses/" target="_blank" rel="noopener">Debilidades en World/Iceborne</a> ·
@@ -1706,6 +1736,8 @@ function syncProgressUI(){
   var pg = $("progGame"); if(pg && pg.options.length) pg.value = state.progress.game;
   var pw = $("progWeapon"); if(pw && pw.options.length) pw.value = state.weapon;
   var fw = $("fWeapon"); if(fw && fw.options.length) fw.value = state.weapon;
+  var tw = $("tWeapon"); if(tw && tw.options.length) tw.value = state.weapon;
+  var dw = $("dWeapon"); if(dw && dw.options.length) dw.value = state.weapon;
   var st = $("progStage"); if(st) st.value = String(state.progress.stage);
   var rk = $("progRank"); if(rk) rk.value = state.progress.rank;
   var tg = $("progToggle");
@@ -1719,6 +1751,14 @@ function syncProgressUI(){
   var lf = $("logFilter"); if(lf) lf.value = state.logFilter || "";
 }
 
+/* Cambia el tipo de arma desde cualquier selector (barra, Filtros, Mi
+   progreso o ficha) y deja todos sincronizados y guardados. */
+function setWeapon(i){
+  state.weapon = i;
+  saveState();
+  syncProgressUI();
+  render();
+}
 function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
 function slug(s){ return norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
 function imgSrc(m){ return "assets/monsters/" + slug(m.name) + ".svg"; }
@@ -1736,8 +1776,12 @@ function photoAttrs(m){
 }
 function planSummary(m, game, version){
   var d = defenseRec(m, game, version);
+  var pick = pickTree(game, m.w1, m, version);
+  var named = namedWeapon(game, m.w1, WEAPONS[state.weapon]);
+  var namedOk = named && (named.src === pick.main ||
+    (TREES[game] && TREES[game][m.w1] && TREES[game][m.w1].src === pick.main));
   return 'Plan: <b>'+WEAPONS[state.weapon].noun+' de '+
-    pickTree(game, m.w1, m, version).main+'</b> · defensa ~'+d.min+'–'+d.comfy+
+    (namedOk ? named.src+' «'+named.name+'»' : pick.main)+'</b> · defensa ~'+d.min+'–'+d.comfy+
     ' <span class="planmore">ver detalle ▾</span>';
 }
 function imgTag(m, eager){
@@ -1758,7 +1802,9 @@ function initControls(){
   });
   WEAPONS.forEach(function(w,i){
     var o=document.createElement("option"); o.value=i; o.textContent=w.name; $("fWeapon").appendChild(o);
+    var o2=document.createElement("option"); o2.value=i; o2.textContent=w.name; $("tWeapon").appendChild(o2);
   });
+  $("tWeapon").value = state.weapon;
   var chips = $("gameChips");
   var all = document.createElement("button");
   all.type="button"; all.className="gchip"; all.textContent="Todos los juegos";
@@ -1786,7 +1832,8 @@ function initControls(){
   $("fKind").addEventListener("change", function(e){ state.kind=e.target.value; render(); });
   $("fClass").addEventListener("change", function(e){ state.cls=e.target.value; render(); });
   $("fWeak").addEventListener("change", function(e){ state.weak=e.target.value; render(); });
-  $("fWeapon").addEventListener("change", function(e){ state.weapon=parseInt(e.target.value,10); saveState(); render(); });
+  $("fWeapon").addEventListener("change", function(e){ setWeapon(parseInt(e.target.value,10)); });
+  $("tWeapon").addEventListener("change", function(e){ setWeapon(parseInt(e.target.value,10)); });
   $("fSort").addEventListener("change", function(e){ state.sort=e.target.value; render(); });
   $("clear").addEventListener("click", function(){
     state.q=""; state.cls=""; state.weak=""; state.game=""; state.sort="name"; state.huntGames={}; state.huntVersions={};
@@ -2931,9 +2978,103 @@ why:"Tenderizer +10 activa Punto débil y Expert suma afinidad pegando a su punt
 return {label:"Para pegar", name:"«Joya maza 1» / «Joya maza 3» (Tenderizer Jwl 1/3) hasta Maza +10 y «J. experto 3» (+5 Experto) (Expert Jwl 3) para la afinidad",
 why:"Maza +10 activa Punto débil y Experto suma afinidad pegando a su punto débil ("+m.spot.toLowerCase()+")."};
 }
+
+/* Joyas/habilidades propias de tu tipo de arma. Nombres exactos en Wilds
+   (Red Gauge en español) y World/Iceborne (Monster Hunter World Chronicles
+   en español); en Rise/Sunbreak y clásicos va la habilidad con la joya
+   marcada orientativa/sin verificar cuando no consta el nombre oficial. */
+function weaponGear(game, m){
+  var w = WEAPONS[state.weapon], noun = w.noun;
+  var el = m.w1.toLowerCase();
+  var elJewel = {Fuego:"fuego",Agua:"agua",Rayo:"rayo",Hielo:"hielo",Draco:"draco"}[m.w1];
+  var T = {
+    "katana":{skill:"Desenfunde crítico / envainado veloz",
+      wilds:"«Joya desenfunde II» ×2 (Desenfunde crítico) y «Joya envainado 1» ×3 (Envainado veloz)",
+      world:"«Joya de desenfunde 2» ×3 (Bonus al desenfundar) y «Joya de enfundado 1» ×3 (Desenfunde veloz)",
+      why:"Tu daño sale de contraatacar y envainar: esas joyas convierten cada envainado en crítico y te dejan salir antes del peligro."},
+    "espada grande":{skill:"Carga veloz / desenfundado",
+      wilds:"«Joya carga veloz II» ×2 (Carga veloz) y «Joya desenfunde II» ×2 (Desenfunde crítico)",
+      world:"«Joya cargadora 2» ×3 (Tiempo de carga) y «Joya de desenfunde 2» ×2 (Bonus al desenfundar)",
+      why:"Cargas antes el tajo verdadero y el primer golpe, que es el que cuenta, sale crítico."},
+    "espadas dobles":{skill:"Elemento crítico / aguante",
+      wilds:"«Joya crítico elemental II» ×2 (Elemento crítico), «Joya refresco 2» ×2 (Aguante) y «Joya "+elJewel+" II» ×2 (Ataque de "+el+")",
+      world:"«Joya de refresco 2» ×2 (Bonus de adrenalina) y «Joya de "+elJewel+" 1» ×3 (Ataque de "+el+")",
+      why:"Pegás muchos golpes elementales por segundo: elemento y aguante para no salir del modo demoníaco."},
+    "espada y escudo":{skill:"Desenfunde crítico / elemento",
+      wilds:"«Joya desenfunde II» ×2 (Desenfunde crítico) y «Joya "+elJewel+" II» ×2 (Ataque de "+el+")",
+      world:"«Joya de desenfunde 2» ×2 (Bonus al desenfundar) y «Joya de "+elJewel+" 1» ×3 (Ataque de "+el+")",
+      why:"Golpeas rápido y con elemento; y puedes usar objetos con el arma desenvainada, así que llevas el apoyo del grupo."},
+    "lanza":{skill:"Guardia y mejora de guardia",
+      wilds:"«Joya muro II» ×2 (Bloqueo mejorado), «Joya escudo 1» ×1 (Escudo: bloquea lo imbloqueable) y «Joya guardián II» ×1 (Bloqueo agresivo)",
+      world:"«Joya de guardia 1» ×3 (Guardia mejorada; o «Joya de guardia+ 4» ×1 y una más) y «Joya escudo 2» ×1 (Escudo)",
+      why:"Tu escudo es tu defensa: con guardia no te empujan ni te quitan casi vida al bloquear, y sigues pinchando sin soltar la posición."},
+    "lanza pistola":{skill:"Artillería, guardia y más carga",
+      wilds:"«Joya artillería II» ×2 (Artillería), «Joya cargada 2» ×1 (Más carga) y «Joya muro II» ×2 (Bloqueo mejorado)",
+      world:"«Joya de artillería 1» ×3 (Artillería; o «Joya de artillería+ 4» ×1 y una más), «Joya almacén 2» ×1 (Bonus capacidad) y «Joya de guardia 1» ×2 (Guardia mejorada)",
+      why:"El daño de tus disparos y del fuego wyvern no depende del punto débil: artillería y una carga extra lo suben todo, y la guardia te mantiene pegado."},
+    "hacha espada":{skill:"Carga prolongada / mutación rápida",
+      wilds:"«Joya aumento II» ×2 (Carga prolongada) y «Joya mutación II» ×2 (Mutación rápida)",
+      world:"«Joya de aumento 2» ×2 (Carga prolongada)",
+      why:"Más tiempo en modo espada y cambios de forma rápidos: ahí está tu daño."},
+    "hacha cargada":{skill:"Artillería y carga de viales",
+      wilds:"«Joya artillería II» ×2 (Artillería), «Joya carga II» ×2 (Maestro de cargas) y «Joya muro 1» ×1 (Bloqueo mejorado para el punto de guardia)",
+      world:"«Joya de artillería 1» ×3 (Artillería; o «Joya de artillería+ 4» ×1 y una más), «Joya almacén 2» ×1 (Bonus capacidad) y «Joya de guardia 1» ×1 (Guardia mejorada)",
+      why:"Tus descargas de viales son daño fijo: artillería las sube y cargar viales antes acorta cada ciclo."},
+    "glaive insecto":{skill:"Bonus ataque en salto / elemento",
+      wilds:"«Joya vuelo 2» ×2 (Bonus ataque en salto) y «Joya "+elJewel+" II» ×2 (Ataque de "+el+")",
+      world:"«Joya de vuelo 2» ×2 (Bonus ataque en salto) y «Joya de "+elJewel+" 1» ×3 (Ataque de "+el+")",
+      why:"Con los tres extractos y daño en salto castigas desde el aire, donde muchos ataques no te alcanzan."},
+    "martillo":{skill:"As del aturdimiento / agotador",
+      wilds:"«Joya boxeo II» ×2 (As del aturdimiento), «Joya débil II» ×2 (Agotador) y «Joya carga veloz II» ×1 (Carga veloz)",
+      world:"«Joya de boxeo 2» ×3 (Bonus al aturdir) y «Joya débil 1» ×3 (Bonus agotador)",
+      why:"Tu trabajo es la cabeza: aturdirlo y agotarlo abre ventanas de daño para todo el grupo."},
+    "cuerno de caza":{skill:"Maestro de cuerno (As de la cornamusa)",
+      wilds:"«Joya músico 2» ×1 (As de la cornamusa) y «Joya boxeo II» ×2 (As del aturdimiento)",
+      world:"«Joya del músico 1» ×1 (Bonus cornamusa; o «Joya del músico+ 4» ×1) y «Joya de boxeo 2» ×2 (Bonus al aturdir)",
+      why:"Alargas tus melodías para no parar de pegar a la cabeza: apoyo y aturdimiento a la vez."},
+    "arco":{skill:"Constitución, aguante y disparo cargado",
+      wilds:"«Joya salud 1» ×3 (Constitución), «Joya refresco 2» ×2 (Aguante), «Joya carga veloz II» ×2 (Carga veloz) y «Joya "+elJewel+" II» ×2 (Ataque de "+el+")",
+      world:"«Joya de salud 2» ×3 (Bonus evasión/Constitución), «Joya de arco poderoso 2» ×1 (Arquero maestro) y «Joya de "+elJewel+" 1» ×3 (Ataque de "+el+")",
+      why:"Sin aguante no hay disparos cargados: constitución y aguante te dejan encadenar el baile de esquivas pegando con elemento."},
+    "ballesta ligera":{skill:"Disparo elemental y andanada",
+      wilds:"«Joya "+elJewel+" II» ×2 (Ataque de "+el+"), «Joya andanada 3» ×1 (Andanada rápida) y «Joya puntería II» ×1 (Balística)",
+      world:"«Joya de "+elJewel+" 1» ×3 (Ataque de "+el+") y «Joya tirofijo 1» ×1 (Bonus tiro especial)",
+      why:"Tu munición elemental es el daño: súbela y mantén la distancia crítica con balística."},
+    "ballesta pesada":{skill:"Disparo perforante/abanico y escudo",
+      wilds:"«Joya perforante 3» ×1 (Disparo perforante) o «Joya abanico 3» ×1 (Disparo abanico) según tu munición, «Joya escudo 1» ×1 (Escudo) y «Joya puntería II» ×1 (Balística)",
+      world:"«Joya perforante 3» ×1 (Disparo perforante) o «Joya abanico 3» ×1 (Disparo abanico) según tu munición, y «Joya escudo 2» ×1 (Escudo)",
+      why:"Eres artillería con escudo: potencia tu munición principal y bloquea lo que no puedas esquivar."}
+  };
+  var t = T[noun];
+  if(!t) return null;
+  var name;
+  if(game === "wilds") name = t.wilds + " (joyas de arma)";
+  else if(game === "world") name = t.world;
+  else if(game === "rise") name = "Habilidad: " + t.skill + " · joya concreta sin verificar en Rise/Sunbreak (orientativo: busca esa habilidad en la herrería)";
+  else name = "Habilidad: " + t.skill + " · joya concreta sin verificar en " + GAMES[game] + " (orientativo)";
+  return {slot:"Tu arma", label:"Para tu "+noun+": "+t.skill, name:name, why:t.why};
+}
 function gearPlan(game, m, version){
 version = version || versionFor(m, game);
 var vTier = versionTier(version);
+if(m.name === "Omega Planetes" && game === "wilds" && WEAPONS[state.weapon].noun !== "katana"){
+var ow = WEAPONS[state.weapon];
+var oNamed = namedWeapon("wilds", "Rayo", ow);
+var oGear = weaponGear("wilds", m);
+return { short:"Amuleto desafío II (set γ) o III (sin γ) + «Joya resistencia al fuego 1» ×3",
+lines:[
+{slot:"Arma", label:"Tu "+ow.noun+" de rayo"+(oNamed ? ": «"+oNamed.name+"» (de "+oNamed.src+")" : " (nombre exacto sin verificar)"),
+name:(oGear ? oGear.name : "joyas de rayo")+" y «Joya rayo II» ×2 (Ataque de rayo) en los huecos de arma que te queden",
+why:"Contra Omega el rol de daño va a las patas con rayo ★★★ (la unidad trasera es la zona más débil al draco). El set exacto de katana «Rayo del cielo» no es el tuyo: lleva la forma final de rayo de tu tipo de arma con sus joyas propias y ataque de rayo."},
+{slot:"Set γ", label:"Joyas de armadura del set γ (orientativo para tu arma)",
+name:"«Joya serie 3» (Chain Jewel [3]) ×1, «Joya desafiante 3» (Challenger Jewel [3]) ×2, «Joya venganza 2» (Counter Jewel [2]) ×3, «Joya resistencia al fuego 1» (Fire Res Jewel [1]) ×3 y «Joya resistencia al rayo 1» (Thunder Res Jewel [1]) ×2",
+why:"Agitador 5, Contraataque 3, Poder latente 3, Poder máximo 3 y Agallas (tenacidad). Aun así el total de fuego queda en -7: sin inmunidad a la plaga. Ajusta las joyas de arma a tu tipo: las de arriba son las de tu "+ow.noun+"."},
+{slot:"Sin γ", label:"Joyas de la alternativa sin γ (orientativo para tu arma)",
+name:"«Joya serie 3» (Chain Jewel [3]) ×1, «Joya envainado 1» (Sheath Jewel [1]) ×3, «Joya poderosa 2» (Mighty Jewel [2]) ×2, «Joya fénix 2» (Phoenix Jewel [2]) ×2, «Joya ablandadora 3» (Tenderizer Jewel [3]) ×1, «Joya cordura 1» (Sane Jewel [1]) ×2 y «Joya resistencia al fuego 1» (Fire Res Jewel [1]) ×3",
+why:"Explotar debilidad 5, Potenciador crítico 3, Agitador 3 y Resistencia al fuego 3, con inmunidad a la plaga de fuego si comes verduras con toque final (+20 en total)."}],
+charm:"Con el set γ ponte el «Amuleto desafío II» (Challenger Charm II); con la alternativa sin γ, el «Amuleto desafío III» (Challenger Charm III).",
+note:"En Wilds hay joyas de armadura y joyas de arma y no se pueden intercambiar: las de tu "+ow.noun+" van en el arma y las defensivas, en la armadura. Los sets γ/sin γ son los del plan de katana adaptados: la armadura y la resistencia al fuego valen igual, pero las joyas de arma son las de tu tipo."};
+}
 if(m.name === "Omega Planetes" && game === "wilds"){
 return { short:"Amuleto desafío II (set γ) o III (sin γ) + «Joya resistencia al fuego 1» ×3",
 lines:[
@@ -2958,6 +3099,8 @@ return {slot:"Joya "+(i+1), label:g.label, name:g[jewelKey], why:g.why};
 });
 lines.push(Object.assign({slot:"Joya"}, survivalGear(game, version)));
 lines.push(Object.assign({slot:"Joya"}, offenseGear(game, m, version)));
+var wg = weaponGear(game, m);
+if(wg) lines.push(wg);
 if(vTier >= 3){
 lines.unshift({slot:"Versión", label:"Extra por ser "+versionLabel(m, game, version).toLowerCase(),
 name: game === "wilds"? "3× «Joya protección 1» (Protection Jewel [1]) + 3× «Joya voluntad 1» (Steadfast Jewel [1]) y Agallas (tenacidad) (Guts (Tenacity)) con 3 piezas γ":
@@ -3204,6 +3347,112 @@ var NAMED_LS = {
         Draco:{final:"Piscis tembloroso (Trembling Pisces)"},
         Raw:{final:"Govandan abrasador (Blistering Govandan)"} }
 };
+
+/* Nombres exactos de forma final por tipo de arma (además de la katana de
+   NAMED_LS), verificados en español: Wilds en gamertw, World/Iceborne en
+   Monster Hunter World Chronicles y Rise/Sunbreak en Mtwildwood.
+   Recuento de combinaciones elemento-tipo con nombre exacto (de 84 por
+   juego): Wilds 81 (faltan lanza, hacha espada y hacha cargada de hielo:
+   no hay árbol de Jin Dahaad para ellas), World/Iceborne 59 (no hay
+   ballesta pesada de Alatreon) y Rise/Sunbreak 14. El resto sigue marcado
+   «sin verificar». Cuando la forma final no es del árbol principal se
+   indica su árbol en src (p. ej. Blangonga para el hielo de Wilds). */
+var NAMED_WPN = {
+  wilds:{
+    Fuego:{"espada grande":"Hoja ígnea Rathalos","espadas dobles":"Amor de wyverns",
+      "espada y escudo":"Corona","lanza":"Lanza de prominencia","lanza pistola":"Grajo carmesí",
+      "hacha espada":"Partefuegos Rath","hacha cargada":"Filo de Bardichion",
+      "glaive insecto":"Rathmaul Danza Ígnea","martillo":"Martillo huracán",
+      "cuerno de caza":"Rathalos feroz","arco":"Filamento oscuro",
+      "ballesta ligera":"Metrathlleta Fénix",
+      "ballesta pesada":{name:"Gigaullido Gravios",src:"Gravios"}},
+    Agua:{"espada grande":"Akanesasu","espadas dobles":"Anochecer",
+      "espada y escudo":"Kurenawi Ougi","lanza":"Kimi ga Kiru","lanza pistola":"Mizumori",
+      "hacha espada":"Tajada partidora","hacha cargada":"Navaja definitiva",
+      "glaive insecto":"Naganagi curvado","martillo":"Martillo de Sinter",
+      "cuerno de caza":"Campana citadora","arco":"Maná celestial",
+      "ballesta ligera":"Niebla de Niflheim","ballesta pesada":"Rugido montañoso"},
+    Rayo:{"espada grande":"Gran filo de Lagia","espadas dobles":"Levin Acrus",
+      "espada y escudo":"Gran espada Lagia","lanza":"Gran lanza Acrus",
+      "lanza pistola":"Lanza pistola Exlagia","hacha espada":"Gran hacha relámpago",
+      "hacha cargada":"Hoja Vankrom","glaive insecto":"Glaive relampagia fractal",
+      "martillo":"Gran martillo torbellino","cuerno de caza":"Lagia tonante",
+      "arco":"Lanzarrayos masivo","ballesta ligera":"Truenacrus Rex",
+      "ballesta pesada":"Cañón Thunderblitz"},
+    Hielo:{"katana":{name:"Blangongadón",src:"Blangonga"},
+      "espada grande":"Precipicio Metallam","espadas dobles":"Precipicio Ulokiem",
+      "espada y escudo":"Precipicio Mateptro","lanza pistola":"Precipicio Lohamata",
+      "glaive insecto":"Precipicio Geumgel","martillo":"Precipicio Logamtu",
+      "cuerno de caza":"Precipicio Kovira",
+      "arco":{name:"Singha Sharanga",src:"Blangonga"},
+      "ballesta ligera":{name:"Catapulta de cola",src:"Blangonga"},
+      "ballesta pesada":"Precipicio Malmiam"},
+    Draco:{"espada grande":"Lamorak reforzado","espadas dobles":"Ywain inspirado",
+      "espada y escudo":"Artorius guía","lanza":"Beaumains purificador",
+      "lanza pistola":"Bors leal","hacha espada":"Perceval indómito",
+      "hacha cargada":"Galván permanente","glaive insecto":"Tor impasible",
+      "martillo":"Bedivere exultante","cuerno de caza":"Galahad estridente",
+      "arco":"Arco de Tristram","ballesta ligera":"Caius expiador",
+      "ballesta pesada":"Aeternal Palamedes"},
+    Raw:{"espada grande":"Sable de oscuridad","espadas dobles":"Garras voraces",
+      "espada y escudo":"Ankh de explorador","lanza":"Escudo implacable",
+      "lanza pistola":"Arma traidora","hacha espada":"Voluntad del espíritu",
+      "hacha cargada":"Miseria","glaive insecto":"Truco engañoso",
+      "martillo":"Ojo terrible","cuerno de caza":"Son lúgubre",
+      "arco":"Visión de desespero","ballesta ligera":"Rayo de locura",
+      "ballesta pesada":"Ableben Abzug"}
+  },
+  world:{
+    Fuego:{"espada grande":"Filo Glavenus II","espadas dobles":"Ciudades ardientes+",
+      "espada y escudo":"Cuchilla Glavenus II","lanza":"Fuego de Svarog+",
+      "lanza pistola":"Cazadora Glavenus II","hacha espada":"Machacador Glavenus II",
+      "hacha cargada":"Exigente abrasador+","glaive insecto":"Teuza ardiente+",
+      "martillo":"Isshata abrasadora+","cuerno de caza":"Cuerno infernal+",
+      "arco":"Flecha Glavenus II","ballesta ligera":"Saeta Glavenus",
+      "ballesta pesada":"Igna ardiente"},
+    Agua:{"hacha espada":"Estróbilo negro","arco":"Plánula Negra"},
+    Rayo:{"espadas dobles":"Chispas de déspota","espada y escudo":"Rayo del déspota",
+      "lanza pistola":"Flogisto del déspota","hacha cargada":"Ráfaga rayo déspota",
+      "glaive insecto":"Duorayo de déspota","martillo":"Crujido del déspota",
+      "arco":"Prontirrayo déspota","ballesta pesada":"Rayo leal"},
+    Hielo:{"espada y escudo":{name:"Nephilim Glacia",src:"Legiana"},
+      "hacha espada":{name:"Hector Glacia",src:"Legiana"},
+      "cuerno de caza":{name:"Lilim Glacia",src:"Legiana"},
+      "arco":{name:"Mist Glacia",src:"Legiana"},
+      "ballesta pesada":{name:"Franz Glacia",src:"Legiana"}},
+    Draco:{"espada grande":"Revolución Alatreon","espadas dobles":"Locura Alatreon",
+      "espada y escudo":"Estrella de Alatreon","lanza":"Rayo de Alatreon",
+      "lanza pistola":"Fundido de Alatreon","hacha espada":"Cosecha negra",
+      "hacha cargada":"Morfofilo de Alatreon","glaive insecto":"Albadash",
+      "martillo":"Metamorfo Alatreon","cuerno de caza":"Revivir de Alatreon",
+      "arco":"Mandato de Alatreon","ballesta ligera":"Dominador Alatreon"},
+    Raw:{"espada grande":"Filo parteluz","espadas dobles":"Sables parteluz",
+      "espada y escudo":"Espada parteluz","lanza":"Lanza parteluz",
+      "lanza pistola":"Lanza pistola parteluz","hacha espada":"Hacha parteluz",
+      "hacha cargada":"Hacha carg. parteluz","glaive insecto":"Presa parteluz",
+      "martillo":"Martillo parteluz","cuerno de caza":"Cuerno parteluz",
+      "arco":"Arco parteluz","ballesta ligera":"Saeta parteluz",
+      "ballesta pesada":"Cañón parteluz"}
+  },
+  rise:{
+    Agua:{"lanza pistola":"Harae no Toboshi+","hacha espada":"Separación emotiva+",
+      "martillo":"Martillo iluminador+"},
+    Rayo:{"ballesta pesada":"Creación del opresor"},
+    Hielo:{"espada grande":"Serasilfo alado","espada y escudo":"Noble Ana Palas",
+      "hacha espada":"Niddoq perverso","cuerno de caza":"Eisfyl sonoro"}
+  }
+};
+/* Nombre exacto de la forma final para tu tipo de arma, si consta.
+   Devuelve {name, src} o null; src es el árbol del que sale esa forma. */
+function namedWeapon(game, element, w){
+  var t = TREES[game] && TREES[game][element];
+  if(!t) return null;
+  var e = NAMED_WPN[game] && NAMED_WPN[game][element] && NAMED_WPN[game][element][w.noun];
+  if(e) return (typeof e === "string") ? {name:e, src:t.src} : e;
+  if(w.noun === "katana" && NAMED_LS[game] && NAMED_LS[game][element])
+    return {name:NAMED_LS[game][element].final, src:t.src};
+  return null;
+}
 function isSelf(candidate, m){
   return m.name.indexOf(candidate) >= 0 || candidate.indexOf(m.name) >= 0;
 }
@@ -3221,12 +3470,11 @@ function pickTree(game, element, m, version){
   return { main:main, goal:null, easy:easy, kind:(main === t.src ? (t.kind || "") : "daño bruto") };
 }
 function weaponLabel(w, src, game, element){
-  var label = w.the + " de " + src;
-  if(w.noun === "katana" && NAMED_LS[game] && NAMED_LS[game][element] &&
-     TREES[game] && TREES[game][element] && TREES[game][element].src === src){
-    label += " («" + NAMED_LS[game][element].final + "» en su forma final)";
+  var named = namedWeapon(game, element, w);
+  if(named && (named.src === src || (TREES[game][element] && TREES[game][element].src === src))){
+    return w.the + " de " + named.src + " («" + named.name + "» en su forma final)";
   }
-  return label;
+  return w.the + " de " + src;
 }
 /* Juego de caza de un monstruo: primero el que elijas en su tarjeta o ficha;
    si no has elegido, el del filtro de la lista; y si tampoco, el más reciente. */
@@ -3243,10 +3491,11 @@ function weaponLine(m, game, version){
   var pick = pickTree(game, m.w1, m, version);
   var lvl = versionTier(version) >= 3 ? " (forma final, mejorada/aumentada al máximo)" :
     versionTier(version) === 0 ? " (mejorada al máximo de rango bajo)" : "";
-  var named = WEAPONS[state.weapon].noun === "katana" && NAMED_LS[game] && NAMED_LS[game][m.w1] &&
-    TREES[game] && TREES[game][m.w1] && TREES[game][m.w1].src === pick.main;
+  var named = namedWeapon(game, m.w1, WEAPONS[state.weapon]);
+  var namedOk = named && (named.src === pick.main ||
+    (TREES[game][m.w1] && TREES[game][m.w1].src === pick.main));
   return 'Arma concreta ('+GAMES[game]+', '+versionLabel(m, game, version)+'): <b>'+WEAPONS[state.weapon].noun+' de '+
-    pick.main+'</b>'+(named ? ' («'+NAMED_LS[game][m.w1].final+'»)' : ' · nombre exacto sin verificar')+lvl+' · '+m.w1.toLowerCase()+' ★★★';
+    (namedOk ? named.src : pick.main)+'</b>'+(namedOk ? ' («'+named.name+'»)' : ' · nombre exacto sin verificar')+lvl+' · '+m.w1.toLowerCase()+' ★★★';
 }
 function armorLine(m, game, version){
   version = version || versionFor(m, game);
@@ -3858,10 +4107,7 @@ function initPanel(){
     state.progress.rank = Math.max(0, Math.min(999, parseInt(e.target.value,10) || 0));
     saveState(); paintProgHint(); render();
   });
-  pw.addEventListener("change", function(e){
-    state.weapon = parseInt(e.target.value,10); $("fWeapon").value = state.weapon; saveState(); paintProgHint(); render();
-  });
-  $("fWeapon").addEventListener("change", function(){ pw.value = state.weapon; paintProgHint(); });
+  pw.addEventListener("change", function(e){ setWeapon(parseInt(e.target.value,10)); });
   $("progToggle").addEventListener("click", function(){
     state.progress.enabled = !state.progress.enabled;
     this.setAttribute("aria-pressed", state.progress.enabled);
@@ -4630,6 +4876,7 @@ function openDetail(m){
   }
   dImg.src = imgSrc(m);
   $("dTitle").textContent = m.name;
+  document.title = m.name + " · debilidad, botín y plan de caza | Monster Hunter Database";
   var game0 = gameFor(m), version0 = versionFor(m, game0);
   $("dSub").textContent = m.cls + (isVariant(m) ? " · " + m.kind : isSmall(m) ? " · Pequeño" : "") +
     " · Peligro " + effectiveDiff(m, version0) + "/5" +
@@ -4780,6 +5027,13 @@ function renderDetail(m, game, version){
         }).join("") +
       '</div>' +
       '<p class="pickernote">' + versionNote(m, game, version) + '</p>') +
+      '<label class="weaponpick" for="dWeapon">Tu arma' +
+        '<select id="dWeapon" aria-label="Tu tipo de arma">' +
+          WEAPONS.map(function(w2, i){
+            return '<option value="'+i+'"'+(i===state.weapon ? ' selected' : '')+'>'+w2.name+'</option>';
+          }).join("") +
+        '</select></label>' +
+      '<p class="pickernote">El plan de abajo (arma, joyas y talismán) está calculado para tu <b>'+w.name+'</b>: cámbiala aquí y se recalcula sin salir de la ficha.</p>' +
       '<p class="pickernote">' + (m.games.length===1
         ? m.name+' solo aparece en <b>'+GAMES[game]+'</b>, así que todo el plan es para ese juego.'
         : 'Plan calculado para <b>'+GAMES[game]+'</b>'+(version ? ' en su versión <b>'+versionLabel(m, game, version)+'</b>' : '')+'. Pulsa otro juego u otra versión y el peligro, el arma, la armadura pieza a pieza, las joyas, el talismán, la defensa recomendada y el botín de abajo se recalculan.') +
@@ -4909,6 +5163,16 @@ function renderDetail(m, game, version){
       if(again) again.focus({preventScroll:true});
     });
   });
+  var dWeaponSel = $("dWeapon");
+  if(dWeaponSel) dWeaponSel.addEventListener("change", function(e){
+    var sheet = document.querySelector(".sheet");
+    var y = sheet ? sheet.scrollTop : 0;
+    setWeapon(parseInt(e.target.value, 10));
+    renderDetail(m, game, version);
+    if(sheet) sheet.scrollTop = y;
+    var again = $("dWeapon");
+    if(again) again.focus({preventScroll:true});
+  });
   $("dBody").querySelectorAll(".pchip").forEach(function(chip){
     chip.addEventListener("click", function(){
       var newGame = chip.dataset.game || game;
@@ -4926,7 +5190,7 @@ function renderDetail(m, game, version){
   });
 }
 $("dClose").addEventListener("click", function(){ $("detail").close(); });
-$("detail").addEventListener("close", function(){ syncUrl(null); });
+$("detail").addEventListener("close", function(){ syncUrl(null); document.title = "Monster Hunter Database"; });
 $("detail").addEventListener("click", function(e){
   if(e.target === $("detail")) $("detail").close();
 });
@@ -5152,5 +5416,40 @@ render();
   }catch(e){}
 })();
 </script>
-<script data-goatcounter="https://monsterhunterdatabase.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+
+<script>
+/* App instalable: botón solo cuando el navegador lo permite y service
+   worker para abrir sin conexión tras la primera visita. Todo protegido:
+   si el marco o el origen no lo soportan, la web sigue igual. */
+(function(){
+  var deferred = null;
+  var btn = document.getElementById("installBtn");
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferred = e;
+    if(btn) btn.hidden = false;
+  });
+  if(btn) btn.addEventListener("click", function(){
+    if(!deferred) return;
+    btn.hidden = true;
+    deferred.prompt();
+    if(deferred.userChoice) deferred.userChoice.then(function(){ deferred = null; }, function(){ deferred = null; });
+  });
+  window.addEventListener("appinstalled", function(){
+    deferred = null;
+    if(btn) btn.hidden = true;
+  });
+  try{
+    if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+      window.addEventListener("load", function(){
+        navigator.serviceWorker.register("sw.js").then(function(reg){
+          if(reg && reg.update) reg.update();
+        }).catch(function(){ /* sin service worker en esta copia: no pasa nada */ });
+      });
+    }
+  }catch(e){}
+})();
+</script>
+<script data-goatcounter="https://monsterhunterdatabase.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
 </html>
