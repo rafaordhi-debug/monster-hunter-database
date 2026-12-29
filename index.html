@@ -5946,6 +5946,118 @@ html[data-theme] body dialog.imgviewer .closebtn{
     animation:imgViewerIn .2s ease-out}
   @keyframes imgViewerIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 }
+/* ===== Mejoras: voz, siguiente objetivo, ruta, checklist y estadísticas ===== */
+html[data-theme] body .voicebtn{flex:none;width:48px;height:48px;min-height:48px;border-radius:999px;
+  border:1px solid var(--line);background:var(--inset);color:var(--amber-hi,#ffc766);
+  display:grid;place-items:center;cursor:pointer;padding:0}
+html[data-theme] body .voicebtn[hidden]{display:none}
+html[data-theme] body .voicebtn svg{width:22px;height:22px}
+html[data-theme] body .voicebtn:hover{border-color:var(--amber);color:var(--amber-hi,#ffc766)}
+html[data-theme] body .voicebtn.listening{background:var(--amber);color:#221603;border-color:var(--amber)}
+@media(prefers-reduced-motion:no-preference){
+  html[data-theme] body .voicebtn.listening{animation:voicePulse 1.1s ease-in-out infinite}
+  @keyframes voicePulse{0%,100%{box-shadow:0 0 0 0 rgba(232,163,61,.45)}50%{box-shadow:0 0 0 9px rgba(232,163,61,0)}}
+}
+html[data-theme] body .voicemsg{margin:10px 2px 0;color:#f4eedd;font-size:.95rem;line-height:1.45;
+  text-shadow:0 1px 3px rgba(0,0,0,.7)}
+html[data-theme] body .voicemsg[hidden]{display:none}
+html[data-theme] body .nextobj-home{margin-top:14px;max-width:640px}
+html[data-theme] body .nextobj{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:rgba(14,16,12,.74);border:1px solid rgba(232,196,138,.4);color:#f4eedd;
+  padding:10px 14px;clip-path:var(--cut-sm,none);line-height:1.4}
+html[data-theme] body .nextobj .nolabel{font-family:var(--display);letter-spacing:.06em;
+  text-transform:uppercase;color:#ffc766;font-size:.92rem;white-space:nowrap}
+html[data-theme] body .nextobj .notext{flex:1 1 220px;min-width:0;overflow-wrap:break-word}
+html[data-theme] body .nextobj .noreason{color:#cfc7b2;font-size:.92rem}
+html[data-theme] body .nextobj button{flex:none;min-height:44px;padding:8px 16px;cursor:pointer;
+  border:1px solid var(--amber);background:transparent;color:#ffc766;font-weight:700;border-radius:9px}
+html[data-theme] body .nextobj button:hover{background:var(--amber);color:#221603}
+html[data-theme] body .nextobj-panel{margin-top:16px;background:var(--inset);
+  border:1px solid var(--line);padding:16px;clip-path:var(--cut-sm,none);line-height:1.55}
+html[data-theme] body .nextobj-panel h3{margin:0 0 8px;font-family:var(--display);
+  letter-spacing:.04em;color:var(--amber-hi);font-size:1.25rem}
+html[data-theme] body .nextobj-panel .norow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+html[data-theme] body .nextobj-panel img{width:84px;height:84px;object-fit:contain;flex:none}
+html[data-theme] body .nextobj-panel .notext{flex:1 1 240px;min-width:0;overflow-wrap:break-word}
+html[data-theme] body .nextobj-panel button{min-height:48px;padding:10px 18px;cursor:pointer;
+  border:1px solid var(--amber);background:transparent;color:var(--amber-hi);font-weight:700;border-radius:9px}
+html[data-theme] body .nextobj-panel button:hover{background:var(--amber);color:#221603}
+html[data-theme="light"] body .nextobj-panel button:hover{color:#fff7e8}
+
+html[data-theme] body .routebox{margin:16px 0 6px;border:1px solid var(--line);
+  background:var(--panel-soft);padding:16px;clip-path:var(--cut-sm,none)}
+html[data-theme] body .routebox h4{margin:0 0 6px;font-family:var(--display);font-size:1.3rem;
+  letter-spacing:.04em;color:var(--amber-hi)}
+html[data-theme] body .routebox>p{margin:0 0 12px;line-height:1.55;color:var(--ink-soft)}
+html[data-theme] body .routelist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+html[data-theme] body .routestep{border:1px solid var(--line-soft);background:var(--inset);
+  padding:14px 16px;line-height:1.55;min-width:0}
+html[data-theme] body .routestep .rhead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+html[data-theme] body .routestep .rstep{font-family:var(--display);letter-spacing:.06em;
+  text-transform:uppercase;color:var(--amber-hi);font-size:.95rem;white-space:nowrap}
+html[data-theme] body .routestep .rname{font-weight:800;font-size:1.08rem;overflow-wrap:break-word}
+html[data-theme] body .routestep .rest{margin-left:auto;color:var(--amber-hi);font-weight:700;
+  white-space:normal;text-align:right}
+html[data-theme] body .routestep .runlock{color:var(--ink-soft);margin-top:4px;overflow-wrap:break-word}
+html[data-theme] body .routestep ul{margin:10px 0 0;padding-left:20px;display:grid;gap:5px}
+html[data-theme] body .routestep li{overflow-wrap:break-word}
+html[data-theme] body .routestep .rtip{margin-top:10px;color:var(--ink-soft)}
+html[data-theme] body .routestep .minibtn{margin-top:12px;min-height:44px}
+html[data-theme] body .routenote{margin-top:12px;color:var(--ink-faint);font-size:.92rem;line-height:1.55}
+
+html[data-theme] body .checklist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+html[data-theme] body .checklist li{min-width:0}
+html[data-theme] body .checklist label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;
+  border:1px solid var(--line-soft);background:var(--inset);padding:14px 16px;line-height:1.5;
+  overflow-wrap:break-word}
+html[data-theme] body .checklist input[type="checkbox"]{flex:none;width:26px;height:26px;
+  min-height:26px;margin:1px 0 0;accent-color:var(--amber);cursor:pointer}
+html[data-theme] body .checklist li.done label{opacity:.68}
+html[data-theme] body .checklist li.done .checktxt{text-decoration:line-through}
+html[data-theme] body .checkfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+html[data-theme] body .checkfoot .checkmsg{color:var(--ink-soft);font-weight:600}
+
+html[data-theme] body .logstats{margin:14px 0 4px;border:1px solid var(--line);
+  background:var(--inset);padding:16px;clip-path:var(--cut-sm,none);line-height:1.55}
+html[data-theme] body .logstats h3{margin:0 0 10px;font-family:var(--display);
+  letter-spacing:.04em;color:var(--amber-hi);font-size:1.25rem}
+html[data-theme] body .logstats h4{margin:18px 0 8px;font-family:var(--display);
+  letter-spacing:.04em;color:var(--ink);font-size:1.08rem}
+html[data-theme] body .logstats p{margin:0 0 8px;color:var(--ink-soft)}
+html[data-theme] body .statnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+html[data-theme] body .statnum{border:1px solid var(--line-soft);background:var(--panel-soft);
+  padding:12px;text-align:center;min-width:0}
+html[data-theme] body .statnum .n{display:block;font-family:var(--display);font-size:1.9rem;
+  line-height:1;color:var(--amber-hi)}
+html[data-theme] body .statnum .l{display:block;margin-top:6px;color:var(--ink-soft);font-size:.9rem;line-height:1.35}
+html[data-theme] body .statbars{display:grid;gap:9px}
+html[data-theme] body .statbar{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr) 34px;
+  gap:10px;align-items:center}
+html[data-theme] body .statbar .slabel{min-width:0;overflow-wrap:break-word;line-height:1.35}
+html[data-theme] body .statbar .track{display:block;height:14px;background:var(--panel-soft);
+  border:1px solid var(--line-soft);overflow:hidden}
+html[data-theme] body .statbar .fill{display:block;height:100%;background:var(--amber);min-width:3px}
+html[data-theme] body .statbar .sval{font-weight:800;color:var(--amber-hi);text-align:right}
+html[data-theme] body .weekchart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:8px;align-items:end;margin-top:6px}
+html[data-theme] body .weekday{display:grid;gap:6px;justify-items:center;min-width:0}
+html[data-theme] body .weekday .wbar{width:100%;max-width:44px;height:74px;display:flex;
+  align-items:flex-end;background:var(--panel-soft);border:1px solid var(--line-soft)}
+html[data-theme] body .weekday .wfill{display:block;width:100%;background:var(--olive,#8a9a5b);min-height:0}
+html[data-theme] body .weekday .wval{font-weight:800;color:var(--amber-hi);font-size:.92rem}
+html[data-theme] body .weekday .wlab{color:var(--ink-faint);font-size:.86rem;text-transform:capitalize}
+@media(max-width:640px){
+  html[data-theme] body .nextobj .rest,html[data-theme] body .routestep .rest{margin-left:0;text-align:left}
+  html[data-theme] body .statnums{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  html[data-theme] body .statnum{padding:10px 6px}
+  html[data-theme] body .statnum .n{font-size:1.55rem}
+  html[data-theme] body .statbar{grid-template-columns:minmax(84px,118px) minmax(0,1fr) 30px;gap:8px}
+  html[data-theme] body .logstats{padding:14px 12px}
+  html[data-theme] body .routebox{padding:14px 10px;margin-left:-10px;margin-right:-10px}
+  html[data-theme] body .routestep{padding:13px 10px}
+  html[data-theme] body .routestep ul{padding-left:16px}
+}
+
 </style>
 </head>
 <body>
@@ -5974,8 +6086,10 @@ html[data-theme] body dialog.imgviewer .closebtn{
             <span class="pin red" aria-hidden="true"></span>
             <span class="sr-only">Buscar monstruo</span>
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-            <input id="q" type="search" placeholder="Buscar monstruo… («rath», «zinogre»)" autocomplete="off" aria-label="Buscar monstruo">
+            <input id="q" type="search" placeholder="Buscar monstruo…" autocomplete="off" aria-label="Buscar monstruo">
+            <button class="voicebtn" id="voiceBtn" type="button" hidden aria-pressed="false" aria-label="Buscar por voz" title="Buscar por voz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></button>
           </label>
+          <p class="voicemsg" id="voiceMsg" role="status" hidden></p>
         </div>
         <nav class="actions" aria-label="Menú principal">
           <button class="qlink action selected" type="button" data-open="progFold" aria-haspopup="dialog" aria-label="Mi progreso: coronas y monstruos cazados"><span class="ico" aria-hidden="true">♛</span><b>Mi progreso</b></button>
@@ -5983,6 +6097,7 @@ html[data-theme] body dialog.imgviewer .closebtn{
           <button class="qlink action" type="button" data-open="revFold" aria-haspopup="dialog" aria-label="Buscador inverso: del material al monstruo"><span class="ico" aria-hidden="true">⚒</span><b>Buscador inverso</b></button>
           <button class="quizbtn action" id="quizOpen" type="button" aria-label="Modo reto: adivina el monstruo"><span class="ico" aria-hidden="true">☠</span><b>Modo reto</b></button>
         </nav>
+        <div class="nextobj-home" id="nextObjectiveHome"></div>
       </div>
     </div>
   </header>
@@ -6080,6 +6195,7 @@ html[data-theme] body dialog.imgviewer .closebtn{
     <p>Catálogo de monstruos grandes, pequeños y variantes especiales (Mutantes de Generations, Apex de Rise, Elevados de Sunbreak, curtidos y archicurtidos de World/Iceborne y Wilds y Guardianes de Wilds) de las entregas principales, de la 1ª a la 6ª generación. Las debilidades son las habituales de cada monstruo en la saga; algún juego concreto puede ajustar valores, así que confirma en tus notas de cazador si vas a por un récord. El botín y las zonas de impacto son <b>exactos</b> donde hay fuente fiable completa, según Kiranico en español (Wilds y Rise/Sunbreak) y Monster Hunter World Chronicles en español (World/Iceborne): en Wilds, zonas de impacto de 40 monstruos del catálogo y botín de rango alto (también válido para curtido/archicurtido, que comparten materiales) de 39 de ellos —las fichas curtidas/archicurtidas usan los datos de su forma base—; en Rise/Sunbreak, zonas y botín por rango de los 78 monstruos grandes con ficha en la fuente; en World/Iceborne, botín por rango de 69 de los 70 monstruos grandes del catálogo (tablas de rango bajo de 18, de rango alto de 36 y de rango maestro de 60; solo Fatalis no tiene tabla de despiece/captura en la fuente y su botín sigue orientativo, igual que el rango maestro de Nergigante, Vaal Hazak, Deviljho y Bazelgeuse, sin tabla en la fuente) y zonas de impacto completas de 35 de ellos, los que tienen todas las partes nombradas en la fuente (en rango maestro se fusionan las zonas que cambian con el resto de la tabla) —en los otros 35 faltan nombres de parte, así que sus zonas siguen orientativas aunque su botín sea exacto—; y en Omega Planetes. Quedan fuera, con datos orientativos marcados como tales, entre otros Odogaron Ébano en Wilds, el botín de Arkveld Guardián (su fuente no lo lista) y Valstrax en Rise/Sunbreak. En el resto de juegos y monstruos siguen siendo rangos orientativos según la rareza del material y la zona, marcados como tales en cada ficha: tómalos como guía de farmeo, no como cifra oficial. En las fichas de Wilds de rango alto en adelante se añade la alternativa endgame artesana/Gogma como receta de qué buscar (infusiones, refuerzos y habilidades), porque depende de los rolls de cada jugador y no es un arma fabricable con nombre fijo; cada ficha incluye un comparador para ver dos planes del mismo monstruo lado a lado, una calculadora de daño por zona (exacta solo en los monstruos con zonas exactas ya metidas —40 de Wilds, 78 de Rise/Sunbreak, 35 de World/Iceborne y Omega— y estimación marcada en el resto) y, en cada plan, el botón «Qué me falta para este plan»: suma los materiales del arma, las cinco piezas, las joyas y el talismán, ordenados por lo que desbloquea antes una versión usable, con el monstruo y la parte de origen de cada material y la opción de marcar lo que ya tienes. Las cantidades de esa lista son exactas solo donde la receta está verificada (piezas de Wilds y Rise/Sunbreak de los planes y último paso de la katana final en Wilds, Rise/Sunbreak, World/Iceborne y Generations Ultimate, según gamertw y Kiranico en español); en el resto la cantidad va marcada como orientativa/sin verificar. El buscador inverso busca por material, joya, pieza o habilidad e indica qué monstruos lo sueltan, en qué juego y en qué fichas aparece recomendado, distinguiendo exacto de orientativo. El selector «Tu arma» (en Filtros, en Mi progreso y dentro de cada ficha, siempre sincronizado) adapta el arma recomendada y las joyas propias de cada tipo (guardia para lanza y lanza pistola, artillería para lanza pistola y hacha cargada, As de la cornamusa para cuerno de caza, potenciadores de disparo y elemento para arco y ballestas, etc.), también en Omega Planetes, cuyo set exacto de katana solo se muestra si llevas katana. Los nombres exactos de forma final por tipo de arma constan en 81 de 84 combinaciones elemento-tipo en Wilds (faltan lanza, hacha espada y hacha cargada de hielo, sin árbol de Jin Dahaad), 59 de 84 en World/Iceborne (no hay ballesta pesada de Alatreon) y 14 de 84 en Rise/Sunbreak, verificados en gamertw, Monster Hunter World Chronicles y Mtwildwood en español; el resto sigue marcado «sin verificar». El arma recomendada es la forma final del árbol indicado para el juego que elijas en «Cazar en» en la tarjeta o en la ficha de cada monstruo (por defecto, el juego del filtro o, si no filtras, el más reciente en el que aparece), con una alternativa de daño bruto y otra más fácil de conseguir. El selector «Versión que vas a cazar» es independiente de tu progreso: solo ofrece las versiones que existen de verdad en ese juego (rango bajo, rango alto, rango maestro o G, curtido y archicurtido en World/Iceborne y Wilds, anómalo y elevado en Sunbreak, y la versión brutal «Protocolo Planetes (brutal)» de Omega Planetes en Wilds) y al cambiarla se recalculan el peligro efectivo, el nivel de arma, las cinco piezas de armadura, las joyas y el talismán, los objetos, el botín y las notas de ataques. «Mi progreso» ya no rebaja el plan: solo te avisa de si esa versión está por encima de tu punto. La defensa recomendada (mínima para que su golpe fuerte no te mate de una y cómoda para aguantar dos) es un rango orientativo calculado para la escala de cada juego —400 de defensa en Wilds no equivalen a 400 en World— y depende también de tu vida total, la comida, la resistencia elemental y el ataque concreto que te pegue, así que no es una garantía matemática. La armadura se concreta pieza a pieza (cabeza, pecho, brazos, cintura y piernas) para ese mismo juego, con una alternativa y, contra cada monstruo, las joyas concretas con su nombre y cantidad y el talismán concreto que ponerte (en los juegos donde el talismán sale al azar, la habilidad y ranuras exactas que buscar); nunca se recomienda un set forjado con materiales del propio monstruo al que vas a cazar.</p>
     <p>Las imágenes de cada monstruo son su <b>dibujo/icono oficial de tablón de misiones</b> (el ilustrado que sale junto al objetivo de caza), no el render 3D: <b>307 de los 310</b> monstruos llevan su icono propio, incluidos los curtidos y archicurtidos con su marco de color, recopilados de Kiranico y de la wiki de la comunidad. Solo quedan <b>3 excepciones con su render oficial</b>, porque no se ha podido conseguir un icono oficial propio para ellos: <b>Fatalis Carmesí, Fatalis Blanco y Wudwud</b>. La ilustración de cabecera y de la tarjeta social es <b>arte oficial de Monster Hunter Wilds</b> (Arkveld frente a una cazadora). Monster Hunter, sus monstruos y ese arte son propiedad de Capcom.</p>
     <p>Los nombres de armas, piezas de armadura, joyas, talismanes y materiales concretos van con el <b>nombre oficial en español de cada juego</b> y el nombre en inglés entre paréntesis, para que puedas buscarlos en guías. La localización cambia entre entregas (la misma joya no se llama igual en World, Rise y Wilds, y en los clásicos hay abreviaturas oficiales tal cual), así que cada nombre está verificado contra su juego. Donde no se ha podido verificar el nombre oficial en español, el nombre queda en inglés marcado como <b>«sin verificar»</b> en vez de inventar una traducción. El recuento actual tras esta revisión: <b>0 combinaciones pieza-juego sin verificar</b> (las de Generations, Generations Ultimate y MH3 Ultimate quedaron resueltas contra Kiranico en español y la wiki de MH3 Ultimate; donde un set recomendado no existía en ese juego —Tigrex S en Generations y en MH3 Ultimate— se sustituyó por el set real equivalente, Tigrex EX S y Lagiacrus S), <b>25 piezas de Portable 3rd sin localización española</b> y <b>0 nombres de joya sin verificar</b>: la antigua «Joya de sutura 1» de Rise/Sunbreak resultó no existir —en ese juego no hay joya antisangrado— y la ficha ahora lo dice tal cual, con la alternativa de pez sushi/filetes y agacharse. La versión brutal de Omega Planetes también quedó verificada contra Capcom en español: es la misión permanente de dificultad superalta «Protocolo Planetes (brutal)» y da Datos Omega 2.0 (Omega Data 2.0) para el equipo Omega α y las armas verdaderas; ya es una versión seleccionable en su ficha. De los árboles de arma, <b>30 de las 60 combinaciones juego-elemento</b> tienen ya el nombre exacto de la katana final verificado en español (Wilds —en hielo la de Blangonga, «Blangongadón», porque no hay katana de Jin Dahaad—, Rise/Sunbreak, World/Iceborne, Generations Ultimate y Generations, contra Kiranico en español y gamertw/Mtwildwood en español); quedan <b>30 combinaciones sin nombre exacto de katana</b> —Freedom Unite, Tri, Portable 3rd (sin localización española), MH3 Ultimate y MH4 Ultimate—, descritas por su árbol («la katana de Zinogre») y marcadas. Para los demás tipos de arma el nombre exacto de la forma final consta en <b>81 de 84 combinaciones elemento-tipo en Wilds, 59 de 84 en World/Iceborne y 14 de 84 en Rise/Sunbreak</b>; el resto sigue marcado «sin verificar», salvo la artesana/Gogma de Wilds, que es receta y no nombre fijo. Siguen también sin verificar los materiales genéricos («escama/gema/manto de X») de las fichas sin botín exacto; en las fichas con botín exacto los materiales ya van con su nombre oficial en español. Portable 3rd nunca salió de Japón, así que no tiene localización española: sus nombres van en inglés marcados como «sin localización española». Los árboles de arma («la katana de Zinogre») y los materiales genéricos («escama/gema/manto de X») describen el árbol o el tipo de material, no son el nombre oficial exacto de cada arma o material en cada juego, y van marcados como «sin verificar» allí donde aparecen; cuando el nombre oficial concreto está verificado, se cita entre «» con su inglés entre paréntesis.</p>
+    <p>La <b>ruta de farmeo</b> de cada plan agrupa lo que te falta por monstruo fuente y estima las cacerías a partir de las probabilidades y cantidades ya conocidas, suponiendo varias tiradas útiles por cacería (despiece y recompensas): es una media estadística <b>orientativa</b>, no una garantía, y donde la cantidad o la probabilidad no están verificadas va marcado como orientativo. La <b>tarjeta de plan como imagen</b> se genera en tu navegador con los datos de la ficha (arma, cinco piezas, joyas, talismán y defensa orientativa). <b>Tu siguiente objetivo</b> se calcula solo con tu progreso y tu registro guardados en este navegador. Las <b>estadísticas del registro</b> cuentan cada marca de «Cazado» como una cacería con su fecha y tu juego de progreso; los cazados marcados antes de existir el conteo cuentan como una cacería cada uno en las gráficas por juego y monstruo, pero sin fecha no inventan racha. El <b>buscador por voz</b> usa el reconocimiento de voz de tu navegador en español si lo ofrece; si no, el botón ni aparece.</p>
     <p>Fuentes consultadas:
       <a href="https://monsterhunter.fandom.com/es/wiki/MHWI:_Monstruos" target="_blank" rel="noopener">Wiki Monster Hunter (monstruos por juego)</a> ·
       <a href="https://samurai-gamers.com/monsterhunterworld/monster-elemental-weaknesses/" target="_blank" rel="noopener">Debilidades en World/Iceborne</a> ·
@@ -6198,12 +6314,14 @@ html[data-theme] body dialog.imgviewer .closebtn{
         </div>
       </div>
       <button class="togglebtn" id="progToggle" type="button" aria-pressed="true">Modo según mi progreso: activado</button>
+      <div id="nextObjective"></div>
     </details>
     <details class="panelbox fold" id="logFold" hidden>
       <summary><h2>Mi registro y lista de farmeo</h2><span class="foldhint">favoritos, cazados y materiales</span></summary>
-      <p class="sub">Marca favoritos, cazados y pendientes en cada tarjeta, apunta notas en la ficha y añade materiales a tu lista de farmeo desde el botín de cada monstruo o desde «Qué me falta para este plan» en cada plan de caza, donde puedes marcar lo que ya tienes.</p>
+      <p class="sub">Marca favoritos, cazados y pendientes en cada tarjeta, apunta notas en la ficha y añade materiales a tu lista de farmeo desde el botín de cada monstruo o desde «Qué me falta para este plan» en cada plan de caza, donde puedes marcar lo que ya tienes. Cada vez que marcas un monstruo como «Cazado» suma una cacería con fecha a tus estadísticas; si lo cazas otra vez, desmárcalo y vuelve a marcarlo.</p>
       <p class="storagenote"><b>Se guarda solo en este navegador, sin cuenta ni login.</b> Favoritos, cazados, notas, lista de farmeo, marcas «lo tengo» y tu progreso se guardan automáticamente en este dispositivo y vuelven tal cual al entrar otra vez desde el mismo navegador. Si cambias de dispositivo o borras los datos del navegador se pierden, salvo que exportes una copia. Nada sale de tu navegador.<span class="storagestatus" id="logStorageStatus" role="status"></span></p>
       <div class="logcounts" id="logCounts"></div>
+      <div id="logStats"></div>
       <div class="prow" style="grid-template-columns:1fr">
         <div class="field">
           <label for="logFilter">Ver en la lista</label>
@@ -6683,7 +6801,7 @@ var state = { game:"", q:"", cls:"", weak:"", weapon:0, sort:"name", huntGames:{
   progress:{ enabled:true, game:"world", stage:2, rank:74 } };
 /* Registro: favoritos, cazados/pendientes, notas, farmeo y «lo tengo».
    Se guarda automáticamente en el navegador de cada visitante (abajo). */
-var log = { fav:{}, status:{}, notes:{}, farm:[], have:{} };
+var log = { fav:{}, status:{}, notes:{}, farm:[], have:{}, hunts:[] };
 var $ = function(id){ return document.getElementById(id); };
 
 /* ================= Guardado en el navegador (sin login) =================
@@ -6752,7 +6870,7 @@ function sanitizeLog(data){
   data = (data && typeof data === "object") ? data : {};
   return { fav:sanitizeFlagObj(data.fav), status:sanitizeStatus(data.status),
     notes:sanitizeNotes(data.notes), farm:sanitizeFarm(data.farm),
-    have:sanitizeFlagObj(data.have) };
+    have:sanitizeFlagObj(data.have), hunts:sanitizeHunts(data.hunts) };
 }
 function sanitizeProgress(data){
   data = (data && typeof data === "object") ? data : {};
@@ -6780,7 +6898,7 @@ function applyPayload(data){
   if(!data || typeof data !== "object" || Array.isArray(data)) return false;
   var hasLog = !!(data.log && typeof data.log === "object" && !Array.isArray(data.log));
   var hasProgress = !!(data.progress && typeof data.progress === "object" && !Array.isArray(data.progress));
-  var oldLog = !hasLog && !!(data.fav || data.status || data.notes || data.farm || data.have);
+  var oldLog = !hasLog && !!(data.fav || data.status || data.notes || data.farm || data.have || data.hunts);
   if(!hasLog && !hasProgress && !oldLog) return false;
   if(hasLog || oldLog) log = sanitizeLog(hasLog ? data.log : data);
   if(hasProgress){
@@ -6790,7 +6908,7 @@ function applyPayload(data){
   return true;
 }
 function resetState(){
-  log = { fav:{}, status:{}, notes:{}, farm:[], have:{} };
+  log = { fav:{}, status:{}, notes:{}, farm:[], have:{}, hunts:[] };
   state.progress = { enabled:DEFAULT_PROGRESS.enabled, game:DEFAULT_PROGRESS.game,
     stage:DEFAULT_PROGRESS.stage, rank:DEFAULT_PROGRESS.rank };
   state.weapon = DEFAULT_WEAPON;
@@ -6862,6 +6980,7 @@ function syncProgressUI(){
   if(hint) hint.textContent = GAMES[state.progress.game] + " · rango " +
     state.progress.rank + " · " + WEAPONS[state.weapon].noun;
   var lf = $("logFilter"); if(lf) lf.value = state.logFilter || "";
+  if(typeof renderNextObjective === "function") renderNextObjective();
 }
 
 /* Cambia el tipo de arma desde cualquier selector (Filtros, Mi
@@ -9208,7 +9327,22 @@ function attackBox(m, game, version){
 /* ================= Registro, farmeo y progreso ================= */
 function toggleLog(m, act){
   if(act === "fav"){ if(log.fav[m.name]) delete log.fav[m.name]; else log.fav[m.name] = 1; }
-  else { if(log.status[m.name] === act) delete log.status[m.name]; else log.status[m.name] = act; }
+  else {
+    var was = log.status[m.name];
+    if(was === act) delete log.status[m.name];
+    else {
+      log.status[m.name] = act;
+      /* Cada marca nueva de «Cazado» suma una cacería con fecha a las
+         estadísticas (juego de progreso si el monstruo sale en él). */
+      if(act === "cazado"){
+        if(!Array.isArray(log.hunts)) log.hunts = [];
+        log.hunts.push({name:m.name,
+          game:m.games.indexOf(state.progress.game) >= 0 ? state.progress.game : gameFor(m),
+          date:new Date().toISOString()});
+        if(log.hunts.length > 2000) log.hunts = log.hunts.slice(-2000);
+      }
+    }
+  }
   saveState();
   renderLogPanel();
 }
@@ -9240,6 +9374,8 @@ function renderLogPanel(){
       '<button class="minibtn" type="button" data-farm="done" data-i="'+i+'" aria-pressed="'+!!f.done+'">'+(f.done?'Hecho ✓':'Marcar hecho')+'</button>' +
       '<button class="minibtn" type="button" data-farm="del" data-i="'+i+'" aria-label="Quitar de la lista">✕</button></li>';
   }).join("");
+  if(typeof renderStats === "function") renderStats();
+  if(typeof renderNextObjective === "function") renderNextObjective();
 }
 function farmText(){
   if(!log.farm.length) return "Lista de farmeo vacía.";
@@ -9562,6 +9698,7 @@ function farmPlanBox(m, game, version, build){
       '<p class="farmsummary" role="status">Te faltan <b>'+missing+'</b> de '+items.length+
         ' materiales/joyas de este plan. Cantidades exactas en '+exactQty+' de '+items.length+
         ' líneas (receta verificada); el resto va marcado como orientativo/sin verificar, con su monstruo y parte de origen.</p>' +
+      '<div class="routewrap" data-route-for="'+id+'">'+farmRouteHTML(farmPlans[id])+'</div>' +
       '<ul class="farmlist planlist">'+lis+'</ul>' +
       '<div class="panelbtns">' +
         '<button class="minibtn farmadd" type="button" data-plan="'+id+'">Añadir lo que falta a mi lista de farmeo</button>' +
@@ -9593,6 +9730,8 @@ function bindFarmPlans(root){
       var box = $("farmplan-"+b.dataset.plan);
       box.querySelector(".farmsummary").innerHTML =
         'Te faltan <b>'+missing+'</b> de '+plan.items.length+' materiales/joyas de este plan.';
+      var routeWrap = box.querySelector(".routewrap");
+      if(routeWrap) routeWrap.innerHTML = farmRouteHTML(plan);
       var toggle = root.querySelector('.farmtoggle[data-plan="'+b.dataset.plan+'"]');
       if(toggle) toggle.textContent = '⛏ Qué me falta para este plan ('+missing+' de '+plan.items.length+')';
     });
@@ -10229,9 +10368,7 @@ function renderDetail(m, game, version){
     calcBox(m, game, version) +
     armorSection +
     compareBox(m, game, version) +
-    '<section><h3>Objetos para la bolsa</h3><ul>'+
-      itemsFor(m, version).map(function(s){return '<li>'+s+'</li>';}).join("")+'</ul>'+
-      (m.tip ? '<h3 style="margin-top:18px">Consejo de caza</h3><p class="tip">'+m.tip+'</p>' : '')+'</section>' +
+    checklistBox(m, game, version) +
     lootBox(m, game, version) +
     attackBox(m, game, version) +
     '<section class="wide"><h3>Tu registro de '+m.name+'</h3>' +
@@ -10244,9 +10381,13 @@ function renderDetail(m, game, version){
       '<textarea class="notes" id="dNotes" placeholder="Ej.: me falta la gema; con katana se me da bien pegándole a la cabeza…"></textarea>' +
       '<p style="margin-top:8px;color:var(--muted);font-size:.9rem">Notas y registro se guardan automáticamente en este navegador, sin cuenta. Exporta una copia desde «Mi registro» para llevarlos a otro dispositivo.</p>' +
       '<p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="copybtn" id="copyPlan" type="button">Copiar plan de caza</button> <span id="copyMsg" role="status"></span>' +
-      '<button class="copybtn" id="copyLink" type="button">Copiar enlace a este plan</button> <span id="copyLinkMsg" role="status"></span></p></section>';
+      '<button class="copybtn" id="copyLink" type="button">Copiar enlace a este plan</button> <span id="copyLinkMsg" role="status"></span>' +
+      (isSmall(m) ? '' : ' <button class="copybtn" id="sharePlan" type="button">Compartir plan como imagen</button> <span id="shareMsg" role="status"></span>') +
+      '</p></section>';
 
   bindFarmPlans($("dBody"));
+  bindChecklist($("dBody"));
+  bindSharePlan(m, game, version);
   bindCalc(m, game, version);
   syncUrl(m, game, version);
   $("dNotes").value = log.notes[m.name] || "";
@@ -10569,6 +10710,676 @@ function initChrome(){
     window.scrollTo({top:0, behavior:"smooth"});
   });
 }
+/* ================= Mejoras: ruta de farmeo, imagen del plan,
+   siguiente objetivo, checklist, estadísticas y buscador por voz ====== */
+
+/* ---- 1. Ruta de farmeo: orden de cacerías desde «Qué me falta» ---- */
+function parseChance(c){
+  var s = String(c || "");
+  var nums = s.match(/\d+(?:[.,]\d+)?/g);
+  if(!nums || !nums.length) return null;
+  var vals = nums.map(function(n){ return parseFloat(n.replace(",", ".")); });
+  if(/×/.test(s) && vals.length >= 2)
+    return Math.min(1, vals[0] / 100 * vals[1]); /* «27% ×2»: dos tiradas de ese % */
+  vals = vals.filter(function(n){ return n > 0 && n <= 100; });
+  if(!vals.length) return null;
+  if(s.indexOf("/") >= 0) return Math.max.apply(null, vals) / 100; /* mejor fuente */
+  var avg = vals.reduce(function(a, b){ return a + b; }, 0) / vals.length;
+  return Math.min(1, avg / 100); /* rango «28–40 %»: punto medio */
+}
+function rollsPerHunt(source){
+  var s = String(source || "");
+  if(/cola cercenada/i.test(s)) return 1;
+  if(/Romper|parte rota/i.test(s)) return 2;
+  if(/Recompensa/i.test(s)) return 2;
+  if(/Despiece|Captura/i.test(s)) return 3;
+  return 1;
+}
+function huntEstimate(item){
+  /* Solo se estima con cantidad conocida: si la receta va sin verificar,
+     el paso se marca orientativo sin inventar una cifra. */
+  if(item.qty == null) return null;
+  var p = parseChance(item.chance);
+  if(!p) return null;
+  var rolls = /×/.test(String(item.chance || "")) ? 1 : rollsPerHunt(item.source);
+  return Math.max(1, Math.ceil(item.qty / (p * rolls)));
+}
+function isRouteHunt(item){
+  return !!item.monster && !/recolección|otros monstruos/i.test(item.source || "");
+}
+function farmRouteHTML(plan){
+  var missing = plan.items.filter(function(it){ return !log.have[haveKey(it, plan.game)]; });
+  if(!missing.length)
+    return '<div class="routebox"><h4>Ruta de farmeo</h4>' +
+      '<p>No te falta nada de este plan: a cazar a ' + esc(plan.m.name) + ' con todo puesto.</p></div>';
+  var groups = [], byKey = {};
+  missing.forEach(function(it){
+    var hunt = isRouteHunt(it);
+    var key = hunt ? "m|" + norm(it.monster) : "__sin__";
+    if(!byKey[key]){
+      byKey[key] = {name:hunt ? it.monster : "", hunt:hunt, items:[], minGroup:it.group, unlocks:{}};
+      groups.push(byKey[key]);
+    }
+    var g = byKey[key];
+    g.items.push(it);
+    g.minGroup = Math.min(g.minGroup, it.group);
+    it.forWhat.forEach(function(f){ g.unlocks[f] = 1; });
+  });
+  groups.sort(function(a, b){
+    if(a.hunt !== b.hunt) return a.hunt ? -1 : 1;
+    if(a.minGroup !== b.minGroup) return a.minGroup - b.minGroup;
+    if(a.items.length !== b.items.length) return b.items.length - a.items.length;
+    return a.name.localeCompare(b.name, "es");
+  });
+  var totalEst = 0, anyEst = false, anyUnknown = false;
+  var steps = groups.map(function(g, gi){
+    var ests = g.items.map(huntEstimate).filter(function(n){ return n != null; });
+    var est = ests.length ? Math.max.apply(null, ests) : null;
+    var partial = g.items.some(function(it){ return it.qty == null; });
+    var rare = g.items.some(function(it){
+      return /gema|rubí|zafiro|manto|lente|nódulo|datos omega|placa|corona/i.test(it.mat);
+    });
+    var estTxt;
+    if(!g.hunt) estTxt = "sin cacería concreta";
+    else if(est != null){
+      totalEst += est; anyEst = true;
+      if(partial) anyUnknown = true;
+      estTxt = "≈" + est + (partial ? "+" : "") + (est === 1 && !partial ? " cacería" : " cacerías") + " · orientativo";
+    } else {
+      anyUnknown = true;
+      estTxt = rare ? "varias cacerías · orientativo (manda el material raro)"
+                    : "1–3 cacerías · orientativo";
+    }
+    var unlocks = Object.keys(g.unlocks);
+    var sources = g.items.map(function(it){ return it.source; }).join(" ");
+    var tips = [];
+    if(g.hunt){
+      if(/cola/i.test(sources)) tips.push("Corta la cola: parte de lo que buscas sale de ahí.");
+      if(/Romper/i.test(sources)) tips.push("Rompe la parte indicada antes de rematarlo.");
+      if(/Certificado|Recompensa/i.test(sources)) tips.push("Lo de recompensa/certificado sale repitiendo su misión: elige la más corta que lo dé.");
+      if(/Despiece/i.test(sources) && !tips.length) tips.push("Captura si puedes para más recompensas, o despieza y repite la misión más corta.");
+    }
+    var srcMonster = g.hunt ? monsterByName(g.name) : null;
+    return '<li class="routestep"><div class="rhead">' +
+      '<span class="rstep">Paso ' + (gi + 1) + '</span>' +
+      '<span class="rname">' + (g.hunt
+        ? "Caza a " + esc(g.name) + " en " + esc(GAMES[plan.game])
+        : "Joyas, talismán y materiales sin cacería concreta") + '</span>' +
+      '<span class="rest">' + estTxt + '</span></div>' +
+      '<div class="runlock">Desbloquea: ' + esc(unlocks.slice(0, 4).join(" · ")) +
+        (unlocks.length > 4 ? " · y " + (unlocks.length - 4) + " más" : "") + '</div>' +
+      '<ul>' + g.items.map(function(it){
+        return '<li><b>' + esc(it.mat) + '</b>' +
+          (it.qty != null ? ' <span class="qty">×' + it.qty + '</span>'
+                          : ' <span class="unv">cantidad según receta · sin verificar</span>') +
+          ' — ' + esc(it.source) +
+          (it.chance && it.chance !== "—" ? " (" + esc(it.chance) + ")" : "") +
+          ' <span class="badge ' + (it.exact ? "exact" : "orient") + '">' +
+          (it.exact ? "exacto" : "orientativo") + '</span></li>';
+      }).join("") + '</ul>' +
+      (tips.length ? '<p class="rtip">' + esc(tips.join(" ")) + '</p>' : "") +
+      (srcMonster ? '<button class="minibtn" type="button" data-route-monster="' + esc(g.name) +
+        '" data-route-game="' + esc(plan.game) + '">Ver ficha de ' + esc(g.name) + '</button>' : "") +
+      '</li>';
+  }).join("");
+  var totalTxt = anyEst
+    ? "En total, unas <b>" + totalEst + (anyUnknown ? "+" : "") + " cacerías</b> sumando los pasos calculables" +
+      (anyUnknown ? ", más lo que tarde el material raro o sin verificar" : "") + ". "
+    : "";
+  return '<div class="routebox"><h4>Ruta de farmeo recomendada</h4>' +
+    '<p>' + totalTxt + 'Orden pensado para desbloquear antes una versión usable: primero el arma, ' +
+    'luego las piezas agrupadas por el monstruo que más te da, y al final joyas y talismán.</p>' +
+    '<ol class="routelist">' + steps + '</ol>' +
+    '<p class="routenote">Estimación estadística orientativa solo donde la cantidad es conocida, ' +
+    'con las probabilidades de arriba y varias tiradas útiles por cacería (despiece y recompensas; una si sale de la cola). ' +
+    'El azar manda, sobre todo con el material raro: tómalo como orden de magnitud, no como promesa. ' +
+    'Marca «lo tengo» arriba y la ruta se rehace sin ese material.</p></div>';
+}
+
+/* ---- 2. Compartir el plan como imagen (tarjeta PNG en canvas) ---- */
+function planJewelList(game, m, version){
+  var plan = gearPlan(game, m, version), out = [], seen = {};
+  var lines = plan.lines;
+  if(m.name === "Omega Planetes"){
+    var build = armorRec(game, m, version).rec;
+    var sinGamma = /sin γ/.test(build.name);
+    lines = lines.filter(function(l){
+      return l.slot === "Arma" || (sinGamma ? l.slot === "Sin γ" : l.slot === "Set γ");
+    });
+  }
+  lines.forEach(function(l){
+    String(l.name).split(/[,;]/).forEach(function(seg){
+      var q = /«([^»]+)»/.exec(seg);
+      if(!q || seen[q[1]]) return;
+      seen[q[1]] = 1;
+      var qm = /(\d+)\s*×/.exec(seg) || /×\s*(\d+)/.exec(seg);
+      out.push("«" + q[1] + "»" + (qm ? " ×" + qm[1] : ""));
+    });
+  });
+  return out;
+}
+function wrapCanvas(ctx, text, x, y, maxW, lineH, maxLines){
+  var words = String(text || "").split(/\s+/).filter(Boolean), lines = [], line = "";
+  words.forEach(function(w){
+    var test = line ? line + " " + w : w;
+    if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; }
+    else line = test;
+  });
+  if(line) lines.push(line);
+  if(maxLines && lines.length > maxLines){
+    lines = lines.slice(0, maxLines);
+    lines[maxLines - 1] = lines[maxLines - 1].replace(/\s+\S*$/, "") + "…";
+  }
+  lines.forEach(function(l, i){ ctx.fillText(l, x, y + i * lineH); });
+  return y + lines.length * lineH;
+}
+function loadPlanImage(src){
+  return new Promise(function(resolve){
+    var img = new Image();
+    img.onload = function(){ resolve(img); };
+    img.onerror = function(){ resolve(null); };
+    img.src = src;
+  });
+}
+function drawPlanCard(m, game, version){
+  var build = armorRec(game, m, version).rec;
+  var gear = gearPlan(game, m, version);
+  var def = defenseRec(m, game, version);
+  var w = WEAPONS[state.weapon];
+  var weaponTxt = weaponLabel(w, pickTree(game, m.w1, m, version).main, game, m.w1) +
+    " · " + m.w1.toLowerCase() + " ★★★";
+  var fontsReady = (document.fonts && document.fonts.ready)
+    ? Promise.race([document.fonts.ready, new Promise(function(r){ setTimeout(r, 600); })])
+    : Promise.resolve();
+  return Promise.all([loadPlanImage(imgSrc(m)), fontsReady]).then(function(res){
+    var img = res[0];
+    var W = 1080, H = 1500, cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d");
+    var grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, "#2a2f28"); grad.addColorStop(.55, "#1c1e16"); grad.addColorStop(1, "#141510");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(127,163,184,.16)";
+    ctx.beginPath(); ctx.moveTo(W, 0); ctx.lineTo(W, 420); ctx.lineTo(560, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(232,163,61,.13)";
+    ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, H - 360); ctx.lineTo(520, H); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#e8a33d"; ctx.lineWidth = 6; ctx.strokeRect(28, 28, W - 56, H - 56);
+    ctx.strokeStyle = "rgba(232,196,138,.4)"; ctx.lineWidth = 2; ctx.strokeRect(44, 44, W - 88, H - 88);
+    var X = 76, RW = W - X * 2, y = 104;
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#ffc766";
+    ctx.font = "600 34px 'Barlow Condensed', sans-serif";
+    ctx.fillText("MONSTER HUNTER DATABASE · PLAN DE CAZA", X, y);
+    y += 30;
+    /* Imagen del monstruo a la derecha; título a la izquierda */
+    var ix = 648, iy = y + 8, iw = 356, ih = 262;
+    ctx.fillStyle = "rgba(14,16,12,.55)"; ctx.fillRect(ix, iy, iw, ih);
+    ctx.strokeStyle = "rgba(232,163,61,.65)"; ctx.lineWidth = 3; ctx.strokeRect(ix, iy, iw, ih);
+    if(img && img.naturalWidth){
+      var sc = Math.min((iw - 28) / img.naturalWidth, (ih - 28) / img.naturalHeight);
+      var dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
+      ctx.drawImage(img, ix + (iw - dw) / 2, iy + (ih - dh) / 2, dw, dh);
+    } else {
+      ctx.fillStyle = "#ffc766"; ctx.font = "700 150px 'Barlow Condensed', sans-serif";
+      ctx.textAlign = "center"; ctx.fillText(m.name.charAt(0), ix + iw / 2, iy + ih / 2 + 52);
+      ctx.textAlign = "left";
+    }
+    ctx.fillStyle = "#f4eedd";
+    ctx.font = "700 70px 'Barlow Condensed', sans-serif";
+    y = wrapCanvas(ctx, m.name, X, y + 70, 540, 70, 2);
+    ctx.fillStyle = "#cfc7b2"; ctx.font = "500 32px 'Barlow', sans-serif";
+    y = wrapCanvas(ctx, GAMES[game] + " · " + versionLabel(m, game, version) +
+      " · Peligro " + effectiveDiff(m, version) + "/5", X, y + 10, 540, 38, 2);
+    ctx.fillStyle = "#ffc766"; ctx.font = "600 32px 'Barlow', sans-serif";
+    y = wrapCanvas(ctx, "Débil a " + m.w1.toLowerCase() + " ◎ · " + m.w2.toLowerCase() + " ○", X, y + 8, 540, 38, 2);
+    ctx.fillStyle = "#cfc7b2"; ctx.font = "500 30px 'Barlow', sans-serif";
+    y = wrapCanvas(ctx, "Punto débil: " + m.spot, X, y + 8, 540, 36, 2);
+    y = Math.max(y, iy + ih) + 40;
+    function section(title){
+      ctx.fillStyle = "#ffc766";
+      ctx.font = "700 38px 'Barlow Condensed', sans-serif";
+      ctx.fillText(title.toUpperCase(), X, y);
+      ctx.fillStyle = "rgba(232,163,61,.55)"; ctx.fillRect(X, y + 10, RW, 3);
+      y += 50;
+    }
+    section("Arma recomendada");
+    ctx.fillStyle = "#f4eedd"; ctx.font = "600 34px 'Barlow', sans-serif";
+    y = wrapCanvas(ctx, weaponTxt, X, y, RW, 42, 2) + 18;
+    section("Armadura · " + build.name);
+    build.pieces.forEach(function(p){
+      ctx.fillStyle = "#ffc766"; ctx.font = "700 30px 'Barlow Condensed', sans-serif";
+      ctx.fillText(p[0].toUpperCase(), X, y);
+      ctx.fillStyle = "#f4eedd"; ctx.font = "600 32px 'Barlow', sans-serif";
+      var name = pieceBaseName(p[1]);
+      while(ctx.measureText(name).width > RW - 170 && name.length > 8)
+        name = name.slice(0, -2);
+      if(name !== pieceBaseName(p[1])) name += "…";
+      ctx.fillText(name, X + 170, y);
+      y += 42;
+    });
+    y += 14;
+    section("Joyas");
+    ctx.fillStyle = "#f4eedd"; ctx.font = "500 32px 'Barlow', sans-serif";
+    var jewels = planJewelList(game, m, version);
+    y = wrapCanvas(ctx, jewels.length ? jewels.join(" · ") : gear.short, X, y, RW, 40, 3) + 18;
+    section("Talismán");
+    ctx.fillStyle = "#f4eedd"; ctx.font = "500 32px 'Barlow', sans-serif";
+    y = wrapCanvas(ctx, gear.charm, X, y, RW, 40, 3) + 18;
+    section("Defensa orientativa");
+    ctx.fillStyle = "#f4eedd"; ctx.font = "600 34px 'Barlow', sans-serif";
+    y = wrapCanvas(ctx, "Mínima ~" + def.min + " · cómoda ~" + def.comfy +
+      (def.res ? " · resistencia al " + def.res.element.toLowerCase() + " " + def.res.target : ""),
+      X, y, RW, 42, 2);
+    ctx.fillStyle = "#a49c88"; ctx.font = "500 28px 'Barlow', sans-serif";
+    ctx.fillText("Proyecto fan no oficial · Monster Hunter Database", X, H - 72);
+    return cv;
+  });
+}
+function bindSharePlan(m, game, version){
+  var btn = $("sharePlan"), msg = $("shareMsg");
+  if(!btn) return;
+  btn.addEventListener("click", function(){
+    btn.disabled = true;
+    var old = btn.textContent;
+    btn.textContent = "Generando imagen…";
+    if(msg) msg.textContent = "";
+    drawPlanCard(m, game, version).then(function(cv){
+      return new Promise(function(resolve){ cv.toBlob(resolve, "image/png"); });
+    }).then(function(blob){
+      if(!blob) throw new Error("sin imagen");
+      var fileName = "plan-" + slug(m.name) + "-" + game + ".png";
+      var file = null;
+      try{ file = new File([blob], fileName, {type:"image/png"}); }catch(e){}
+      function download(){
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = fileName;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+        if(msg) msg.textContent = "Imagen del plan descargada: mándala por WhatsApp o súbela a Instagram.";
+      }
+      if(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+        return navigator.share({files:[file],
+          title:"Plan de caza contra " + m.name,
+          text:"Plan de caza contra " + m.name + " en " + GAMES[game] + " (" +
+            versionLabel(m, game, version) + ") · Monster Hunter Database"
+        }).then(function(){
+          if(msg) msg.textContent = "Plan compartido como imagen.";
+        }).catch(function(err){
+          if(err && err.name === "AbortError"){
+            if(msg) msg.textContent = "";
+          } else download();
+        });
+      }
+      download();
+    }).catch(function(){
+      if(msg) msg.textContent = "No se pudo generar la imagen en este navegador.";
+    }).then(function(){
+      btn.disabled = false;
+      btn.textContent = old;
+    });
+  });
+}
+
+/* ---- 3. Tu siguiente objetivo según Mi progreso ---- */
+function stageVersion(m, game){
+  var opts = versionsFor(m, game);
+  if(!opts.length) return null;
+  var cap = [0, 1, 2, 4][state.progress.stage];
+  var eligible = opts.filter(function(o){ return versionTier(o.id) <= cap; });
+  var pool = eligible.length ? eligible : opts;
+  var pref = ["archi", "elevado", "curtido", "anomalo", "brutal", "maestro", "g", "alto", "bajo", "especial"];
+  pool = pool.slice().sort(function(a, b){
+    var d = versionTier(b.id) - versionTier(a.id);
+    return d || pref.indexOf(a.id) - pref.indexOf(b.id);
+  });
+  return pool[0].id;
+}
+function nextObjectiveData(){
+  var game = state.progress.game, stage = state.progress.stage;
+  var targetDiff = [1.5, 2.5, 3.5, 4.5][stage];
+  var armorSources = {};
+  var armorSets = [];
+  if(ARMOR[game]) armorSets = [ARMOR[game].main, ARMOR[game].easy, ARMOR[game].alt];
+  if(stage === 0 && TIER_ARMOR[game] && TIER_ARMOR[game].bajo) armorSets = TIER_ARMOR[game].bajo;
+  armorSets.forEach(function(s){
+    if(s && s.source) s.source.forEach(function(n){ armorSources[n] = s.name; });
+  });
+  var farmMonsters = {};
+  log.farm.forEach(function(f){ if(!f.done && f.monster) farmMonsters[f.monster] = 1; });
+  var scored = MONSTERS.filter(function(m){
+    return m.games.indexOf(game) >= 0 && !isSmall(m);
+  }).map(function(m){
+    var score = 0, reasons = [];
+    if(log.status[m.name] === "pendiente"){ score += 60; reasons.push("lo tienes marcado como pendiente"); }
+    if(farmMonsters[m.name]){ score += 45; reasons.push("tienes materiales suyos en tu lista de farmeo"); }
+    if(armorSources[m.name] && log.status[m.name] !== "cazado"){
+      score += 35; reasons.push("sus materiales desbloquean piezas del set «" + armorSources[m.name] + "»");
+    }
+    if(log.fav[m.name]){ score += 15; reasons.push("es de tus favoritos"); }
+    if(log.status[m.name] === "cazado") score -= 140;
+    else { score += 25; reasons.push("aún no lo tienes marcado como cazado"); }
+    score -= Math.abs(m.diff - targetDiff) * 9;
+    if(Math.abs(m.diff - targetDiff) <= 1) reasons.push("su peligro encaja con tu punto actual");
+    if(isVariant(m)) score += stage >= 3 ? 8 : -18;
+    return {m:m, score:score, reasons:reasons};
+  }).sort(function(a, b){
+    return b.score - a.score || a.m.diff - b.m.diff || a.m.name.localeCompare(b.m.name, "es");
+  });
+  if(!scored.length) return null;
+  var pick = scored[0];
+  var allHunted = log.status[pick.m.name] === "cazado";
+  var reason = allHunted
+    ? "Ya tienes marcados como cazados los monstruos de " + GAMES[game] +
+      ": este es un buen reto para repetir en su versión más dura."
+    : "En " + GAMES[game] + ", " + pick.reasons.slice(0, 2).join(" y ") + ".";
+  return {m:pick.m, game:game, version:stageVersion(pick.m, game), reason:reason};
+}
+function renderNextObjective(){
+  var data = null;
+  try{ data = nextObjectiveData(); }catch(e){ data = null; }
+  var home = $("nextObjectiveHome"), panel = $("nextObjective");
+  if(!data){
+    if(home) home.innerHTML = "";
+    if(panel) panel.innerHTML = "";
+    return;
+  }
+  var verTxt = data.version ? versionLabel(data.m, data.game, data.version) : "";
+  if(home){
+    home.innerHTML = '<div class="nextobj"><span class="nolabel">Tu siguiente objetivo</span>' +
+      '<span class="notext"><b>' + esc(data.m.name) + '</b> · ' + esc(GAMES[data.game]) +
+      (verTxt ? " · " + esc(verTxt) : "") +
+      '<br><span class="noreason">' + esc(data.reason) + '</span></span>' +
+      '<button type="button" data-next-obj="1">Ver ficha</button></div>';
+  }
+  if(panel){
+    panel.innerHTML = '<div class="nextobj-panel"><h3>Tu siguiente objetivo</h3>' +
+      '<div class="norow"><img src="' + imgSrc(data.m) + '" alt="Imagen de ' + esc(data.m.name) + '" loading="lazy" decoding="async">' +
+      '<div class="notext"><b>' + esc(data.m.name) + '</b> · ' + esc(GAMES[data.game]) +
+      (verTxt ? " · " + esc(verTxt) : "") + ' · peligro ' + effectiveDiff(data.m, data.version) + '/5<br>' +
+      esc(data.reason) + '<br>Débil a ' + esc(data.m.w1.toLowerCase()) + ' ◎ · punto débil: ' +
+      esc(data.m.spot.toLowerCase()) + '.</div>' +
+      '<button type="button" data-next-obj="1">Abrir su plan de caza</button></div></div>';
+  }
+}
+
+/* ---- 4. Checklist de cacería en la ficha ---- */
+function checklistItems(m, version){
+  var items = itemsFor(m, version).slice();
+  var w = WEAPONS[state.weapon];
+  if(!isSmall(m)){
+    if(w.type === "s") items.push("Munición y revestimientos de tu " + w.noun + " a tope antes de salir");
+    else items.push("Arma afilada al máximo antes de salir (y piedra de afilar en la bolsa)");
+    if(!items.some(function(s){ return /comida|cantina|dangos/i.test(s); }))
+      items.push("Comida de cantina con vida y defensa antes de salir");
+  }
+  return items;
+}
+function checklistBox(m, game, version){
+  var items = checklistItems(m, version);
+  return '<section class="wide"><h3>Checklist de cacería: objetos para la bolsa</h3>' +
+    '<p>Marca lo que ya llevas antes de salir contra ' + esc(m.name) +
+    '. La lista se reinicia al cambiar de monstruo, juego o versión, y no se guarda: es solo para esta salida.</p>' +
+    '<ul class="checklist">' + items.map(function(s, i){
+      return '<li><label><input type="checkbox" class="huntcheck" id="huntcheck-' + i + '">' +
+        '<span class="checktxt">' + esc(s) + '</span></label></li>';
+    }).join("") + '</ul>' +
+    '<div class="checkfoot"><span class="checkmsg" role="status">0 de ' + items.length + ' listos</span>' +
+    '<button class="minibtn" type="button" id="checkReset">Reiniciar checklist</button></div>' +
+    (m.tip ? '<h3 style="margin-top:18px">Consejo de caza</h3><p class="tip">' + m.tip + '</p>' : '') +
+    '</section>';
+}
+function bindChecklist(root){
+  var boxes = Array.prototype.slice.call(root.querySelectorAll(".huntcheck"));
+  var msg = root.querySelector(".checkmsg"), reset = root.querySelector("#checkReset");
+  if(!boxes.length || !msg) return;
+  function paint(){
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    boxes.forEach(function(b){
+      var li = b.closest("li");
+      if(li) li.classList.toggle("done", b.checked);
+    });
+    msg.textContent = done === boxes.length
+      ? "Bolsa lista: " + done + " de " + boxes.length + ". Buena caza."
+      : done + " de " + boxes.length + " listos";
+  }
+  boxes.forEach(function(b){ b.addEventListener("change", paint); });
+  if(reset) reset.addEventListener("click", function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    paint();
+  });
+  paint();
+}
+
+/* ---- 5. Estadísticas del registro ---- */
+function sanitizeHunts(arr){
+  if(!Array.isArray(arr)) return [];
+  return arr.filter(function(h){
+    return h && typeof h.name === "string" && typeof h.date === "string" &&
+      !isNaN(Date.parse(h.date));
+  }).slice(-2000).map(function(h){
+    return {name:String(h.name).slice(0, 200),
+      game:GAMES[h.game] ? h.game : "",
+      date:String(h.date).slice(0, 40)};
+  });
+}
+function huntDayKey(d){
+  return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" +
+    ("0" + d.getDate()).slice(-2);
+}
+function renderStats(){
+  var el = $("logStats");
+  if(!el) return;
+  var hunts = Array.isArray(log.hunts) ? log.hunts : [];
+  var cazados = Object.keys(log.status).filter(function(k){ return log.status[k] === "cazado"; });
+  var pendientes = Object.keys(log.status).filter(function(k){ return log.status[k] === "pendiente"; });
+  var favs = Object.keys(log.fav);
+  if(!hunts.length && !cazados.length && !pendientes.length && !favs.length && !log.farm.length){
+    el.innerHTML = '<div class="logstats"><h3>Estadísticas de tu registro</h3>' +
+      '<p>Tu registro está vacío todavía: marca un monstruo como «Cazado» en su tarjeta o su ficha ' +
+      'y aquí verás tus cacerías por juego, tu monstruo más cazado y tu racha de días.</p></div>';
+    return;
+  }
+  /* Racha de días con al menos una cacería registrada */
+  var daySet = {};
+  hunts.forEach(function(h){ daySet[huntDayKey(new Date(h.date))] = 1; });
+  var days = Object.keys(daySet).sort();
+  var bestStreak = 0, run = 0, prev = null;
+  days.forEach(function(k){
+    var d = new Date(k + "T12:00:00");
+    run = (prev && Math.round((d - prev) / 86400000) === 1) ? run + 1 : 1;
+    if(run > bestStreak) bestStreak = run;
+    prev = d;
+  });
+  var curStreak = 0, cursor = new Date();
+  if(!daySet[huntDayKey(cursor)]) cursor.setDate(cursor.getDate() - 1);
+  while(daySet[huntDayKey(cursor)]){
+    curStreak++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  /* Cacerías por juego: entradas con fecha, más los cazados previos sin
+     fecha contados como una cacería en tu juego de progreso si aparecen
+     en él (y si no, en el más reciente en el que salen). Solo la racha
+     necesita fechas de verdad. */
+  var huntedNames = {};
+  hunts.forEach(function(h){ huntedNames[h.name] = 1; });
+  var legacyCazados = cazados.filter(function(name){ return !huntedNames[name]; });
+  var totalCounted = hunts.length + legacyCazados.length;
+  var byGame = {}, gameNote;
+  hunts.forEach(function(h){
+    var g = h.game;
+    if(!g){
+      var mm = monsterByName(h.name);
+      g = mm ? (mm.games.indexOf(state.progress.game) >= 0
+        ? state.progress.game : mm.games[mm.games.length - 1]) : "";
+    }
+    if(g) byGame[g] = (byGame[g] || 0) + 1;
+  });
+  legacyCazados.forEach(function(name){
+    var mm = monsterByName(name);
+    if(!mm) return;
+    var g = mm.games.indexOf(state.progress.game) >= 0
+      ? state.progress.game : mm.games[mm.games.length - 1];
+    byGame[g] = (byGame[g] || 0) + 1;
+  });
+  gameNote = legacyCazados.length
+    ? "Incluye " + legacyCazados.length + " cazados sin fecha de antes de este conteo, " +
+      "contados como una cacería cada uno en tu juego de progreso si aparecen en él " +
+      "(y si no, en el más reciente en el que salen). La racha solo usa cacerías con fecha."
+    : "Cacerías registradas con fecha, por el juego en el que las marcaste.";
+  var gameRows = Object.keys(byGame).sort(function(a, b){ return byGame[b] - byGame[a]; });
+  var gameMax = gameRows.length ? byGame[gameRows[0]] : 1;
+  var gameBars = gameRows.length ? '<div class="statbars">' + gameRows.map(function(g){
+    return '<div class="statbar"><span class="slabel">' + esc(GAMES[g]) + '</span>' +
+      '<span class="track"><span class="fill" style="width:' +
+      Math.max(4, Math.round(byGame[g] / gameMax * 100)) + '%"></span></span>' +
+      '<span class="sval">' + byGame[g] + '</span></div>';
+  }).join("") + '</div>' : '<p>Aún no hay cacerías que contar por juego.</p>';
+  /* Monstruo más cazado */
+  var byMonster = {};
+  hunts.forEach(function(h){ byMonster[h.name] = (byMonster[h.name] || 0) + 1; });
+  legacyCazados.forEach(function(name){ byMonster[name] = (byMonster[name] || 0) + 1; });
+  var topMonsters = Object.keys(byMonster).sort(function(a, b){
+    return byMonster[b] - byMonster[a] || a.localeCompare(b, "es");
+  }).slice(0, 3);
+  var topMax = topMonsters.length ? byMonster[topMonsters[0]] : 1;
+  var topHTML = topMonsters.length ? '<div class="statbars">' + topMonsters.map(function(n){
+    return '<div class="statbar"><span class="slabel">' + esc(n) + '</span>' +
+      '<span class="track"><span class="fill" style="width:' +
+      Math.max(4, Math.round(byMonster[n] / topMax * 100)) + '%"></span></span>' +
+      '<span class="sval">' + byMonster[n] + '</span></div>';
+  }).join("") + '</div>' +
+    (legacyCazados.length
+      ? '<p style="margin-top:8px">Los cazados sin fecha cuentan como una cacería cada uno; ' +
+        'desde ahora, cada vez que marques «Cazado» suma una más con su fecha.</p>' : "")
+    : '<p>Aún no hay cacerías que contar por monstruo: marca un monstruo como «Cazado» y suma aquí.</p>';
+  /* Últimos 7 días */
+  var week = [], weekMax = 1;
+  for(var i = 6; i >= 0; i--){
+    var d = new Date(); d.setDate(d.getDate() - i);
+    var n = hunts.filter(function(h){ return huntDayKey(new Date(h.date)) === huntDayKey(d); }).length;
+    if(n > weekMax) weekMax = n;
+    week.push({label:d.toLocaleDateString("es-ES", {weekday:"short"}).replace(".", ""), n:n});
+  }
+  var weekHTML = hunts.length ? '<h4>Cacerías de los últimos 7 días</h4><div class="weekchart">' +
+    week.map(function(wd){
+      return '<div class="weekday"><span class="wval">' + wd.n + '</span>' +
+        '<span class="wbar"><span class="wfill" style="height:' +
+        (wd.n ? Math.max(8, Math.round(wd.n / weekMax * 100)) : 0) + '%"></span></span>' +
+        '<span class="wlab">' + esc(wd.label) + '</span></div>';
+    }).join("") + '</div>' : "";
+  el.innerHTML = '<div class="logstats"><h3>Estadísticas de tu registro</h3>' +
+    '<div class="statnums">' +
+      '<div class="statnum"><span class="n">' + totalCounted + '</span><span class="l">cacerías contadas</span></div>' +
+      '<div class="statnum"><span class="n">' + (hunts.length ? curStreak : "—") + '</span><span class="l">racha actual (días)</span></div>' +
+      '<div class="statnum"><span class="n">' + (hunts.length ? bestStreak : "—") + '</span><span class="l">mejor racha (días)</span></div>' +
+    '</div>' +
+    '<h4>Cacerías por juego</h4><p>' + gameNote + '</p>' + gameBars +
+    '<h4>Tu monstruo más cazado</h4>' + topHTML +
+    weekHTML +
+    '<p style="margin-top:14px">Además llevas ' + cazados.length +
+    (cazados.length === 1 ? ' monstruo marcado como cazado, ' : ' monstruos marcados como cazados, ') +
+    pendientes.length + (pendientes.length === 1 ? ' pendiente y ' : ' pendientes y ') +
+    favs.length + (favs.length === 1 ? ' favorito.</p></div>' : ' favoritos.</p></div>');
+}
+
+/* ---- 6. Buscador por voz (Web Speech API, es-ES) ---- */
+function initVoice(){
+  var btn = $("voiceBtn"), msg = $("voiceMsg"), input = $("q");
+  if(!btn || !input) return;
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ btn.hidden = true; return; }
+  btn.hidden = false;
+  var rec = null, listening = false;
+  function paint(text){
+    if(!msg) return;
+    msg.textContent = text || "";
+    msg.hidden = !text;
+  }
+  function stopUI(){
+    listening = false;
+    btn.classList.remove("listening");
+    btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-label", "Buscar por voz");
+  }
+  btn.addEventListener("click", function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    if(listening && rec){ try{ rec.stop(); }catch(err){} return; }
+    try{
+      rec = new SR();
+    }catch(err){
+      paint("Este navegador no permite buscar por voz aquí; escribe el nombre del monstruo.");
+      return;
+    }
+    rec.lang = "es-ES";
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    rec.onstart = function(){
+      listening = true;
+      btn.classList.add("listening");
+      btn.setAttribute("aria-pressed", "true");
+      btn.setAttribute("aria-label", "Detener la búsqueda por voz");
+      paint("Escuchando… di el nombre del monstruo, por ejemplo «zinogre». Toca el micrófono para parar.");
+    };
+    rec.onresult = function(ev){
+      var transcript = "";
+      for(var i = ev.resultIndex; i < ev.results.length; i++)
+        transcript += ev.results[i][0].transcript;
+      transcript = transcript.replace(/[.!¡¿?]+$/g, "").trim();
+      if(!transcript) return;
+      input.value = transcript;
+      input.dispatchEvent(new Event("input", {bubbles:true}));
+      paint("Has dicho: «" + transcript + "».");
+    };
+    rec.onerror = function(ev){
+      stopUI();
+      if(ev.error === "not-allowed" || ev.error === "service-not-allowed")
+        paint("Permiso de micrófono denegado: actívalo en el navegador o escribe el nombre del monstruo.");
+      else if(ev.error === "no-speech")
+        paint("No se ha oído nada: toca el micrófono y di el nombre del monstruo.");
+      else if(ev.error === "aborted")
+        paint("");
+      else
+        paint("La búsqueda por voz ha fallado en este navegador; escribe el nombre del monstruo.");
+    };
+    rec.onend = function(){
+      var was = listening;
+      stopUI();
+      if(was && msg && /Escuchando/.test(msg.textContent)) paint("");
+    };
+    try{ rec.start(); }
+    catch(err){ stopUI(); paint("La búsqueda por voz no ha podido arrancar; escribe el nombre del monstruo."); }
+  });
+}
+
+/* Enlaces de las mejoras: siguiente objetivo y monstruo fuente de la ruta */
+document.addEventListener("click", function(e){
+  if(!e.target.closest) return;
+  var nextBtn = e.target.closest("[data-next-obj]");
+  if(nextBtn){
+    var data = nextObjectiveData();
+    if(!data) return;
+    var panel = $("panelDlg");
+    if(panel && panel.open) panel.close();
+    setHuntGame(data.m, data.game);
+    if(data.version) setHuntVersion(data.m, data.game, data.version);
+    openDetail(data.m);
+    return;
+  }
+  var routeBtn = e.target.closest("[data-route-monster]");
+  if(routeBtn){
+    var sm = monsterByName(routeBtn.dataset.routeMonster);
+    if(!sm) return;
+    var g = routeBtn.dataset.routeGame;
+    if(g && sm.games.indexOf(g) >= 0) setHuntGame(sm, g);
+    openDetail(sm);
+  }
+});
+initVoice();
+renderNextObjective();
+
+
 initControls();
 initChrome();
 render();
@@ -10608,7 +11419,7 @@ render();
     if(/^Armadura/.test(t)) return "Armadura";
     if(/^Equipo/.test(t)) return "Equipo";
     if(/^Comparador/.test(t)) return "Comparador";
-    if(/^Objetos/.test(t)) return "Objetos";
+    if(/^(Objetos|Checklist)/.test(t)) return "Objetos";
     if(/^Botín/.test(t)) return "Botín";
     if(/ataque/i.test(t)) return "Ataques";
     if(/enfurecimiento|fases/i.test(t)) return "Fases";
