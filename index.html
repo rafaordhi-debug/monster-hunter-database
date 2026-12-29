@@ -5772,6 +5772,180 @@ html[data-theme] body .totop[hidden]{display:none}
   html[data-theme] body .sheet .body .rec{padding:20px 15px 18px}
 }
 
+/* =====================================================================
+   VISTA LISTA EN MÓVIL (≤640px) — filas compactas de verdad: dibujo
+   pequeño a la izquierda, nombre/peligro a su derecha y el resto
+   (debilidad, selectores, plan, registro) a ancho completo debajo.
+   Antes la lista era la tarjeta de parrilla con la foto a todo lo
+   ancho, así que se expandía igual que la parrilla y no aportaba nada.
+   Solo lista y solo móvil: PC y parrilla no cambian.
+   ===================================================================== */
+@media(max-width:640px){
+  html[data-theme] body .grid.list{
+    grid-template-columns:minmax(0,1fr);gap:12px;width:100%;max-width:560px}
+  html[data-theme] body .grid.list .card{
+    display:grid;grid-template-columns:88px minmax(0,1fr);
+    column-gap:12px;row-gap:10px;align-items:start;
+    width:100%;max-width:100%;min-width:0;padding:12px;
+    contain-intrinsic-size:auto 430px}
+  /* El cuerpo se disuelve en la rejilla de la fila para poder poner
+     cada bloque en su sitio sin tocar el HTML ni el JS */
+  html[data-theme] body .grid.list .cardbody{display:contents}
+  html[data-theme] body .grid.list .pin,
+  html[data-theme] body .grid.list .wanted,
+  html[data-theme] body .grid.list .tags,
+  html[data-theme] body .grid.list .card .spot,
+  html[data-theme] body .grid.list .guild-line{display:none}
+
+  /* Dibujo pequeño a la izquierda */
+  html[data-theme] body .grid.list .photo{
+    grid-column:1;grid-row:1;flex:none;width:88px;height:88px;
+    aspect-ratio:auto;padding:6px;align-self:start}
+  html[data-theme] body .grid.list .photo.scene{padding:0}
+  html[data-theme] body .grid.list .photo img{width:100%;height:100%}
+  html[data-theme] body .grid.list .photo .kindbadge{
+    top:5px;left:5px;max-width:calc(100% - 10px);padding:2px 6px;
+    font-size:.6rem;letter-spacing:.08em;line-height:1.25}
+
+  /* Nombre, clase y peligro a la derecha del dibujo */
+  html[data-theme] body .grid.list .card .top{
+    grid-column:2;grid-row:1;min-width:0;align-self:center;text-align:left}
+  html[data-theme] body .grid.list .card h2{
+    font-size:1.45rem;line-height:1.05;overflow-wrap:break-word;word-break:normal}
+  html[data-theme] body .grid.list .card .cls{
+    font-size:.86rem;line-height:1.35;margin-top:3px;
+    overflow-wrap:break-word;word-break:normal}
+  html[data-theme] body .grid.list .card .diff{
+    position:static;display:block;max-width:100%;margin:6px 0 0;padding:0;
+    background:none;clip-path:none;text-align:left;text-shadow:none;
+    color:var(--ink-faint);font-size:.7rem;letter-spacing:.13em;line-height:1.35}
+  html[data-theme] body .grid.list .card .diff .pips{
+    display:inline-block;margin:0 0 0 6px;font-size:.9rem;letter-spacing:.1em;
+    vertical-align:-1px}
+
+  /* Debilidad en una línea a ancho completo */
+  html[data-theme] body .grid.list .weakrow{
+    grid-column:1/-1;min-width:0;gap:6px}
+  html[data-theme] body .grid.list .weakrow .lbl{font-size:.76rem;letter-spacing:.12em}
+  html[data-theme] body .grid.list .weakrow .el{
+    font-size:.9rem;gap:6px;padding:3px 10px 3px 4px}
+  html[data-theme] body .grid.list .el-ico{width:22px;height:22px}
+  html[data-theme] body .grid.list .el-ico svg{width:12px;height:12px}
+
+  /* «Cazar en» y «Versión» lado a lado, sin desbordar */
+  html[data-theme] body .grid.list .huntgame{
+    grid-column:1/-1;min-width:0;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  html[data-theme] body .grid.list .huntrow{
+    grid-template-columns:minmax(0,1fr);gap:3px;min-width:0}
+  html[data-theme] body .grid.list .huntrow:only-child{grid-column:1/-1}
+  html[data-theme] body .grid.list .huntrow label{font-size:.72rem;letter-spacing:.12em}
+  html[data-theme] body .grid.list .huntgame select{
+    width:100%;max-width:100%;min-width:0;min-height:44px;
+    padding:8px 28px 8px 10px;font-size:.95rem}
+
+  /* Resumen del plan a ancho completo, en texto corrido: nada de
+     columnas estrechas ni palabras partidas */
+  html[data-theme] body .grid.list .plandetails,
+  html[data-theme] body .grid.list .cardbody>.weapon{
+    grid-column:1/-1;min-width:0;max-width:100%;padding:10px 12px;
+    overflow-wrap:break-word;word-break:normal}
+  html[data-theme] body .grid.list .plandetails summary{
+    display:block;min-height:0;font-size:.95rem;line-height:1.45;
+    overflow-wrap:break-word;word-break:normal}
+  html[data-theme] body .grid.list .plandetails summary .planmain,
+  html[data-theme] body .grid.list .plandetails summary .plandef,
+  html[data-theme] body .grid.list .plandetails summary .planmore{
+    display:inline;width:auto;max-width:100%;
+    overflow-wrap:break-word;word-break:normal}
+  html[data-theme] body .grid.list .plandetails summary .plansep{display:inline}
+  html[data-theme] body .grid.list .plandetails summary .planmore{white-space:nowrap}
+  html[data-theme] body .grid.list .plandetails[open] .planmore{display:none}
+  html[data-theme] body .grid.list .planboxes{padding:0;margin-top:8px}
+  html[data-theme] body .grid.list .planboxes .weapon{
+    font-size:.92rem;line-height:1.45;padding:9px 11px;
+    overflow-wrap:break-word;word-break:normal}
+
+  /* Registro y botón del plan, compactos y a ancho completo */
+  html[data-theme] body .grid.list .logrow{grid-column:1/-1;min-width:0;gap:6px}
+  html[data-theme] body .grid.list .card .logbtn{
+    min-height:44px;padding:6px 2px;font-size:.8rem}
+  html[data-theme] body .grid.list .card .go{
+    grid-column:1/-1;min-width:0;min-height:48px;margin-top:0;
+    padding:10px 12px;font-size:.95rem;
+    overflow-wrap:break-word;word-break:normal}
+}
+
+/* Lista en pantallas muy estrechas: dibujo y titular un punto menores */
+@media(max-width:380px){
+  html[data-theme] body .grid.list .card{
+    grid-template-columns:76px minmax(0,1fr);column-gap:10px;padding:11px}
+  html[data-theme] body .grid.list .photo{width:76px;height:76px}
+  html[data-theme] body .grid.list .card h2{font-size:1.3rem}
+  html[data-theme] body .grid.list .weakrow .el{font-size:.86rem;padding:3px 8px 3px 4px}
+  html[data-theme] body .grid.list .huntgame select{font-size:.9rem;padding-left:8px}
+}
+
+
+/* =====================================================================
+   VISOR DE IMAGEN GRANDE — tocar el dibujo de un monstruo (parrilla,
+   lista o ficha) lo abre casi a pantalla completa sobre fondo oscuro,
+   con su nombre debajo. Se cierra tocando fuera, con la ✕ o con Escape.
+   ===================================================================== */
+html[data-theme] body .card .photo,
+html[data-theme] body .dphoto{cursor:zoom-in}
+html[data-theme] body .card .photo:focus-visible,
+html[data-theme] body .dphoto:focus-visible{
+  outline:2px solid var(--amber);outline-offset:-2px}
+/* Lupita de aviso en la esquina del dibujo */
+html[data-theme] body .card .photo::before,
+html[data-theme] body .dphoto::before{
+  content:"⤢";position:absolute;right:8px;bottom:8px;z-index:4;
+  width:28px;height:28px;display:grid;place-items:center;
+  font-size:1rem;line-height:1;color:#ffe9bd;pointer-events:none;
+  background:rgba(10,8,5,.72);border:1px solid rgba(232,163,61,.65);
+  clip-path:var(--cut-sm);opacity:0;transition:opacity .18s ease}
+html[data-theme] body .card .photo:hover::before,
+html[data-theme] body .card .photo:focus-visible::before,
+html[data-theme] body .dphoto:hover::before,
+html[data-theme] body .dphoto:focus-visible::before{opacity:1}
+@media(hover:none){
+  html[data-theme] body .card .photo::before,
+  html[data-theme] body .dphoto::before{opacity:.88}
+}
+html[data-theme] body dialog.imgviewer{
+  position:fixed;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;
+  margin:0;inset:0;border:none;color:#f5ead2;
+  padding:max(18px,env(safe-area-inset-top,0px)) 16px
+          max(18px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  background:rgba(5,7,8,.94)}
+html[data-theme] body dialog.imgviewer[open]{display:grid;place-items:center}
+html[data-theme] body dialog.imgviewer::backdrop{background:rgba(3,4,5,.94)}
+html[data-theme] body .imgviewer-fig{
+  margin:0;display:grid;justify-items:center;gap:14px;max-width:100%}
+html[data-theme] body .imgviewer-fig img{
+  display:block;width:auto;height:auto;
+  max-width:min(94vw,980px);max-height:calc(100dvh - 150px);
+  object-fit:contain;padding:10px;
+  background:radial-gradient(ellipse 82% 76% at 50% 58%,
+    rgba(246,238,218,.97),rgba(222,205,168,.92) 58%,rgba(150,128,92,.75));
+  border:1px solid rgba(232,163,61,.55);
+  box-shadow:0 24px 70px rgba(0,0,0,.65)}
+html[data-theme] body .imgviewer-fig figcaption{
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.05;
+  text-align:center;color:#f5ead2;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+html[data-theme] body .imgviewer-hint{
+  margin:-6px 0 0;font-size:.92rem;color:rgba(245,234,210,.72);text-align:center}
+html[data-theme] body dialog.imgviewer .closebtn{
+  position:absolute;z-index:6;
+  top:max(14px,env(safe-area-inset-top,0px));right:14px;
+  width:48px;height:48px;min-height:48px}
+@media(prefers-reduced-motion:no-preference){
+  html[data-theme] body dialog.imgviewer[open] .imgviewer-fig{
+    animation:imgViewerIn .2s ease-out}
+  @keyframes imgViewerIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+}
 </style>
 </head>
 <body>
@@ -5967,7 +6141,7 @@ html[data-theme] body .totop[hidden]{display:none}
     <div class="screen-bar"><span class="crumb">Objetivo de caza</span><span class="spacer"></span><span class="stamp small">Completado</span></div>
     <div class="head">
       <button class="closebtn" id="dClose" type="button" aria-label="Cerrar">✕</button>
-      <div class="dphoto" id="dPhoto"><img id="dImg" alt=""><span class="fallback" id="dFallback" aria-hidden="true"></span></div>
+      <div class="dphoto" id="dPhoto" tabindex="0" role="button" aria-label="Ver la imagen en grande" title="Ver en grande"><img id="dImg" alt=""><span class="fallback" id="dFallback" aria-hidden="true"></span></div>
       <div>
         <h2 id="dTitle"></h2>
         <div class="sub" id="dSub"></div>
@@ -5978,6 +6152,15 @@ html[data-theme] body .totop[hidden]{display:none}
     <div class="body" id="dBody"></div>
     <div class="prompts" aria-hidden="true"><span class="prompt"><span class="btn-shoulder">L</span><span class="btn-shoulder">R</span> Cambiar pestaña</span><span class="prompt"><span class="btn-pad cross">✕</span> Confirmar</span><span class="prompt"><span class="btn-pad circle">○</span> Volver</span></div>
   </div>
+</dialog>
+
+<dialog id="imgViewer" class="imgviewer" aria-labelledby="imgViewerName">
+  <button class="closebtn" id="imgViewerClose" type="button" aria-label="Cerrar la imagen grande">✕</button>
+  <figure class="imgviewer-fig" id="imgViewerFig">
+    <img id="imgViewerImg" alt="">
+    <figcaption id="imgViewerName"></figcaption>
+    <p class="imgviewer-hint">Toca fuera de la imagen para cerrar</p>
+  </figure>
 </dialog>
 
 <dialog id="panelDlg" class="paneldialog" aria-labelledby="panelDlgTitle">
@@ -6843,7 +7026,7 @@ function cardHTML(m, vi){
   return '<article class="card paper">' +
       '<span class="pin'+(vi%3===1?' red':vi%3===2?' brass':'')+'" aria-hidden="true"></span>' +
       '<span class="wanted" aria-hidden="true">★ Encargo de caza ★</span>' +
-      '<div class="photo'+(isSmall(m)?' small':'')+(SCENE_IMG[slug(m.name)]?' scene':'')+'"'+photoAttrs(m)+'>'+imgTag(m, vi < 4)+'</div>' +
+      '<div class="photo'+(isSmall(m)?' small':'')+(SCENE_IMG[slug(m.name)]?' scene':'')+'"'+photoAttrs(m)+' tabindex="0" role="button" aria-label="Ver la imagen de '+m.name+' en grande" title="Ver en grande">'+imgTag(m, vi < 4)+'</div>' +
       '<div class="cardbody">' +
       '<div class="top">' +
         '<div><h2>'+m.name+'</h2><div class="cls">'+m.cls+(isVariant(m)?' · '+m.kind:isSmall(m)?' · Pequeño':'')+'</div></div>' +
@@ -10493,6 +10676,86 @@ render();
       });
     }
   }catch(e){}
+})();
+</script>
+
+<script>
+/* Visor de imagen grande: tocar el dibujo de un monstruo en la parrilla,
+   en la lista o en la ficha lo abre casi a pantalla completa sobre fondo
+   oscuro, con su nombre debajo. El toque en la foto no abre la ficha ni
+   toca botones o selectores de la tarjeta (la foto no contiene ninguno y
+   el evento se corta aquí). Cierra tocando fuera de la imagen, con la ✕
+   o con Escape; al cerrar, el foco vuelve a la foto de la que salió. */
+(function(){
+  var dlg = document.getElementById("imgViewer");
+  var big = document.getElementById("imgViewerImg");
+  var nameEl = document.getElementById("imgViewerName");
+  var closeBtn = document.getElementById("imgViewerClose");
+  if(!dlg || !big || !nameEl || !closeBtn) return;
+  var opener = null;
+  function openViewer(src, name, from){
+    if(!src) return;
+    big.src = src;
+    big.alt = "Imagen de " + name;
+    nameEl.textContent = name;
+    dlg.setAttribute("aria-label", "Imagen de " + name + " en grande");
+    opener = from || null;
+    if(typeof dlg.showModal === "function"){ if(!dlg.open) dlg.showModal(); }
+    else dlg.setAttribute("open", "");
+    closeBtn.focus({preventScroll:true});
+  }
+  function closeViewer(){
+    if(dlg.open && typeof dlg.close === "function") dlg.close();
+    else { dlg.removeAttribute("open"); restoreFocus(); }
+  }
+  function restoreFocus(){
+    if(opener && document.contains(opener)) opener.focus({preventScroll:true});
+    opener = null;
+  }
+  function fromPhoto(photo){
+    var im = photo.querySelector("img");
+    if(!im || im.style.display === "none") return;
+    if(im.complete && im.naturalWidth === 0) return;
+    var name = "";
+    if(photo.id === "dPhoto"){
+      var t = document.getElementById("dTitle");
+      name = t ? t.textContent.trim() : "";
+    } else {
+      var card = photo.closest(".card");
+      var h = card ? card.querySelector("h2") : null;
+      name = h ? h.textContent.trim() : "";
+    }
+    if(!name) name = (im.alt || "").replace(/^Imagen de /, "");
+    openViewer(im.currentSrc || im.src, name, photo);
+  }
+  document.addEventListener("click", function(e){
+    if(!e.target.closest) return;
+    var photo = e.target.closest(".card .photo, #dPhoto");
+    if(!photo) return;
+    e.preventDefault();
+    e.stopPropagation();
+    fromPhoto(photo);
+  }, true);
+  document.addEventListener("keydown", function(e){
+    if(dlg.open && e.key === "Escape"){
+      e.preventDefault();
+      closeViewer();
+      return;
+    }
+    if((e.key === "Enter" || e.key === " ") && e.target.closest){
+      var photo = e.target.closest(".card .photo, #dPhoto");
+      if(photo && e.target === photo){
+        e.preventDefault();
+        fromPhoto(photo);
+      }
+    }
+  });
+  dlg.addEventListener("click", function(e){
+    /* Fuera de la imagen: fondo, nombre o aviso cierran; la imagen no. */
+    if(e.target !== big && e.target !== closeBtn) closeViewer();
+  });
+  closeBtn.addEventListener("click", closeViewer);
+  dlg.addEventListener("close", restoreFocus);
 })();
 </script>
 <script data-goatcounter="https://monsterhunterdatabase.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
