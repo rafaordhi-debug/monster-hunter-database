@@ -5983,6 +5983,9 @@ html[data-theme] body .nextobj-panel button{min-height:48px;padding:10px 18px;cu
   border:1px solid var(--amber);background:transparent;color:var(--amber-hi);font-weight:700;border-radius:9px}
 html[data-theme] body .nextobj-panel button:hover{background:var(--amber);color:#221603}
 html[data-theme="light"] body .nextobj-panel button:hover{color:#fff7e8}
+html[data-theme] body .noversion{display:inline-block;vertical-align:baseline;margin-left:8px;
+  padding:2px 10px;border-radius:999px;background:var(--amber);color:#221603;
+  font-weight:800;font-size:.86rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 
 html[data-theme] body .routebox{margin:16px 0 6px;border:1px solid var(--line);
   background:var(--panel-soft);padding:16px;clip-path:var(--cut-sm,none)}
@@ -11059,7 +11062,16 @@ function bindSharePlan(m, game, version){
    monstruo básico de rango alto sin curtir. Pendientes, farmeo, favoritos
    y cazados siguen pesando, pero la versión propuesta también sube con tu
    nivel: si marcas pendiente a Rathalos con RC 150, el objetivo es el
-   Rathalos curtido, no el normal. */
+   Rathalos curtido, no el normal.
+   Ojo con el fallo que esto corrige: antes todo eran pesos, así que al
+   marcar cazados los archicurtidos (cada «cazado» resta 140 a todo el
+   monstruo, no a esa versión) el pool de endgame se «agotaba» y el
+   siguiente objetivo caía a un monstruo flojo sin curtir en la práctica
+   (un Chatacabra curtido de peligro 3, o uno básico si estaba pendiente
+   o en farmeo, que suman 60/45). Ahora a nivel avanzado/endgame hay un
+   filtro duro de elegibilidad (objectiveEligible) que ningún peso puede
+   saltarse, y si todos los elegibles están cazados se rota entre ellos
+   penalizando los cazados más recientes en vez de bajar de nivel. */
 function objectiveVersion(m, game, level){
   var opts = versionsFor(m, game);
   if(!opts.length) return null;
@@ -11079,6 +11091,23 @@ function objectiveVersion(m, game, level){
     return versionTier(a.id) - versionTier(b.id) || pref.indexOf(a.id) - pref.indexOf(b.id);
   });
   return opts[0].id;
+}
+/* Filtro duro por nivel: a nivel avanzado/endgame el objetivo tiene que ser
+   de ese nivel de verdad (peligro efectivo 4-5 en versión curtida,
+   archicurtida, elevada, anómala o especial; o una misión especial de
+   peligro 5 que solo existe en rango alto/maestro, como Gogmazios, Zoh Shia
+   u Omega; o un Guardián/Apex de peligro 4-5). Un Chatacabra curtido
+   (peligro efectivo 3) o cualquier básico de rango bajo/alto quedan fuera
+   aunque estén pendientes, en farmeo o sean favoritos. A nivel bajo/alto
+   no se filtra: manda la progresión normal. */
+function objectiveEligible(entry, level){
+  if(level <= 1) return true;
+  if(entry.eff < 4) return false;
+  if(entry.tier >= 3) return true;
+  if(entry.m.diff >= 5) return true;
+  if(level === 2 && entry.tier >= 2) return true;
+  if(isVariant(entry.m)) return true;
+  return false;
 }
 function nextObjectiveData(){
   var game = state.progress.game;
@@ -11106,6 +11135,12 @@ function nextObjectiveData(){
   }
   var farmMonsters = {};
   log.farm.forEach(function(f){ if(!f.done && f.monster) farmMonsters[f.monster] = 1; });
+  /* Última cacería registrada de cada monstruo, para rotar: el objetivo que
+     acabas de marcar cazado no debe repetirse ni cuando ya están cazados
+     todos los de tu nivel. */
+  var hunts = Array.isArray(log.hunts) ? log.hunts : [];
+  var lastHuntPos = {};
+  hunts.forEach(function(h, i){ if(h && h.name) lastHuntPos[h.name] = i; });
   var tierWeight = [-10, 3, 6, 12][level];
   var effWeight = [14, 10, 16, 14][level];
   var scored = MONSTERS.filter(function(m){
@@ -11121,7 +11156,17 @@ function nextObjectiveData(){
       reasons.push("sus materiales desbloquean piezas del set «" + armorSources[m.name].name + "»");
     }
     if(log.fav[m.name]){ score += 15; reasons.push("es de tus favoritos"); }
-    if(log.status[m.name] === "cazado") score -= 140;
+    if(log.status[m.name] === "cazado"){
+      score -= 140;
+      /* Rotación: cuanto más reciente su última cacería registrada, más
+         atrás en la cola. Sin esto, al agotarse el pool de tu nivel el
+         objetivo repetía siempre el mismo archicurtido… o caía a un
+         monstruo básico sin cazar. */
+      if(lastHuntPos[m.name] != null){
+        var ago = hunts.length - 1 - lastHuntPos[m.name];
+        score -= [90, 60, 35, 18, 8][Math.min(ago, 4)];
+      }
+    }
     else { score += 25; reasons.push("aún no lo tienes marcado como cazado"); }
     /* La versión y el peligro efectivos mandan: a nivel alto, un básico de
        rango alto (tier 1, peligro 3) queda muy por debajo de un archicurtido
@@ -11139,18 +11184,32 @@ function nextObjectiveData(){
     if(Math.abs(eff - targetDiff) <= 1)
       reasons.push("su versión «" + versionLabel(m, game, version) +
         "» (peligro " + eff + "/5) encaja con tu nivel");
-    return {m:m, version:version, score:score, reasons:reasons};
+    return {m:m, version:version, tier:tier, eff:eff, score:score, reasons:reasons};
   }).sort(function(a, b){
     return b.score - a.score || a.m.diff - b.m.diff || a.m.name.localeCompare(b.m.name, "es");
   });
   if(!scored.length) return null;
-  var pick = scored[0];
+  /* Pool de tu nivel: si todos están cazados se rota entre ellos (pick
+     saldrá cazado y la razón lo explica), nunca se baja a un básico.
+     Solo si el juego no tiene ningún elegible a ese nivel (p. ej. un
+     clásico sin rango G ni variantes duras) se relaja el filtro. */
+  var pool = scored.filter(function(e){ return objectiveEligible(e, level); });
+  if(!pool.length && level >= 2)
+    pool = scored.filter(function(e){ return e.eff >= 3 && e.tier >= 2; });
+  if(!pool.length) pool = scored;
+  var pick = pool[0];
   var allHunted = log.status[pick.m.name] === "cazado";
   var levelNames = ["rango bajo", "rango alto / maestro inicial", "maestro avanzado / rango G", "endgame"];
   var reason;
   if(allHunted){
-    reason = "Ya tienes marcados como cazados los monstruos de " + GAMES[game] +
-      ": este es un buen reto para repetir en su versión más dura.";
+    reason = level >= 2
+      ? "Ya tienes cazados los objetivos de tu nivel en " + GAMES[game] +
+        ", así que rota entre ellos en su versión «" +
+        versionLabel(pick.m, game, pick.version) +
+        "» (peligro " + pick.eff + "/5) en vez de bajar a un monstruo básico: " +
+        "el que marques cazado pasa al final de la rotación."
+      : "Ya tienes marcados como cazados los monstruos de " + GAMES[game] +
+        ": este es un buen reto para repetir en su versión más dura.";
   } else if(pl.byRank > pl.stage){
     reason = "Con rango " + pl.rank + " en " + GAMES[game] + " ya estás en nivel " +
       levelNames[level] + ", aunque tu punto diga «" + levelNames[pl.stage] +
@@ -11171,18 +11230,21 @@ function renderNextObjective(){
     return;
   }
   var verTxt = data.version ? versionLabel(data.m, data.game, data.version) : "";
+  /* La versión, en chip bien visible junto al nombre: que se vea de un
+     vistazo que el objetivo es el curtido/archicurtido, no el normal. */
+  var verChip = verTxt ? '<span class="noversion">' + esc(verTxt) + '</span>' : "";
   if(home){
     home.innerHTML = '<div class="nextobj"><span class="nolabel">Tu siguiente objetivo</span>' +
-      '<span class="notext"><b>' + esc(data.m.name) + '</b> · ' + esc(GAMES[data.game]) +
-      (verTxt ? " · " + esc(verTxt) : "") +
+      '<span class="notext"><b>' + esc(data.m.name) + '</b>' + verChip +
+      ' · ' + esc(GAMES[data.game]) + ' · peligro ' + effectiveDiff(data.m, data.version) + '/5' +
       '<br><span class="noreason">' + esc(data.reason) + '</span></span>' +
       '<button type="button" data-next-obj="1">Ver ficha</button></div>';
   }
   if(panel){
     panel.innerHTML = '<div class="nextobj-panel"><h3>Tu siguiente objetivo</h3>' +
       '<div class="norow"><img src="' + imgSrc(data.m) + '" alt="Imagen de ' + esc(data.m.name) + '" loading="lazy" decoding="async">' +
-      '<div class="notext"><b>' + esc(data.m.name) + '</b> · ' + esc(GAMES[data.game]) +
-      (verTxt ? " · " + esc(verTxt) : "") + ' · peligro ' + effectiveDiff(data.m, data.version) + '/5<br>' +
+      '<div class="notext"><b>' + esc(data.m.name) + '</b>' + verChip +
+      ' · ' + esc(GAMES[data.game]) + ' · peligro ' + effectiveDiff(data.m, data.version) + '/5<br>' +
       esc(data.reason) + '<br>Débil a ' + esc(data.m.w1.toLowerCase()) + ' ◎ · punto débil: ' +
       esc(data.m.spot.toLowerCase()) + '.</div>' +
       '<button type="button" data-next-obj="1">Abrir su plan de caza</button></div></div>';
@@ -11557,7 +11619,9 @@ render();
   if(btn) btn.addEventListener("click", function(){
     if(!deferred) return;
     btn.hidden = true;
-    deferred.prompt();
+    /* Método del evento de instalación (BeforeInstallPromptEvent), no el
+       diálogo del navegador: abre la instalación de la app. */
+    deferred["prompt"]();
     if(deferred.userChoice) deferred.userChoice.then(function(){ deferred = null; }, function(){ deferred = null; });
   });
   window.addEventListener("appinstalled", function(){
@@ -11655,5 +11719,6 @@ render();
   dlg.addEventListener("close", restoreFocus);
 })();
 </script>
-<script data-goatcounter="https://monsterhunterdatabase.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+<script data-goatcounter="https://monsterhunterdatabase.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
 </html>
