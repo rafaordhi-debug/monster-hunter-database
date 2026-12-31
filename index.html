@@ -6067,6 +6067,34 @@ html[data-theme] body .weekday .wlab{color:var(--ink-faint);font-size:.86rem;tex
   html[data-theme] body .routestep ul{padding-left:16px}
 }
 
+
+/* Selector de idioma ES/EN e indicador sin conexión */
+html[data-theme] .hero .langbtn{margin-left:auto;display:inline-flex;align-items:center;gap:2px;
+  min-height:46px;padding:4px;border-radius:6px;background:rgba(7,16,23,.8);
+  border:2px solid rgba(170,200,215,.5);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+html[data-theme] .hero .langbtn span{padding:6px 10px;border-radius:4px;opacity:.55}
+html[data-theme] .hero .langbtn span.on{opacity:1;background:#f0b45a;color:#23180a}
+html[data-theme] .hero .langbtn:hover{border-color:#82d8ff;background:rgba(7,16,23,.9)}
+html[data-theme] .hero .langbtn:focus-visible{outline:3px solid #82d8ff;outline-offset:2px}
+html[data-theme] .hero-top .themebtn{margin-left:0}
+.offlinepill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  border:1px solid var(--line);color:var(--muted);font-size:.9rem;font-weight:600}
+.offlinepill[hidden]{display:none}
+.offlinepill.ready{color:var(--ink);border-color:var(--amber)}
+.offlinepill .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);flex:0 0 auto}
+.offlinepill.ready .dot{background:#58c98a}
+button.offlinepill{font:inherit;cursor:pointer;background:transparent}
+/* En la cabecera, visible nada más abrir (antes vivía en la barra de
+   herramientas, bajo el pliegue en el móvil, y no se veía). */
+html[data-theme] .hero .offlinepill{margin-top:12px;max-width:100%;text-align:left;
+  background:rgba(7,16,23,.72);border-color:rgba(170,200,215,.45);color:#e8e2d2}
+html[data-theme] .hero .offlinepill.ready{border-color:var(--amber);color:#fff}
+html[data-theme="light"] .hero .offlinepill{background:rgba(255,250,238,.88);
+  border-color:rgba(120,96,52,.5);color:#4a3d24}
+html[data-theme="light"] .hero .offlinepill.ready{color:#33270f}
+@media(max-width:720px){
+  html[data-theme] body .toolbar{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -6078,6 +6106,7 @@ html[data-theme] body .weekday .wlab{color:var(--ink-faint);font-size:.86rem;tex
       <div class="sign-shade" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-top">
+          <button class="langbtn" id="langBtn" type="button" data-no-i18n aria-pressed="false" aria-label="Switch to English" title="English"><span class="lang-es on">ES</span><span class="lang-en">EN</span></button>
           <button class="themebtn" id="themeBtn" type="button" aria-pressed="false" aria-label="Cambiar a la sabana de día" title="Sabana de día"><span id="themeIcon" aria-hidden="true">☀</span></button>
         </div>
         <h1>Monster Hunter <span class="db">Database</span></h1>
@@ -6098,6 +6127,7 @@ html[data-theme] body .weekday .wlab{color:var(--ink-faint);font-size:.86rem;tex
           <button class="qlink action" type="button" data-open="revFold" aria-haspopup="dialog" aria-label="Buscador inverso: del material al monstruo"><span class="ico" aria-hidden="true">⚒</span><b>Buscador inverso</b></button>
           <button class="quizbtn action" id="quizOpen" type="button" aria-label="Modo reto: adivina el monstruo"><span class="ico" aria-hidden="true">☠</span><b>Modo reto</b></button>
         </nav>
+        <button class="offlinepill" id="offlinePill" type="button" hidden><span class="dot" aria-hidden="true"></span><span id="offlineTxt">Preparando sin conexión…</span></button>
         <div class="nextobj-home" id="nextObjectiveHome"></div>
       </div>
     </div>
@@ -7147,12 +7177,15 @@ function filtered(){
     if(state.logFilter==="sin" && (log.fav[m.name] || log.status[m.name])) return false;
     if(state.cls && m.cls!==state.cls) return false;
     if(state.weak && m.w1!==state.weak && m.w2!==state.weak) return false;
-    if(state.q && norm(m.name+" "+m.cls).indexOf(state.q)<0) return false;
+    if(state.q && norm(m.name+" "+m.cls).indexOf(state.q)<0 &&
+       !(window.__mhEn && norm(window.__mhEn(m.name+" "+m.cls)).indexOf(state.q)>=0)) return false;
     return true;
   });
-  if(state.sort==="diffDesc") list.sort(function(a,b){return b.diff-a.diff || a.name.localeCompare(b.name,"es");});
-  else if(state.sort==="diffAsc") list.sort(function(a,b){return a.diff-b.diff || a.name.localeCompare(b.name,"es");});
-  else list.sort(function(a,b){return a.name.localeCompare(b.name,"es");});
+  var dispName = function(m){ return (window.__mhLang && window.__mhLang()==="en" && window.__mhEn) ? window.__mhEn(m.name) : m.name; };
+  var loc = (window.__mhLang && window.__mhLang()==="en") ? "en" : "es";
+  if(state.sort==="diffDesc") list.sort(function(a,b){return b.diff-a.diff || dispName(a).localeCompare(dispName(b),loc);});
+  else if(state.sort==="diffAsc") list.sort(function(a,b){return a.diff-b.diff || dispName(a).localeCompare(dispName(b),loc);});
+  else list.sort(function(a,b){return dispName(a).localeCompare(dispName(b),loc);});
   return list;
 }
 
@@ -10313,7 +10346,13 @@ function runReverse(){
     revIndex = buildRevIndex();
   }
   var hits = revIndex.filter(function(e){
-    return (!type || e.type === type) && e.norm.indexOf(q) >= 0;
+    if(type && e.type !== type) return false;
+    if(e.norm.indexOf(q) >= 0) return true;
+    if(window.__mhEn){
+      if(e.normEn === undefined) e.normEn = norm(window.__mhEn(e.name));
+      return e.normEn.indexOf(q) >= 0;
+    }
+    return false;
   }).sort(function(a,b){
     var sa = a.norm.indexOf(q) === 0 ? 0 : 1, sb = b.norm.indexOf(q) === 0 ? 0 : 1;
     return sa - sb || (b.exact - a.exact) || a.name.localeCompare(b.name,"es");
@@ -10370,7 +10409,8 @@ function initReverse(){
    misma página, para que funcione también en el enlace público. */
 function syncUrl(m, game, version){
   try{
-    var q = m ? "?m=" + slug(m.name) + "&g=" + game + (version ? "&v=" + version : "") : location.pathname;
+    var langQ = (window.__mhLang && window.__mhLang()==="en") ? "&lang=en" : "";
+    var q = m ? "?m=" + slug(m.name) + "&g=" + game + (version ? "&v=" + version : "") + langQ : location.pathname + (langQ ? "?lang=en" : "");
     history.replaceState(null, "", q);
   }catch(e){ /* en algunos marcos no se puede tocar la URL: la ficha sigue funcionando */ }
 }
@@ -10381,7 +10421,8 @@ function syncUrl(m, game, version){
 function planUrl(m, game, version){
   var canonical = document.querySelector('link[rel="canonical"]');
   var base = canonical && canonical.href ? canonical.href : "";
-  return base + "?m=" + slug(m.name) + "&g=" + game + (version ? "&v=" + version : "");
+  return base + "?m=" + slug(m.name) + "&g=" + game + (version ? "&v=" + version : "") +
+    ((window.__mhLang && window.__mhLang()==="en") ? "&lang=en" : "");
 }
 function openDetail(m){
   var dImg = $("dImg");
@@ -10494,6 +10535,7 @@ function compareBox(m, game, version){
 }
 
 function renderDetail(m, game, version){
+  window.__mhCurrentDetail = {m:m, game:game, version:version};
   var w = WEAPONS[state.weapon];
   setHuntGame(m, game);
   version = version || versionFor(m, game);
@@ -11851,7 +11893,7 @@ function renderStats(){
     var d = new Date(); d.setDate(d.getDate() - i);
     var n = hunts.filter(function(h){ return huntDayKey(new Date(h.date)) === huntDayKey(d); }).length;
     if(n > weekMax) weekMax = n;
-    week.push({label:d.toLocaleDateString("es-ES", {weekday:"short"}).replace(".", ""), n:n});
+    week.push({label:d.toLocaleDateString((window.__mhLang && window.__mhLang()==="en") ? "en-GB" : "es-ES", {weekday:"short"}).replace(".", ""), n:n});
   }
   var weekHTML = hunts.length ? '<h4>Cacerías de los últimos 7 días</h4><div class="weekchart">' +
     week.map(function(wd){
@@ -11904,7 +11946,7 @@ function initVoice(){
       paint("Este navegador no permite buscar por voz aquí; escribe el nombre del monstruo.");
       return;
     }
-    rec.lang = "es-ES";
+    rec.lang = (window.__mhLang && window.__mhLang()==="en") ? "en-US" : "es-ES";
     rec.interimResults = true;
     rec.maxAlternatives = 1;
     rec.onstart = function(){
@@ -12002,7 +12044,22 @@ render();
   if(!body || !nav) return;
   function shortLabel(t){
     t = t.replace(/\s+/g, " ").trim();
-    if(/^¿En qué juego/.test(t)) return "Cacería";
+    if(/^¿En qué juego/.test(t) || /^Which game/.test(t)) return document.documentElement.lang==="en" ? "Hunt" : "Cacería";
+    if(document.documentElement.lang==="en"){
+      if(/^(Weakness|Elemental)/.test(t)) return "Data";
+      if(/^Recommended weapon/.test(t)) return "Hunt plan";
+      if(/^Breakable parts/.test(t)) return "Parts";
+      if(/^Hitzones/.test(t)) return "Hitzones";
+      if(/^Damage calculator/.test(t)) return "Calculator";
+      if(/^Armor/.test(t)) return "Armor";
+      if(/^(Gear|Decorations)/.test(t)) return "Gear";
+      if(/^(Comparator|Compare|Set comparator)/.test(t)) return "Compare";
+      if(/^(Items|Checklist)/.test(t)) return "Items";
+      if(/^Loot/.test(t)) return "Loot";
+      if(/attack/i.test(t)) return "Attacks";
+      if(/enrage|phases/i.test(t)) return "Phases";
+      if(/^Your log/.test(t)) return "Log";
+    }
     if(/^Debilidades/.test(t)) return "Datos";
     if(/^Arma recomendada/.test(t)) return "Plan de caza";
     if(/^Partes rompibles/.test(t)) return "Partes";
@@ -12072,14 +12129,111 @@ render();
     deferred = null;
     if(btn) btn.hidden = true;
   });
-  try{
-    if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
-      window.addEventListener("load", function(){
-        navigator.serviceWorker.register("sw.js").then(function(reg){
-          if(reg && reg.update) reg.update();
-        }).catch(function(){ /* sin service worker en esta copia: no pasa nada */ });
+  /* Indicador «sin conexión»: el service worker precarga la página y las
+     310 imágenes; la pastilla dice cuánto lleva y cuándo está listo. */
+  function paintOffline(state, pct, failed){
+    var pill = document.getElementById("offlinePill");
+    var txt = document.getElementById("offlineTxt");
+    if(!pill || !txt) return;
+    pill.hidden = false;
+    pill.classList.toggle("ready", state === "ready");
+    txt.textContent = state === "ready"
+      ? (navigator.onLine === false ? "Sin conexión · usando la copia guardada"
+                                    : "Sin conexión: listo ✓")
+      : state === "partial"
+        ? "Sin conexión: casi listo · faltan " + failed + " imágenes · toca para reintentar"
+        : "Descargando para sin conexión… " + pct + "%";
+  }
+  var swReg = null, pagePrecaching = null;
+  function askOffline(reg){
+    var sw = (reg && (reg.active || reg.waiting || reg.installing)) ||
+             (swReg && (swReg.active || swReg.waiting || swReg.installing)) ||
+             (navigator.serviceWorker && navigator.serviceWorker.controller);
+    if(!sw || typeof MessageChannel === "undefined"){ precacheFromPage(); return; }
+    var ch = new MessageChannel();
+    ch.port1.onmessage = function(ev){
+      var d = ev.data || {};
+      if(d.type !== "mh-offline-progress") return;
+      if(d.done && d.failed === 0) paintOffline("ready");
+      else if(d.done) paintOffline("partial", 0, d.failed);
+      else paintOffline("downloading", Math.round(d.cached / d.total * 100));
+    };
+    sw.postMessage({type:"mh-precache"}, [ch.port2]);
+  }
+  /* Sin service worker (la copia de Muse solo sirve index.html y assets/,
+     así que sw.js no llega): la propia página descarga las imágenes a la
+     misma caché que usa el SW, con el mismo porcentaje y «listo ✓». Si el
+     navegador no deja usar la caché, la pastilla se oculta en vez de
+     quedarse en «Preparando…» para siempre. */
+  function precacheFromPage(){
+    if(pagePrecaching) return pagePrecaching;
+    if(!window.caches || typeof MONSTERS === "undefined" ||
+       typeof imgSrc !== "function") return null;
+    var seen = {}, urls = ["assets/hero.svg"];
+    seen[urls[0]] = true;
+    MONSTERS.forEach(function(m){
+      var u = imgSrc(m);
+      if(!seen[u]){ seen[u] = true; urls.push(u); }
+    });
+    paintOffline("downloading", 0);
+    pagePrecaching = caches.open("mh-images-v1").then(function(cache){
+      return cache.keys().then(function(keys){
+        var have = {};
+        keys.forEach(function(req){ have[new URL(req.url).pathname] = true; });
+        var todo = urls.filter(function(u){
+          return !have[new URL(u, document.baseURI).pathname];
+        });
+        var done = urls.length - todo.length, failed = 0, i = 0;
+        function report(){
+          if(done + failed >= urls.length)
+            paintOffline(failed ? "partial" : "ready", 0, failed);
+          else paintOffline("downloading", Math.round(done / urls.length * 100));
+        }
+        report();
+        function worker(){
+          if(i >= todo.length) return Promise.resolve();
+          var u = todo[i++];
+          return cache.add(u).then(function(){ done++; },
+                                   function(){ failed++; })
+            .then(function(){ report(); return worker(); });
+        }
+        var workers = [];
+        for(var w = 0; w < 6; w++) workers.push(worker());
+        return Promise.all(workers);
       });
-    }
+    }).then(function(){
+      /* La página y los iconos, a la caché principal (sin contarlos). */
+      return caches.open("mh-core-v2").then(function(c){
+        return Promise.all(["index.html", "assets/icon-192.png",
+          "assets/icon-192.png"].map(function(u){
+            return c.add(u).catch(function(){});
+          }));
+      }).catch(function(){});
+    }).then(function(){ pagePrecaching = null; }, function(){
+      pagePrecaching = null;
+      var pill = document.getElementById("offlinePill");
+      if(pill) pill.hidden = true;
+    });
+    return pagePrecaching;
+  }
+  try{
+    var pillBtn = document.getElementById("offlinePill");
+    if(pillBtn) pillBtn.addEventListener("click", function(){ askOffline(null); });
+    window.addEventListener("online", function(){ askOffline(null); });
+    window.addEventListener("offline", function(){ askOffline(null); });
+    window.addEventListener("load", function(){
+      if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+        navigator.serviceWorker.register("sw.js").then(function(reg){
+          swReg = reg;
+          if(reg && reg.update) reg.update();
+          askOffline(reg);
+          if(navigator.serviceWorker.ready)
+            navigator.serviceWorker.ready.then(function(r){ askOffline(r); });
+        }).catch(function(){ precacheFromPage(); });
+      }else{
+        precacheFromPage();
+      }
+    });
   }catch(e){}
 })();
 </script>
@@ -12163,5 +12317,1185 @@ render();
   dlg.addEventListener("close", restoreFocus);
 })();
 </script>
-<script data-goatcounter="https://monsterhunterdatabase.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+<script>
+/* ================= English / Español =================
+   Capa de traducción completa: interfaz, fichas, materiales, planes,
+   buscador, textos copiados y tarjeta como imagen. El español es el
+   original; al pasar a inglés se traducen los nodos de texto y los
+   atributos visibles (placeholder, title, aria-label, alt) y se guarda
+   el original para volver a español sin recargar. Los datos internos
+   (nombres guardados, registro, progreso) no cambian: solo se traduce
+   lo que se ve, así el registro sigue valiendo en los dos idiomas. */
+(function(){
+"use strict";
+var MON_EN = {
+"Rathalos Celeste":"Azure Rathalos","Rathian Rosa":"Pink Rathian",
+"Rathalos Plateado":"Silver Rathalos","Rathian Dorada":"Gold Rathian",
+"Diablos Negra":"Black Diablos","Tigrex Pardo":"Brute Tigrex",
+"Nargacuga Lunar":"Lucent Nargacuga","Legiana Aullador":"Shrieking Legiana",
+"Bazelgeuse Magma":"Seething Bazelgeuse","Espinas Llameante":"Flaming Espinas",
+"Khezu Rojo":"Red Khezu","Gigginox Aterrador":"Baleful Gigginox",
+"Paolumu Sombrío":"Nightshade Paolumu","Gravios Negro":"Black Gravios",
+"Basarios Bermejo":"Ruby Basarios","Monoblos Blanco":"White Monoblos",
+"Anjanath Fulgúreo":"Fulgur Anjanath","Brachydios Colérico":"Raging Brachydios",
+"Glavenus Acídico":"Acidic Glavenus","Deviljho Salvaje":"Savage Deviljho",
+"Rajang Rabioso":"Furious Rajang","Zinogre Estigio":"Stygian Zinogre",
+"Bishaten Sanguina":"Blood Orange Bishaten","Odogaron Ébano":"Ebony Odogaron",
+"Gran Jagras":"Great Jagras","Gran Girros":"Great Girros",
+"Tobi-Kadachi Vípero":"Viper Tobi-Kadachi","Magnamalo Maldito":"Scorned Magnamalo",
+"Lagiacrus Marmóreo":"Ivory Lagiacrus","Mizutsune Violeta":"Violet Mizutsune",
+"Almudron Magma":"Magma Almudron","Somnacanth Aurora":"Aurora Somnacanth",
+"Ludroth Real":"Royal Ludroth","Agnaktor Glacial":"Glacial Agnaktor",
+"Fatalis Carmesí":"Crimson Fatalis","Fatalis Blanco":"White Fatalis",
+"Nergigante Regio":"Ruiner Nergigante","Vaal Hazak Espóreo":"Blackveil Vaal Hazak",
+"Gore Magala Caótico":"Chaotic Gore Magala","Gran Jaggi":"Great Jaggi",
+"Gran Baggi":"Great Baggi","Gran Wroggi":"Great Wroggi","Gran Izuchi":"Great Izuchi",
+"Pukei-Pukei Coral":"Coral Pukei-Pukei","Pukei-Pukei Coralino":"Coral Pukei-Pukei",
+"Qurupeco Carmesí":"Crimson Qurupeco","Plesioth Verde":"Green Plesioth",
+"Seltas Reina":"Seltas Queen","Rakna-Kadaki Pira":"Pyre Rakna-Kadaki",
+"Ibushi de Viento":"Wind Serpent Ibushi","Narwa de Trueno":"Thunder Serpent Narwa",
+"Narwa la Creadora":"Narwa the Allmother","Valstrax Carmesí":"Crimson Glow Valstrax",
+"Barioth Gélido":"Frostfang Barioth","Leshen Ancestral":"Ancient Leshen",
+"Arzuros Ámbar":"Redhelm Arzuros","Lagombi Alud":"Snowbaron Lagombi",
+"Hermitaur Pétreo":"Stonefist Hermitaur","Rathian Maldita":"Dreadqueen Rathian",
+"Tetsucabra Toro":"Drilltusk Tetsucabra","Nargacuga Argénteo":"Silverwind Nargacuga",
+"Uragaan Vítreo":"Crystalbeard Uragaan","Yian Garuga Cíclope":"Deadeye Yian Garuga",
+"Rathalos Maldito":"Dreadking Rathalos","Zinogre Tormenta":"Thunderlord Zinogre",
+"Tigrex Guadaña":"Grimclaw Tigrex","Glavenus Inferno":"Hellblade Glavenus",
+"Gammoth Glacial":"Elderfrost Gammoth","Fulmen Astalos":"Boltreaver Astalos",
+"Tengen Mizutsune":"Soulseer Mizutsune","Malfestio Nébula":"Nightcloak Malfestio",
+"Diablos Sanguinario":"Bloodbath Diablos","Ceanataur Férreo":"Rustrazor Ceanataur",
+"Gran Maccao":"Great Maccao","Paolumu Somnus":"Nightshade Paolumu",
+"Arzuros Apex":"Apex Arzuros","Rathian Apex":"Apex Rathian","Rathalos Apex":"Apex Rathalos",
+"Mizutsune Apex":"Apex Mizutsune","Diablos Apex":"Apex Diablos","Zinogre Apex":"Apex Zinogre",
+"Chameleos Elevado":"Risen Chameleos","Kushala Daora Elevado":"Risen Kushala Daora",
+"Teostra Elevado":"Risen Teostra","Valstrax Carmesí Elevado":"Risen Crimson Glow Valstrax",
+"Shagaru Magala Elevado":"Risen Shagaru Magala",
+"Doshaguma Guardián":"Guardian Doshaguma","Rathalos Guardián":"Guardian Rathalos",
+"Odogaron Ébano Guardián":"Guardian Ebony Odogaron",
+"Anjanath Fulgúreo Guardián":"Guardian Fulgur Anjanath","Arkveld Guardián":"Guardian Arkveld",
+"G. Arkveld":"Guardian Arkveld","G Arkveld":"Guardian Arkveld"
+};
+/* Curtidos / archicurtidos: Tempered / Arch-tempered + nombre base */
+["Rathalos","Rathian","Diablos","Tigrex","Nargacuga","Zinogre","Rajang","Deviljho",
+ "Bazelgeuse","Kirin","Teostra","Kushala Daora","Lunastra","Nergigante","Velkhana",
+ "Namielle","Arkveld","Rey Dau","Gore Magala","Mizutsune","Lagiacrus","Seregios",
+ "Uth Duna","Nu Udra","Jin Dahaad","Doshaguma","Vaal Hazak","Zorah Magdaros",
+ "Xeno'jiiva"].forEach(function(n){
+  MON_EN[n+" Curtido"] = "Tempered "+n;
+  MON_EN[n+" Curtida"] = "Tempered "+n;
+  MON_EN[n+" Archicurtido"] = "Arch-tempered "+n;
+  MON_EN[n+" Archicurtida"] = "Arch-tempered "+n;
+});
+var EXACT = {
+"Prepárate, cazador: la tormenta se acerca.":"Get ready, hunter: the storm is coming.",
+"Buscar monstruo":"Search monster","Buscar monstruo…":"Search monster…",
+"Mi progreso":"My progress","Registro":"Log","Buscador inverso":"Reverse search",
+"Modo reto":"Challenge mode","Filtros":"Filters","Parrilla":"Grid","Lista":"List",
+"Instalar app":"Install app","Preparación de caza":"Hunt preparation",
+"equipo, elemento y presa antes de salir del campamento":"gear, element and prey before leaving camp",
+"Tu arma":"Your weapon","Categoría":"Category","Todas":"All","Todos":"All","Todo":"All",
+"Débil a":"Weak to","Cualquier elemento":"Any element",
+"Fuego":"Fire","Agua":"Water","Rayo":"Thunder","Hielo":"Ice","Draco":"Dragon","Ninguno":"None",
+"Tipo":"Type","Monstruos grandes":"Large monsters","Monstruos pequeños":"Small monsters",
+"Variantes especiales":"Special variants","Ordenar por":"Sort by","Nombre (A–Z)":"Name (A–Z)",
+"Más peligrosos primero":"Most dangerous first","Más fáciles primero":"Easiest first",
+"Filtrar la lista por juego (opcional)":"Filter the list by game (optional)",
+"El selector de arma sigue viviendo aquí, dentro de Filtros.":"The weapon selector lives here, inside Filters.",
+"Cámbiala y el plan de caza se adapta solo.":"Change it and the hunt plan adapts by itself.",
+"Confirmar":"Confirm","Volver":"Back","Ordenar":"Sort","Monstruos":"Monsters","grandes":"large",
+"Elige juego y versión en cada tarjeta: el plan se recalcula al instante.":"Pick the game and version on each card: the plan recalculates instantly.",
+"Limpiar":"Clear","Ver más monstruos":"Show more monsters",
+"¿Te ha servido la web?":"Has this site helped you?",
+"Proyecto fan no oficial.":"Unofficial fan project.",
+"Fuentes y notas de datos":"Sources and data notes",
+"Apoya en Ko-fi":"Support on Ko-fi","Modo reto: adivina el monstruo":"Challenge mode: guess the monster",
+"Siguiente":"Next","Objetivo de caza":"Hunt target","Completado":"Completed",
+"Cambiar pestaña":"Switch tab","Toca fuera de la imagen para cerrar":"Tap outside the image to close",
+"Panel":"Panel","Se guarda solo en este navegador, sin cuenta ni login.":"Saved only in this browser, no account or login.",
+"Tu juego":"Your game","Rango de cazador (RC)":"Hunter Rank (HR)","0 si aún no lo sabes.":"0 if you don't know it yet.",
+"Rango maestro (RM)":"Master Rank (MR)",
+"Solo World/Iceborne y Rise/Sunbreak. 0 si aún no tienes rango maestro.":"World/Iceborne and Rise/Sunbreak only. 0 if you have no Master Rank yet.",
+"Tu arma principal":"Your main weapon","Modo según mi progreso: activado":"Progress-based mode: on",
+"Modo según mi progreso: desactivado":"Progress-based mode: off",
+"Mi registro y lista de farmeo":"My log and farming list","favoritos, cazados y materiales":"favorites, hunted and materials",
+"Ver en la lista":"Show in the list","Todos los monstruos":"All monsters",
+"Solo favoritos ★":"Favorites only ★","Solo cazados ✓":"Hunted only ✓",
+"Solo pendientes ⏳":"Pending only ⏳","Sin registrar":"Not logged",
+"Tu lista de farmeo está vacía: abre la ficha de un monstruo y pulsa «+ Farmeo» junto al material que te falte.":"Your farming list is empty: open a monster page and tap “+ Farm” next to the material you need.",
+"Copiar lista de farmeo":"Copy farming list","Exportar copia (JSON)":"Export backup (JSON)",
+"Importar copia":"Import backup","Borrar datos guardados en este navegador":"Delete data saved in this browser",
+"Guardado automático en este navegador. La copia exportada incluye progreso y registro, y sirve para pasarlos a otro dispositivo.":"Auto-saved in this browser. The exported backup includes progress and log, and lets you move them to another device.",
+"¿Borrar tus datos guardados en este navegador?":"Delete your data saved in this browser?",
+"Sí, borrar todo":"Yes, delete everything","Cancelar":"Cancel",
+"Buscador inverso: ¿de dónde sale esto?":"Reverse search: where does this come from?",
+"material, joya, pieza o habilidad":"material, decoration, armor piece or skill",
+"Buscar material, joya, pieza o habilidad":"Search material, decoration, armor piece or skill",
+"Material":"Material","Joya":"Decoration","Pieza de armadura":"Armor piece","Habilidad":"Skill",
+"Escribe al menos dos letras: un material («Rubí de Rathalos»), una joya («Joya de fuerza»), una pieza («Corona de Káiser») o una habilidad («Alma del amo»).":"Type at least two letters: a material (“Rathalos Ruby”), a decoration (“Attack Jewel”), an armor piece (“Kaiser Crown”) or a skill (“Master's Touch”).",
+"Apoya el proyecto en Ko-fi (se abre en una pestaña nueva)":"Support the project on Ko-fi (opens in a new tab)",
+"Arte oficial de Monster Hunter Wilds: Arkveld, el wyvern encadenado blanco, abalanzándose sobre una cazadora con su arma en una caverna":"Official Monster Hunter Wilds art: Arkveld, the white chained wyvern, lunging at a hunter with her weapon in a cavern",
+"Buscador inverso por material, joya, pieza o habilidad":"Reverse search by material, decoration, armor piece or skill",
+"Buscador inverso: del material al monstruo":"Reverse search: from material to monster",
+"Buscar por voz":"Search by voice","Cambiar a la sabana de día":"Switch to the daytime savanna",
+"Cerrar":"Close","Cerrar el modo reto":"Close challenge mode","Cerrar el panel":"Close the panel",
+"Cerrar la imagen grande":"Close the large image",
+"Ej.: Rubí de Rathalos, Joya de fuerza, Alma del amo…":"E.g.: Rathalos Ruby, Attack Jewel, Master's Touch…",
+"Limpiar filtros":"Clear filters","Menú principal":"Main menu",
+"Mi progreso: coronas y monstruos cazados":"My progress: crowns and hunted monsters",
+"Registro: diario de cacerías":"Log: hunt diary","Sabana de día":"Daytime savanna",
+"Secciones de la ficha":"Monster page sections","Ver en grande":"View large",
+"Ver la imagen en grande":"View the image large","Vista de la lista":"List view",
+"Volver arriba":"Back to top","Todos los juegos":"All games",
+"Katana (espada larga)":"Long Sword","Espada grande":"Great Sword","Espadas dobles":"Dual Blades",
+"Espada y escudo":"Sword & Shield","Lanza":"Lance","Lanza pistola":"Gunlance",
+"Hacha espada":"Switch Axe","Hacha cargada":"Charge Blade","Glaive insecto":"Insect Glaive",
+"Martillo":"Hammer","Cuerno de caza":"Hunting Horn","Arco":"Bow",
+"Ballesta ligera":"Light Bowgun","Ballesta pesada":"Heavy Bowgun",
+"Corte":"Severing","Contundente":"Blunt","Disparo":"Shot","Corte (cortar)":"Severing (cut)",
+"Wyvern volador":"Flying Wyvern","Dragón anciano":"Elder Dragon","Bestia de colmillos":"Fanged Beast",
+"Wyvern pájaro":"Bird Wyvern","Leviatán":"Leviathan","Wyvern bruto":"Brute Wyvern",
+"Herbívoro":"Herbivore","Neopteron":"Neopteron","Wyvern piscino":"Piscine Wyvern",
+"Carapaceon":"Carapaceon","Constructo":"Construct","Anfibio":"Amphibian","Desconocida":"Unknown",
+"Cefalópodo":"Cephalopod","Temnocerano":"Temnoceran","Lynian":"Lynian",
+"Wyvern de colmillos":"Fanged Wyvern","Wyvern serpiente":"Snake Wyvern",
+"Aturdimiento":"Stun","Sueño":"Sleep","Parálisis":"Paralysis","Veneno":"Poison","Explosión":"Blast",
+"Plaga de fuego":"Fireblight","Plaga de agua":"Waterblight","Plaga de rayo":"Thunderblight",
+"Plaga de hielo":"Iceblight","Plaga de draco":"Dragonblight","Plaga de nitro":"Blastblight",
+"Sangrado":"Bleeding","Defensa baja":"Defense Down","Burbujas":"Bubbleblight","Frenesí":"Frenzy",
+"Hedor":"Stench","Efluvio":"Effluvium","Telaraña":"Webbed","Confusión":"Confusion","Rugido":"Roar",
+"Cabeza":"Head","Cola":"Tail","Alas":"Wings","Espalda":"Back","Brazos":"Arms","Patas":"Legs",
+"Cuernos":"Horns","Garras":"Claws","Caparazón":"Shell","Cuerno":"Horn","Colmillos":"Fangs",
+"Pico":"Beak","Vientre":"Belly","Cresta":"Crest","Orejas":"Ears","Torso":"Torso",
+"Tentáculos":"Tentacles","Aletas":"Fins","Garras delanteras":"Front claws","Aleta dorsal":"Dorsal fin",
+"Mandíbula":"Jaw","Cadenas":"Chains","Abdomen":"Abdomen","Cuerpo":"Body","Boca":"Mouth",
+"Núcleos":"Cores","Patas delanteras":"Front legs","Pecho":"Chest","Manto":"Mantle","Barba":"Beard",
+"Patas traseras":"Hind legs","Unidad trasera":"Rear unit","Saco":"Pouch","Farol":"Lantern","Escamas":"Scales",
+"Cuello":"Neck","Pata delantera":"Front leg","Pata trasera":"Hind leg","Pata":"Leg","Garra":"Claw",
+"Ala":"Wing","Ala garra":"Wing claw","Debilidad":"Weak point","Trompa":"Trunk",
+"Rango bajo":"Low Rank","Rango alto":"High Rank","Rango maestro":"Master Rank","Rango G":"G Rank",
+"rango bajo":"low rank","rango alto":"high rank","rango maestro":"master rank","rango G":"G rank",
+"Curtido":"Tempered","Curtida":"Tempered","Archicurtido":"Arch-tempered","Archicurtida":"Arch-tempered",
+"curtido":"tempered","curtida":"tempered","curtidos":"tempered","curtidas":"tempered",
+"archicurtido":"arch-tempered","archicurtida":"arch-tempered","archicurtidos":"arch-tempered",
+"archicurtidas":"arch-tempered","Elevado":"Risen","elevado":"risen","elevados":"risen",
+"Guardián":"Guardian","Guardianes":"Guardians","guardianes":"guardians",
+"Anómalo":"Anomaly","anómalo":"anomaly","Apex":"Apex","Mutante":"Deviant","Mutantes":"Deviants",
+"sin verificar":"unverified","exacto":"exact","exactos":"exact","exacta":"exact","exactas":"exact",
+"orientativo":"approximate","orientativos":"approximate","orientativa":"approximate","orientativas":"approximate",
+"orientativo · sin verificar":"approximate · unverified",
+"Despiece (cuerpo)":"Carving (body)","Despiece (cola cercenada)":"Carving (severed tail)",
+"Despiece (cola)":"Carving (tail)","Recompensa de objetivo":"Target reward",
+"Romper parte":"Part break","Captura":"Capture",
+"Objetos recogidos por camaradas Felyne":"Items gathered by Palicoes",
+"Recompensas, recolección u otros monstruos (mira la herrería)":"Rewards, gathering or other monsters (check the smithy)",
+"+ Farmeo":"+ Farm","Lo tengo":"I have it","Favorito":"Favorite","Cazado":"Hunted","Pendiente":"Pending",
+"Copiar plan de caza":"Copy hunt plan","Copiar enlace a este plan":"Copy link to this plan",
+"Compartir plan como imagen":"Share plan as image","Reiniciar checklist":"Reset checklist",
+"PLAN DE CAZA":"HUNT PLAN","Proyecto fan no oficial · Monster Hunter Database":"Unofficial fan project · Monster Hunter Database"
+};
+var PHRASES = [
+["plan de caza","hunt plan"],["Plan de caza","Hunt plan"],["PLAN DE CAZA","HUNT PLAN"],
+["versión que vas a cazar","version you are going to hunt"],["Versión que vas a cazar","Version you are going to hunt"],
+["cazar en","hunt in"],["Cazar en","Hunt in"],["tu siguiente objetivo","your next target"],
+["Tu siguiente objetivo","Your next target"],["siguiente objetivo","next target"],
+["ruta de farmeo","farming route"],["Ruta de farmeo","Farming route"],
+["lista de farmeo","farming list"],["qué me falta para este plan","what I still need for this plan"],
+["Qué me falta para este plan","What I still need for this plan"],
+["me falta","I still need"],["te falta","you still need"],["te faltan","you still need"],
+["arma recomendada","recommended weapon"],["Arma recomendada","Recommended weapon"],
+["armadura recomendada","recommended armor"],["defensa mínima","minimum defense"],
+["defensa cómoda","comfortable defense"],["defensa recomendada","recommended defense"],
+["zonas de impacto","hitzones"],["Zonas de impacto","Hitzones"],["zona de impacto","hitzone"],
+["partes rompibles","breakable parts"],["Partes rompibles","Breakable parts"],
+
+["debilidad principal","main weakness"],["debilidad secundaria","secondary weakness"],
+["débil a","weak to"],["Débil a","Weak to"],["elemento que usa","element it uses"],
+["estados útiles","useful statuses"],["dolencias que causa","ailments it inflicts"],
+["patrones de ataque","attack patterns"],["Patrones de ataque","Attack patterns"],
+["calculadora de daño por zona","hitzone damage calculator"],["Calculadora de daño","Damage calculator"],
+["daño por zona","damage per hitzone"],["valor de movimiento","motion value"],
+["ataque bruto","raw attack"],["valor elemental","element value"],["filo","sharpness"],
+["objetos recomendados","recommended items"],["Objetos recomendados","Recommended items"],
+["tu registro","your log"],["Tu registro","Your log"],["notas de cazador","hunter's notes"],
+["sin verificar","unverified"],["sin localización española","no Spanish localization"],
+["nombre oficial en español","official Spanish name"],["nombre exacto","exact name"],
+["forma final","final form"],["árbol de","tree of"],["el árbol","the tree"],
+["la katana de","the Long Sword from"],["el arma de","the weapon from"],
+["alternativa de daño bruto","raw-damage alternative"],["Alternativa de daño bruto","Raw-damage alternative"],
+["alternativa más fácil de conseguir","easier-to-get alternative"],
+["fácil y segura","easy and safe"],["Fácil y segura","Easy and safe"],
+["para pegar fuerte","for hitting hard"],["Para pegar fuerte","For hitting hard"],
+["comodidad de endgame","endgame comfort"],["endgame de rango alto","high-rank endgame"],
+["endgame de Sunbreak","Sunbreak endgame"],["solo farmeas un monstruo","you only farm one monster"],
+["brilla con katana y espada grande","shines with Long Sword and Great Sword"],
+["defensa y filo","defense and sharpness"],["afilado y ataque","sharpening and attack"],
+["explosión y ataque","blast and attack"],["tapones y ataque","earplugs and attack"],
+["si aún no llegas a","if you cannot reach yet"],["mezcla","mix"],["Mezcla","Mix"],
+["set de","set from"],["Set de","Set from"],
+["de rango bajo","low-rank"],["de rango alto","high-rank"],["de rango maestro","master-rank"],
+["rango maestro avanzado","advanced master rank"],["rango alto avanzado","advanced high rank"],
+["misión especial","special quest"],["versión especial","special version"],
+["pega mucho más que el normal","hits much harder than the normal one"],
+["entra con el equipo y la defensa de arriba","go in with the gear and defense above"],
+["esta versión especial","this special version"],["Esta versión especial","This special version"],
+["por encima de tu nivel","above your level"],["por debajo de tu nivel","below your level"],
+["tu nivel actual","your current level"],["tu nivel","your level"],
+["según mi progreso","based on my progress"],["según tu progreso","based on your progress"],
+["monstruo fuente","source monster"],["monstruos fuente","source monsters"],
+["sale de","drops from"],["Sale de","Drops from"],["se forja con","is forged with"],
+["recomendado en las fichas de","recommended on the pages of"],
+["Recomendado en las fichas de","Recommended on the pages of"],
+["se muestran los","showing the"],["primeros","first"],["resultados","results"],["resultado","result"],
+["sin resultados para","no results for"],["Sin resultados para","No results for"],
+["prueba con parte del nombre, sin acentos, o cambia el tipo","try part of the name, without accents, or change the type"],
+["indexando materiales, joyas, piezas y habilidades","indexing materials, decorations, pieces and skills"],
+["escribe al menos dos letras","type at least two letters"],
+["cortar la cola y despiezarla","cut the tail and carve it"],
+["Cortar la cola y despiezarla","Cut the tail and carve it"],
+["despiece de la cola","tail carving"],["Despiece de la cola","Tail carving"],
+["despiece del cuerpo","body carving"],["romper parte","part break"],["Romper parte","Part break"],
+["recompensa de objetivo","target reward"],["Recompensa de objetivo","Target reward"],
+["recompensas de objetivo","target rewards"],["objetos recogidos por camaradas Felyne","items gathered by Palicoes"],
+["camaradas Felyne","Palicoes"],["herrería","smithy"],["la herrería","the smithy"],
+["probabilidad","chance"],["probabilidades","chances"],["cantidad","quantity"],["cantidades","quantities"],
+["cacerías estimadas","estimated hunts"],["cacería","hunt"],["cacerías","hunts"],
+["por cacería","per hunt"],["en cada cacería","on each hunt"],
+["desbloquea antes una versión usable","unlocks a usable version sooner"],
+["agrupada por monstruo fuente","grouped by source monster"],
+["joyas y talismán","decorations and charm"],["Joyas y talismán","Decorations and charm"],
+["cinco piezas","five pieces"],["las cinco piezas","the five pieces"],
+["pieza a pieza","piece by piece"],["de un golpe","in one hit"],["de dos golpes","in two hits"],
+["aguantar dos golpes","survive two hits"],["aguantar al menos dos golpes","survive at least two hits"],
+["no te mate de una","does not kill you in one hit"],["golpe fuerte","strong hit"],
+["vida total","total health"],["resistencia elemental","elemental resistance"],
+["resistencia al fuego","fire resistance"],["resistencia al agua","water resistance"],
+["resistencia al rayo","thunder resistance"],["resistencia al hielo","ice resistance"],
+["resistencia al draco","dragon resistance"],["resistencia al veneno","poison resistance"],
+["resistencia al sueño","sleep resistance"],["resistencia a la parálisis","paralysis resistance"],
+["resistencia al aturdimiento","stun resistance"],["resistencia al sangrado","bleeding resistance"],
+["resistencia al frenesí","frenzy resistance"],["resistencia al efluvio","effluvial resistance"],
+["inmune a","immune to"],["inmune al","immune to the"],["débil al","weak to"],["débil a la","weak to"],
+["bomba destello","flash bomb"],["bombas destello","flash bombs"],["Bomba destello","Flash bomb"],
+["bomba sónica","sonic bomb"],["bombas sónicas","sonic bombs"],
+["bomba de estiércol","dung bomb"],["estiércol","dung"],
+["trampa de choque","shock trap"],["trampa de foso","pitfall trap"],["trampa escollo","pitfall trap"],
+["antídotos","antidotes"],["antídoto","antidote"],["polvos de vida","lifepowders"],["polvo de vida","lifepowder"],
+["bebida energética","energy drink"],["bebidas energéticas","energy drinks"],
+["carne cruda","raw meat"],["filete a punto","well-done steak"],["filetes","steaks"],["filete","steak"],
+["pez sushi","sushi fish"],["tapones para los oídos","earplugs"],["tapones","earplugs"],
+["piedra de afilar","whetstone"],["piedras de afilar","whetstones"],
+["mega poción","mega potion"],["mega pociones","mega potions"],["poción máxima","max potion"],
+["pociones","potions"],["poción","potion"],["semilla de poder","might seed"],
+["polvo de demonio","demon powder"],["polvo de armadura","armorskin powder"],
+["piel de armadura","armorskin"],["bebida caliente","hot drink"],["bebida fría","cool drink"],
+["bebidas calientes","hot drinks"],["bebidas frías","cool drinks"],
+["baya nulificadora","nulberry"],["bayas nulificadoras","nulberries"],
+["cura total","herbal medicine"],["hierba medicinal","herb"],["miel","honey"],
+["joya de fuerza","Attack Jewel"],["joya de experto","Expert Jewel"],
+["joyas no se forjan","decorations cannot be forged"],
+["salen en recompensas","they come from rewards"],
+["fusión de la anciana","elder melder"],["la anciana","the elder melder"],
+["ranuras","slots"],["ranura","slot"],["habilidad","skill"],["habilidades","skills"],
+["talismán","charm"],["talismanes","charms"],["cigua","charm"],["amuletos","charms"],["amuleto","charm"],
+["joyas","decorations"],["joya","decoration"],
+["armadura","armor"],["armaduras","armor"],["arma","weapon"],["armas","weapons"],
+["botín","loot"],["Botín","Loot"],["materiales","materials"],["material","material"],
+["monstruo","monster"],["monstruos","monsters"],["Monstruo","Monster"],["Monstruos","Monsters"],
+["ficha","page"],["fichas","pages"],["tarjeta","card"],["tarjetas","cards"],
+["juego","game"],["juegos","games"],["versión","version"],["versiones","versions"],
+["defensa","defense"],["ataque","attack"],["daño","damage"],["elemento","element"],
+["elemental","elemental"],["peligro","danger"],["nivel","level"],["rango","rank"],
+["cazador","hunter"],["cazadora","hunter"],["cazadores","hunters"],
+["farmeo","farming"],["registro","log"],["progreso","progress"],
+["favoritos","favorites"],["favorito","favorite"],["cazados","hunted"],["cazado","hunted"],
+["pendientes","pending"],["pendiente","pending"],["estadísticas","statistics"],
+["racha","streak"],["semana","week"],["día","day"],["días","days"],["hoy","today"],
+["ayer","yesterday"],["última","last"],["último","last"],["primera","first"],["primero","first"],
+["total","total"],["máximo","maximum"],["mínimo","minimum"],
+["mínima","minimum"],["cómoda","comfortable"],["recomendada","recommended"],["recomendado","recommended"],
+["recomendadas","recommended"],["recomendados","recommended"],
+["exacta","exact"],["verificada","verified"],["verificado","verified"],["verificadas","verified"],
+["sin verificar","unverified"],["orientativa","approximate"],["orientativo","approximate"],
+["guía de farmeo","farming guide"],["cifra oficial","official figure"],
+["fuente fiable","reliable source"],["fuentes","sources"],["fuente","source"],
+["notas de datos","data notes"],["datos","data"],["dato","data point"],
+["imagen","image"],["imágenes","images"],["dibujo","icon"],["icono","icon"],["iconos","icons"],
+["arte oficial","official art"],["cabecera","header"],["página","page"],["web","site"],
+["enlace","link"],["copiar","copy"],["copia","backup"],["exportar","export"],["importar","import"],
+["borrar","delete"],["guardado","saved"],["guardados","saved"],["guardar","save"],
+["automático","automatic"],["navegador","browser"],["dispositivo","device"],["cuenta","account"],
+["sin conexión","offline"],["con conexión","online"],["disponible sin conexión","available offline"],
+["descargando","downloading"],["descargado","downloaded"],["listo","ready"],["listos","ready"],
+["buscar","search"],["buscador","search"],["busca","search"],["escribe","type"],
+["elige","pick"],["elige tu","pick your"],["selecciona","select"],["selector","selector"],
+["pulsa","tap"],["toca","tap"],["clic","click"],["abre","open"],["abrir","open"],["cierra","close"],["cerrar","close"],
+["cambia","change"],["cambiar","change"],["cámbiala","change it"],["adapta","adapts"],
+["recalcula","recalculates"],["recalculan","recalculate"],["calcula","calculates"],
+["muestra","shows"],["mostrar","show"],["ver","see"],["ver más","show more"],
+["ocultar","hide"],["añadir","add"],["añade","add"],["quitar","remove"],["quita","remove"],
+["marcar","mark"],["marca","mark"],["marcado","marked"],["marcados","marked"],["marcada","marked"],
+["completado","completed"],["completar","complete"],["hecho","done"],["falta","missing"],["faltan","missing"],
+["tienes","you have"],["tiene","has"],["tienen","have"],["hay","there is"],["no hay","there is no"],
+["puedes","you can"],["puede","can"],["pueden","can"],["debes","you should"],["debe","should"],
+["quieres","you want"],["quiero","I want"],["vas a","you are going to"],["vaya","go"],
+["antes de","before"],["después de","after"],["cuando","when"],["mientras","while"],
+["porque","because"],["aunque","although"],["también","also"],["tampoco","neither"],
+["solo","only"],["sólo","only"],["solamente","only"],["ya","already"],["aún","yet"],["todavía","still"],
+["siempre","always"],["nunca","never"],["casi","almost"],["muy","very"],["mucho","much"],["muchos","many"],
+["muchas","many"],["poco","little"],["pocos","few"],["más","more"],["menos","less"],["mejor","better"],
+["peor","worse"],["mayor","greater"],["menor","smaller"],["nuevo","new"],["nueva","new"],
+["normal","normal"],["normales","normal"],["especial","special"],["especiales","special"],
+["grande","large"],["grandes","large"],["pequeño","small"],["pequeños","small"],["pequeña","small"],
+["fácil","easy"],["difícil","hard"],["fuerte","strong"],["débil","weak"],["duro","hard"],["dura","hard"],
+["rápido","fast"],["rápida","fast"],["lento","slow"],["lenta","slow"],["alto","high"],["alta","high"],
+["bajo","low"],["baja","low"],["bueno","good"],["buena","good"],["malo","bad"],
+["completo","full"],["completa","full"],["entero","whole"],["entera","whole"],
+["propio","own"],["propia","own"],["mismo","same"],["misma","same"],["otro","other"],["otra","other"],
+["otros","other"],["otras","other"],["cada","each"],["todo","all"],["toda","all"],["todos","all"],["todas","all"],
+["ningún","no"],["ninguno","none"],["ninguna","none"],["algún","some"],["alguno","some"],["alguna","some"],
+["este","this"],["esta","this"],["estos","these"],["estas","these"],["ese","that"],["esa","that"],
+["aquel","that"],["esto","this"],["eso","that"],
+["mi","my"],["mis","my"],["tu","your"],["tus","your"],["su","its"],["sus","its"],
+["nuestro","our"],["nuestra","our"],["yo","I"],["tú","you"],["él","he"],["ella","she"],["ellos","they"],
+["nosotros","we"],["vosotros","you"],
+["con","with"],["sin","without"],["para","for"],["por","for"],["desde","from"],["hasta","until"],
+["hacia","towards"],["sobre","on"],["entre","between"],["contra","against"],["según","according to"],
+["durante","during"],["mediante","through"],["tras","after"],["ante","before"],
+["y","and"],["o","or"],["pero","but"],["si","if"],["sí","yes"],["no","no"],["ni","nor"],
+["que","that"],["qué","what"],["cómo","how"],["cuál","which"],["cuáles","which"],["dónde","where"],
+["cuándo","when"],["cuánto","how much"],["cuántos","how many"],["quién","who"],
+["es","is"],["son","are"],["está","is"],["están","are"],["ser","be"],["estar","be"],
+["fue","was"],["era","was"],["eran","were"],["será","will be"],["sea","is"],["sean","are"],
+["del","of the"],["al","to the"],["de la","of the"],["de las","of the"],["de los","of the"],["de el","of the"],
+["a la","to the"],["a las","to the"],["a los","to the"],["en la","in the"],["en las","in the"],
+["en los","in the"],["en el","in the"],["con la","with the"],["con el","with the"],
+["por la","for the"],["por el","for the"],["para la","for the"],["para el","for the"],
+["la","the"],["el","the"],["las","the"],["los","the"],["una","a"],["un","a"],["unos","some"],["unas","some"],
+["de","of"],["en","in"]
+];
+var WORDS = {
+cabeza:"head",cola:"tail",alas:"wings",ala:"wing",patas:"legs",pata:"leg",brazos:"arms",brazo:"arm",
+espalda:"back",cuernos:"horns",cuerno:"horn",garras:"claws",garra:"claw",colmillo:"fang",colmillos:"fangs",
+pico:"beak",vientre:"belly",cresta:"crest",orejas:"ears",oreja:"ear",torso:"torso",cuello:"neck",
+cuerpo:"body",boca:"mouth",ojos:"eyes",ojo:"eye",pecho:"chest",caparazón:"shell",escamas:"scales",
+escama:"scale",piel:"hide",pelaje:"fur",pelo:"hair",plumas:"feathers",pluma:"feather",hueso:"bone",
+huesos:"bones",sangre:"blood",veneno:"poison",fuego:"fire",agua:"water",rayo:"thunder",hielo:"ice",
+draco:"dragon",viento:"wind",tierra:"earth",arena:"arena",suelo:"ground",aire:"air",cielo:"sky",
+nube:"cloud",humo:"smoke",gas:"gas",líquido:"liquid",aceite:"oil",barro:"mud",nieve:"snow",
+roca:"rock",rocas:"rocks",piedra:"stone",cristal:"crystal",gema:"gem",rubí:"ruby",perla:"pearl",
+orbe:"orb",placa:"plate",coraza:"carapace",córtex:"cortex",esquirla:"shard",fragmento:"fragment",
+médula:"marrow",tuétano:"marrow",vesícula:"sac",bolsa:"pouch",saco:"pouch",membrana:"membrane",
+tendón:"sinew",cráneo:"skull",mandíbula:"jaw",aleta:"fin",aletas:"fins",tentáculo:"tentacle",
+tentáculos:"tentacles",aguijón:"stinger",púa:"spike",púas:"spikes",pinchos:"spikes",pincho:"spike",
+capucha:"hood",manto:"mantle",barba:"beard",bigote:"whisker",bigotes:"whiskers",crin:"mane",
+capar:"shell",esq:"shard",colm:"fang",garfa:"talon",aladura:"wing",látigo:"lash",asta:"horn",
+filo:"edge",punta:"tip",hoja:"blade",aguja:"needle",espolón:"spur",pleura:"pleura",palio:"pallium",
+huesorrecio:"hardbone",hematita:"hematite",certificado:"certificate",carne:"meat",fluido:"fluid",
+extracto:"extract",esfera:"sphere",disco:"disc",datos:"data",resto:"remnant",restos:"remnants",
+brazal:"brace",muslera:"cuisses",grebas:"greaves",yelmo:"helm",casco:"helm",cota:"mail",malla:"mail",
+corona:"crown",faja:"coil",cinturón:"belt",botas:"boots",guantes:"gloves",guanteletes:"gauntlets",
+brazales:"braces",peto:"chestplate",égida:"aegis",cincho:"faulds",máscara:"mask",campana:"bell",
+katana:"Long Sword",espada:"sword",lanza:"lance",hacha:"axe",martillo:"hammer",cuerno:"horn",
+arco:"bow",ballesta:"bowgun",escudo:"shield",glaive:"glaive",
+caza:"hunt",cacería:"hunt",presa:"prey",objetivo:"target",campamento:"camp",aldea:"village",
+misión:"quest",misiones:"quests",rango:"rank",nivel:"level",defensa:"defense",ataque:"attack",
+daño:"damage",vida:"health",salud:"health",resistencia:"resistance",elemento:"element",
+debilidad:"weakness",debilidades:"weaknesses",peligro:"danger",botín:"loot",material:"material",
+materiales:"materials",pieza:"piece",piezas:"pieces",equipo:"gear",arma:"weapon",armas:"weapons",
+armadura:"armor",joya:"decoration",joyas:"decorations",talismán:"charm",habilidad:"skill",
+habilidades:"skills",objeto:"item",objetos:"items",herrería:"smithy",forja:"forge",forjar:"forge",
+receta:"recipe",recetas:"recipes",cantidad:"quantity",probabilidad:"chance",recompensa:"reward",
+recompensas:"rewards",despiece:"carving",captura:"capture",parte:"part",partes:"parts",
+zona:"zone",zonas:"zones",impacto:"impact",golpe:"hit",golpes:"hits",ataques:"attacks",
+patrón:"pattern",patrones:"patterns",fase:"phase",fases:"phases",enfurecimiento:"enrage",
+enfadado:"enraged",enfadada:"enraged",furia:"rage",rugido:"roar",carga:"charge",cargas:"charges",
+salto:"jump",saltos:"jumps",vuelo:"flight",aliento:"breath",explosión:"blast",explosiones:"blasts",
+descarga:"discharge",rayos:"lightning",llamas:"flames",llama:"flame",burbujas:"bubbles",
+sueño:"sleep",parálisis:"paralysis",aturdimiento:"stun",sangrado:"bleeding",hedor:"stench",
+efluvio:"effluvium",frenesí:"frenzy",telaraña:"web",confusión:"confusion",plaga:"blight",
+inmunidad:"immunity",inmune:"immune",resistente:"resistant",débil:"weak",fuerte:"strong",
+duro:"hard",dura:"hard",durísima:"extremely hard",blando:"soft",blanda:"soft",afilado:"sharpening",
+filo:"sharpness",corte:"severing",contundente:"blunt",disparo:"shot",cortar:"cut",romper:"break",
+rompe:"break",corta:"cut",pega:"hit",pegar:"hit",pegándole:"hitting it",castiga:"punish",
+castigar:"punish",ataca:"attack",atacar:"attack",esquiva:"dodge",esquivar:"dodge",bloquea:"block",
+bloquear:"block",corre:"run",correr:"run",huye:"flee",aléjate:"keep your distance",acércate:"get close",
+mantén:"keep",mantener:"keep",lleva:"bring",llevar:"bring",usa:"use",usar:"use",utiliza:"use",
+aprovecha:"take advantage of",espera:"wait",esperar:"wait",evita:"avoid",evitar:"avoid",
+cuidado:"careful",ojo:"watch out",atención:"attention",paciencia:"patience",
+despegue:"takes off",despega:"takes off",vuela:"flies",volar:"fly",aterriza:"lands",
+se:"itself",entierra:"burrows",enterrarse:"burrow",nada:"swims",corre:"runs",
+transforme:"transforms",transforma:"transforms",despierte:"wakes up",duerme:"sleeps",
+dormido:"asleep",despierto:"awake",brilla:"shines",brillo:"glow",cargado:"charged",cargada:"charged",
+cargadas:"charged",cargados:"charged",carga:"charge",descarga:"discharge",
+explota:"explodes",explotan:"explode",explosivas:"explosive",explosiva:"explosive",
+envenena:"poisons",envenenado:"poisoned",paraliza:"paralyzes",quema:"burns",congela:"freezes",
+sangra:"bleeds",sangras:"you bleed",agáchate:"crouch",come:"eat",comer:"eat",bebe:"drink",
+cura:"heal",curarte:"heal yourself",recupera:"recover",recuperar:"recover",
+destruye:"destroy",destruir:"destroy",separa:"separate",sepáralas:"separate them",
+sigue:"follow",seguir:"follow",mira:"look at",mirar:"look",escucha:"listen",
+queda:"stays",quedan:"remain",quedarse:"stay",vuelve:"returns",volver:"return",
+sale:"comes out",salen:"come out",entra:"goes in",entrar:"go in",llega:"arrives",
+empieza:"starts",empiezan:"start",termina:"ends",acaba:"ends",sigue:"keeps",
+hace:"does",hacer:"do",hecho:"done",pone:"lays",ponen:"lay",suelta:"drops",sueltan:"drop",
+deja:"leaves",dejan:"leave",quita:"removes",quitar:"remove",añade:"adds",suma:"adds up",
+sube:"goes up",baja:"goes down",rebaja:"lowers",aumenta:"increases",reduce:"reduces",
+mejora:"improves",empeora:"gets worse",cambia:"changes",cambian:"change",
+vale:"is worth",valen:"are worth",cuesta:"costs",necesitas:"you need",necesita:"needs",
+quieres:"you want",puedes:"you can",debes:"you should",conviene:"it is best to",
+mejor:"better",peor:"worse",bueno:"good",buena:"good",malo:"bad",mala:"bad",
+grande:"large",grandes:"large",pequeño:"small",pequeños:"small",pequeña:"small",pequeñas:"small",
+alto:"high",alta:"high",altos:"high",altas:"high",bajo:"low",baja:"low",bajos:"low",bajas:"low",
+nuevo:"new",nueva:"new",viejo:"old",primero:"first",primera:"first",último:"last",última:"last",
+siguiente:"next",anterior:"previous",mismo:"same",misma:"same",otro:"other",otra:"other",
+otros:"other",otras:"other",cada:"each",todo:"all",toda:"all",todos:"all",todas:"all",
+ninguno:"none",ninguna:"none",alguno:"some",alguna:"some",varios:"several",varias:"several",
+mucho:"much",mucha:"much",muchos:"many",muchas:"many",poco:"little",poca:"little",pocos:"few",
+más:"more",menos:"less",muy:"very",tan:"so",tanto:"so much",casi:"almost",apenas:"barely",
+siempre:"always",nunca:"never",veces:"times",vez:"time",
+hoy:"today",ayer:"yesterday",mañana:"tomorrow",ahora:"now",antes:"before",después:"after",
+luego:"then",pronto:"soon",tarde:"late",temprano:"early",ya:"already",aún:"yet",todavía:"still",
+aquí:"here",ahí:"there",allí:"there",cerca:"near",lejos:"far",detrás:"behind",delante:"in front",
+encima:"on top",debajo:"under",dentro:"inside",fuera:"outside",arriba:"up",abajo:"down",
+izquierda:"left",derecha:"right",lado:"side",lados:"sides",centro:"center",borde:"edge",
+entre:"between",contra:"against",hacia:"towards",desde:"from",hasta:"until",sobre:"on",
+bajo:"under",tras:"after",durante:"during",mediante:"through",según:"according to",
+porque:"because",aunque:"although",también:"also",tampoco:"neither",pero:"but",sino:"but",
+si:"if",cuando:"when",mientras:"while",donde:"where",como:"as",qué:"what",cómo:"how",
+cuál:"which",cuándo:"when",dónde:"where",cuánto:"how much",cuántos:"how many",quién:"who",
+es:"is",son:"are",está:"is",están:"are",fue:"was",era:"was",eran:"were",será:"will be",
+hay:"there is",había:"there was",tiene:"has",tienen:"have",tienes:"you have",tengo:"I have",
+va:"goes",van:"go",vas:"you go",vaya:"go",vayan:"go",
+completa:"full",completo:"full",completas:"full",completos:"full",entero:"whole",entera:"whole",
+propio:"own",propia:"own",propios:"own",propias:"own",oficial:"official",oficiales:"official",
+exacto:"exact",exacta:"exact",exactos:"exact",exactas:"exact",orientativo:"approximate",
+orientativa:"approximate",orientativos:"approximate",orientativas:"approximate",
+verificado:"verified",verificada:"verified",verificados:"verified",verificadas:"verified",
+disponible:"available",disponibles:"available",posible:"possible",imposible:"impossible",
+necesario:"necessary",importante:"important",útil:"useful",útiles:"useful",
+principal:"main",principales:"main",secundario:"secondary",secundaria:"secondary",
+normal:"normal",normales:"normal",especial:"special",especiales:"special",
+rápido:"fast",rápida:"fast",lento:"slow",lenta:"slow",fácil:"easy",difícil:"hard",
+seguro:"safe",segura:"safe",peligroso:"dangerous",peligrosa:"dangerous",
+brutal:"brutal",letal:"lethal",mortal:"deadly",enorme:"huge",gigante:"giant",
+oscuro:"dark",oscura:"dark",claro:"light",clara:"light",blanco:"white",blanca:"white",
+negro:"black",negra:"black",rojo:"red",roja:"red",verde:"green",azul:"blue",
+dorado:"golden",dorada:"golden",plateado:"silver",plateada:"silver",carmesí:"crimson",
+rosa:"pink",celeste:"azure",pardo:"brown",gris:"grey",amarillo:"yellow",morado:"purple",
+violeta:"violet",ámbar:"amber",glacial:"glacial",infernal:"infernal",siniestro:"sinister",
+maldito:"cursed",maldita:"cursed",sagrado:"sacred",ancestral:"ancestral",primordial:"primordial",
+caótico:"chaotic",rabioso:"furious",salvaje:"savage",sombrío:"shadowy",lunar:"lunar",
+fulgúreo:"fulgur",vípero:"viper",acídico:"acidic",colérico:"raging",bermejo:"ruby",
+marmóreo:"ivory",gélido:"frost",pétreo:"stone",férreo:"iron",vítreo:"crystal",
+argénteo:"silverwind",nébula:"nightcloak",sanguinario:"bloodbath",sanguina:"blood orange",
+aullador:"shrieking",regio:"ruiner",espóreo:"blackveil",aterador:"baleful",aterrador:"baleful",
+llameante:"flaming",tormenta:"storm",guadaña:"grimclaw",inferno:"hellblade",cíclope:"deadeye",
+alud:"snowbaron",toro:"drilltusk",pira:"pyre",coral:"coral",coralino:"coral",
+tempestad:"storm",ira:"wrath",divina:"divine",gran:"great",alma:"soul",corazón:"heart",
+espiritual:"spiritual",espirituales:"spiritual",celestial:"celestial",eterno:"eternal",
+inmortal:"immortal",legendario:"legendary",raro:"rare",rara:"rare",común:"common",
+};
+/* Sustantivos de material: «Escama de Rathalos+» -> «Rathalos Scale+» */
+var MAT_NOUN = {
+"Escama":"Scale","Caparazón":"Shell","Coraza":"Carapace","Córtex":"Cortex","Garra":"Claw",
+"Garfa":"Talon","Cola":"Tail","Piel":"Hide","Cuero":"Leather","Pelaje":"Fur","Pelo":"Hair",
+"Gema":"Gem","Rubí":"Ruby","Perla":"Pearl","Orbe":"Orb","Esquirla":"Shard","Esq.":"Shard",
+"Colmillo":"Fang","Colm.":"Fang","Cuerno":"Horn","Asta":"Horn","Cresta":"Crest","Pico":"Beak",
+"Ala":"Wing","Aladura":"Wing","Membrana":"Membrane","Pluma":"Feather","Aleta":"Fin",
+"Hueso":"Bone","Cráneo":"Skull","Mandíbula":"Jaw","Cabeza":"Head","Oreja":"Ear","Bigote":"Whisker",
+"Crin":"Mane","Barba":"Beard","Pata":"Leg","Brazo":"Arm","Tentáculo":"Tentacle",
+"Vesícula":"Sac","Bolsa":"Pouch","Saco":"Pouch","Médula":"Marrow","Tuétano":"Marrow",
+"Sangre":"Blood","Fluido":"Fluid","Extracto":"Extract","Aceite":"Oil","Espuma":"Foam",
+"Cristal":"Crystal","Placa":"Plate","Púa":"Spike","Aguijón":"Stinger","Aguja":"Needle",
+"Espolón":"Spur","Punta":"Tip","Filo":"Edge","Hoja":"Blade","Látigo":"Lash","Flagelo":"Flail",
+"Tendón":"Sinew","Pleura":"Pleura","Palio":"Pallium","Manto":"Mantle","Capucha":"Hood",
+"Peto":"Plastron","Brazal":"Brace","Electrodo":"Electrode","Electrificador":"Electrifier",
+"Capar.":"Shell","Resto":"Remnant","Bloque":"Block","Esfera":"Sphere","Disco":"Disc",
+"Espinazo":"Spine","Huesorrecio":"Hardbone","Material":"Material","Carne":"Meat",
+"Certificado":"Certificate","Datos":"Data","Núcleo":"Core","Corazón":"Heart","Alma":"Soul",
+"Estómago":"Stomach","Vesícula infernal":"Inferno Sac","Médula de Rath":"Rath Marrow"
+};
+var ARMOR_NOUN = {
+"Yelmo":"Helm","Casco":"Helm","Corona":"Crown","Capucha":"Hood","Máscara":"Mask","Másc.":"Mask",
+"Cota":"Mail","Malla":"Mail","Coraza":"Mail","Peto":"Mail","Égida":"Mail",
+"Avambrazos":"Vambraces","Brazal.":"Braces","Brazales":"Braces","Brazal":"Braces","Braz.":"Braces","Guantes":"Gloves","Guanteletes":"Gauntlets",
+"Garra":"Claws","Faja":"Coil","Cinturón":"Belt","Cincho":"Faulds","Campana":"Faulds","Muslera":"Cuisses",
+"Grebas":"Greaves","Botas":"Boots","Alas":"Wings","Manto":"Mantle","Dobl.":"Greaves"
+};
+var SKILL_EN = {
+"Afilado rápido":"Speed Sharpening","Agallas (tenacidad)":"Guts (Tenacity)","Agallas":"Guts",
+"Agitador":"Agitator","Alma del amo":"Master's Touch","Antiagua":"Water Resistance",
+"Antiaturdimiento":"Stun Resistance","Antidraco":"Dragon Resistance","Antifuego":"Fire Resistance",
+"Antihedor":"Stench Resistance","Antihielo":"Ice Resistance","Antinitro":"Blast Resistance",
+"Antiparálisis":"Paralysis Resistance","Antirrayo":"Thunder Resistance",
+"Antisangrado":"Bleeding Resistance","Antisueño":"Sleep Resistance","Antiveneno":"Poison Resistance",
+"Antivirus":"Antivirus","Ataque de rayo":"Thunder Attack","Aumento de salud":"Health Boost",
+"Bendición divina":"Divine Blessing","Carga prolongada":"Power Prolonger","Coalescencia":"Coalescence",
+"Comer rápido":"Speed Eating","Contraataque":"Counterstrike","Eclipse negro":"Black Eclipse",
+"Enfundado rápido":"Quick Sheathe","Explotar debilidad":"Weakness Exploit",
+"Maestría de afilado":"Razor Sharp","Ojo crítico":"Critical Eye","Piel de hierro":"Iron Skin",
+"Poder latente":"Latent Power","Poder máximo":"Maximum Might","Potenciador crítico":"Critical Boost",
+"Punto débil":"Weakness Exploit","Resistencia al efluvio":"Effluvial Resistance",
+"Resistencia al fuego":"Fire Resistance","Ráfaga":"Burst","Tapones":"Earplugs",
+"Tapones para los oídos":"Earplugs","Afilado +1":"Sharpness +1","Afilado":"Sharpness",
+"Guardia":"Guard","Artillería":"Artillery","As de la cornamusa":"Horn Maestro",
+"Potenciador de disparo":"Shot Boost","Elemento":"Element","Fuerza":"Attack","Experto":"Expert",
+"Cordura":"Sanity","Voluntad":"Willpower","Inmóvil":"Steadfast","Rotunda":"Solid",
+"Tapón oído":"Earplug","Res. viento":"Wind Resistance","Resis. viento":"Wind Resistance",
+"Ablandadora":"Tenderizer","Aromatizante":"Scent","Bloqueo":"Blocking","Celebridad":"Celebrity",
+"Ermitaño":"Hermit","Ancla":"Anchor","Arroyo":"Stream","Matadrag.":"Dragonkiller",
+"Antidesmayo":"Anti-stun","Carmesí":"Crimson","Aumento":"Boost","Críticos":"Critical"
+};
+
+/* Frases y palabras extra (segunda pasada sobre el corpus real) */
+[["rango bajo","low rank"],["rango alto","high rank"],["rango maestro","master rank"],
+ ["rango G","G rank"],["plaga de fuego","fireblight"],["plaga de agua","waterblight"],
+ ["plaga de rayo","thunderblight"],["plaga de hielo","iceblight"],["plaga de draco","dragonblight"],
+ ["plaga de nitro","blastblight"],["su punto débil","its weak point"],
+ ["a su punto débil","to its weak point"],["punto débil:","weak point:"],
+ ["para evitar","to avoid"],["para aguantar:","Survivability:"],["para pegar:","Damage:"],
+ ["joya: Para aguantar","decoration: Survivability"],["joya: Para pegar","decoration: Damage"],
+ ["contra el veneno","against poison"],["contra el sueño","against sleep"],
+ ["contra el aturdimiento","against stun"],["contra la parálisis","against paralysis"],
+ ["contra el sangrado","against bleeding"],["contra el frenesí","against frenzy"],
+ ["contra el efluvio","against effluvium"],["contra su rayo","against its thunder"],
+ ["contra su fuego","against its fire"],["contra su hielo","against its ice"],
+ ["contra su agua","against its water"],["contra su draco","against its dragon"],
+ ["cada una","each"],["cada uno","each"],["sin indicar","not set"],["sale de tu","comes from your"],
+ ["sale de su","comes from its"],["en un hueco","in a slot"],["hueco nv","slot Lv. "],
+ ["desenfunde crítico","Critical Draw"],["envainado veloz","Quick Sheathe"],
+ ["enfundado rápido","Quick Sheathe"],["carne cruda","Raw Meat"],["hueso de monstruo pequeño","Small Monster Bone"],
+ ["fluido de monstruo","Monster Fluid"],["hueso de monstruo","Monster Bone"],
+ ["último paso","final step"],["tal cual","as-is"],["de qué buscar","of what to look for"],
+ ["qué buscar","what to look for"],["busca esa habilidad","look for that skill"],
+ ["en la herrería","at the smithy"],["de origen","of origin"],["parte de origen","source part"],
+ ["monstruo y parte de origen","source monster and part"],
+ ["en qué juego lo cazaste","which game did you first hunt it in"],
+ ["anómalo","anomaly"],["guardián","guardian"],["leviatán","leviathan"],["herbívoro","herbivore"],
+ ["cefalópodo","cephalopod"],["pájaro","bird"],["ébano","ebony"],["fulgúreo","fulgur"],["híper","hyper"],
+ ["curtido","tempered"],["curtida","tempered"],["archicurtido","arch-tempered"],
+ ["archicurtida","arch-tempered"],["elevado","risen"],["mutante","deviant"],["mutantes","deviants"]
+].forEach(function(p){ PHRASES.push(p); });
+Object.assign(WORDS,{
+alternativa:"alternative",maestro:"master",maestra:"master",descripción:"description",
+opción:"option",opciones:"options",elección:"choice",míralos:"look at them",líneas:"lines",
+línea:"line",árbol:"tree",árboles:"trees",español:"Spanish",española:"Spanish",
+dragón:"dragon",dragones:"dragons",genérico:"generic",genéricos:"generic",genérica:"generic",
+déspota:"tyrant",además:"also",crítico:"critical",crítica:"critical",críticos:"critical",
+demás:"rest",sáltate:"skip",recolección:"gathering",inglés:"English",altísimo:"very high",
+cadáver:"corpse",único:"only",única:"only",búscala:"look for it",localización:"localization",
+garantía:"guarantee",tómalo:"take it",tómalos:"take them",protección:"protection",
+matemática:"mathematical",estómago:"stomach",pégale:"hit it",káiser:"Kaiser",
+recomendación:"recommendation",compañía:"company",número:"number",números:"numbers",
+física:"physical",físico:"physical",clásica:"classic",clásico:"classic",clásicos:"classics",
+práctica:"practice",investigación:"research",área:"area",oído:"ear",desafío:"challenge",
+paréntesis:"parentheses",rapidísimo:"very fast",presión:"pressure",japón:"Japan",
+automáticamente:"automatically",invitación:"invitation",máximas:"maximum",sólido:"solid",
+parásito:"parasite",cintura:"waist",piernas:"legs",hueco:"slot",huecos:"slots",
+vacía:"empty",vacío:"empty",calculado:"calculated",calculada:"calculated",indicar:"set",
+desplegable:"dropdown",pueda:"can",puedan:"can",contradecirlos:"contradict them",
+contadores:"counters",separados:"separate",separadas:"separate",quitarle:"remove it",
+lo:"it",cazaste:"hunted",recortar:"cut down",fuertes:"strong",evitar:"avoid",
+desbloquea:"unlocks",desbloquear:"unlock",depende:"depends",dependen:"depend",
+fabricable:"craftable",origen:"origin",paso:"step",pasos:"steps",concreta:"specific",
+concreto:"specific",busca:"look for",buscar:"look for",esa:"that",ese:"that",
+así:"so",calculada:"calculated",contradicen:"contradict",vaya:"goes",otro:"other",
+lado:"side",aunque:"although",sin:"without",con:"with",para:"for",por:"for",
+aguantar:"survive",pegar:"hit",pegando:"hitting",salud:"health",cada:"each",
+dura:"hard",duro:"hard",fuerza:"attack",voluntad:"steadfast",sueño:"sleep",
+antisueño:"sleep resistance",antiveneno:"poison resistance",antiparálisis:"paralysis resistance",
+antiaturdimiento:"stun resistance",antisangrado:"bleeding resistance",antifuego:"fire resistance",
+antiagua:"water resistance",antirrayo:"thunder resistance",antihielo:"ice resistance",
+antidraco:"dragon resistance",antinitro:"blast resistance",antihedor:"stench resistance",
+antivirus:"antivirus",antídoto:"antidote",ablandadora:"tenderizer",experto:"expert",
+cordura:"sanity",inmóvil:"steadfast",rotunda:"solid",aromatizante:"scent",bloqueo:"blocking",
+celebridad:"celebrity",ermitaño:"hermit",ancla:"anchor",arroyo:"stream",aumento:"boost",
+viento:"wind",trueno:"thunder",antitrueno:"thunder resistance",antiviento:"wind resistance",
+antidesmayo:"anti-stun",matadrag:"dragonkiller",res:"resistance",resis:"resistance",
+joya:"decoration",joyas:"decorations",talismán:"charm",habilidad:"skill",habilidades:"skills",
+ranura:"slot",ranuras:"slots",afinidad:"affinity",suma:"adds",sobra:"to spare",
+intercambiar:"swap",pueden:"can",caiga:"drops",salga:"you get",completa:"full",
+puntos:"points",punto:"point",arriba:"above",abajo:"below",mientras:"while",
+cubre:"cover",cubrir:"cover",forjan:"are forged",forjar:"forge",nombre:"name",nombres:"names",
+versión:"version",versiones:"versions",juego:"game",juegos:"games",monstruo:"monster",
+monstruos:"monsters",ficha:"page",fichas:"pages",plan:"plan",planes:"plans",
+defensa:"defense",arma:"weapon",armas:"weapons",armadura:"armor",pieza:"piece",piezas:"pieces",
+material:"material",materiales:"materials",botín:"loot",farmeo:"farming",registro:"log",
+progreso:"progress",objetivo:"target",cacería:"hunt",cacerías:"hunts",cazador:"hunter",
+nivel:"level",rango:"rank",peligro:"danger",debilidad:"weakness",elemento:"element",
+daño:"damage",vida:"health",resistencia:"resistance",ataque:"attack",golpe:"hit",golpes:"hits",
+parte:"part",partes:"parts",zona:"zone",zonas:"zones",impacto:"impact",recompensa:"reward",
+despiece:"carving",captura:"capture",probabilidad:"chance",cantidad:"quantity",cantidades:"quantities",
+receta:"recipe",recetas:"recipes",herrería:"smithy",forja:"forge",fuente:"source",fuentes:"sources",
+datos:"data",dato:"data",imagen:"image",imágenes:"images",icono:"icon",iconos:"icons",
+enlace:"link",copia:"backup",copiar:"copy",exportar:"export",importar:"import",borrar:"delete",
+guardado:"saved",guardados:"saved",navegador:"browser",dispositivo:"device",cuenta:"account",
+buscar:"search",buscador:"search",elige:"pick",selecciona:"select",selector:"selector",
+pulsa:"tap",toca:"tap",abre:"open",cierra:"close",cambia:"change",cambiar:"change",
+recalcula:"recalculates",muestra:"shows",mostrar:"show",ocultar:"hide",añade:"add",quita:"remove",
+marca:"mark",marcado:"marked",marcados:"marked",completado:"completed",falta:"missing",faltan:"missing",
+tienes:"you have",tiene:"has",tienen:"have",hay:"there is",puedes:"you can",puede:"can",
+debes:"you should",debe:"should",quieres:"you want",vas:"you go",antes:"before",después:"after",
+cuando:"when",porque:"because",también:"also",solo:"only",ya:"already",aún:"yet",todavía:"still",
+siempre:"always",nunca:"never",casi:"almost",muy:"very",mucho:"much",muchos:"many",muchas:"many",
+poco:"little",más:"more",menos:"less",mejor:"better",peor:"worse",mayor:"greater",menor:"smaller",
+nuevo:"new",nueva:"new",normal:"normal",especial:"special",especiales:"special",grande:"large",
+grandes:"large",pequeño:"small",pequeños:"small",fácil:"easy",difícil:"hard",fuerte:"strong",
+débil:"weak",rápido:"fast",rápida:"fast",lento:"slow",alto:"high",alta:"high",bajo:"low",baja:"low",
+bueno:"good",buena:"good",completo:"full",entero:"whole",propio:"own",propia:"own",mismo:"same",
+misma:"same",otra:"other",otros:"other",otras:"other",todo:"all",toda:"all",todos:"all",todas:"all",
+ninguno:"none",ninguna:"none",alguno:"some",alguna:"some",este:"this",esta:"this",estos:"these",
+estas:"these",esto:"this",eso:"that",mi:"my",mis:"my",tu:"your",tus:"your",su:"its",sus:"its",
+nuestro:"our",nuestra:"our",yo:"I",tú:"you",él:"he",ella:"she",ellos:"they",nosotros:"we",
+desde:"from",hasta:"until",hacia:"towards",sobre:"on",entre:"between",contra:"against",
+según:"according to",durante:"during",tras:"after",y:"and",o:"or",pero:"but",si:"if",sí:"yes",
+ni:"nor",que:"that",qué:"what",cómo:"how",cuál:"which",dónde:"where",cuándo:"when",
+cuánto:"how much",cuántos:"how many",quién:"who",es:"is",son:"are",está:"is",están:"are",
+fue:"was",era:"was",será:"will be",sea:"is",del:"of the",al:"to the",la:"the",el:"the",
+las:"the",los:"the",una:"a",un:"a",de:"of",en:"in"
+});
+
+var MON_NAMES = ["Zorah Magdaros Archicurtido", "Kushala Daora Archicurtido", "Anjanath Fulgúreo Guardián", "Valstrax Carmesí Elevado", "Vaal Hazak Archicurtido", "Xeno'jiiva Archicurtido", "Odogaron Ébano Guardián", "Nergigante Archicurtido", "Shagaru Magala Elevado", "Kushala Daora Elevado", "Namielle Archicurtida", "Kushala Daora Curtido", "Velkhana Archicurtida", "Lunastra Archicurtida", "Uth Duna Archicurtido", "Rey Dau Archicurtido", "Teostra Archicurtido", "Nu Udra Archicurtido", "Diablos Sanguinario", "Tobi-Kadachi Vípero", "Gore Magala Curtido", "Gore Magala Caótico", "Yian Garuga Cíclope", "Brachydios Colérico", "Lagiacrus Marmóreo", "Jin Dahaad Curtido", "Vaal Hazak Espóreo", "Nergigante Curtido", "Gigginox Aterrador", "Nargacuga Argénteo", "Doshaguma Guardián", "Malzeno Primordial", "Bazelgeuse Curtido", "Kirin Archicurtido", "Pukei-Pukei Coral", "Anjanath Fulgúreo", "Rathalos Guardián", "Mizutsune Curtido", "Espinas Llameante", "Lagiacrus Curtido", "Rakna-Kadaki Pira", "Chameleos Elevado", "Doshaguma Curtido", "Rathalos Plateado", "Magnamalo Maldito", "Nargacuga Curtido", "Mizutsune Violeta", "Narwa la Creadora", "Somnacanth Aurora", "Bishaten Sanguina", "Hermitaur Pétreo", "Shogun Ceanataur", "Uth Duna Curtido", "Malfestio Nébula", "Bazelgeuse Magma", "Ibushi de Viento", "Valstrax Carmesí", "Rathalos Celeste", "Arkveld Guardián", "Agnaktor Glacial", "Qurupeco Carmesí", "Glavenus Acídico", "Legiana Aullador", "Nergigante Regio", "Lunastra Curtida", "Seregios Curtido", "Glavenus Inferno", "Rathalos Maldito", "Basarios Bermejo", "Leshen Ancestral", "Deviljho Curtido", "Deviljho Salvaje", "Rathalos Curtido", "Tengen Mizutsune", "Daimyo Hermitaur", "Velkhana Curtida", "Zinogre Tormenta", "Namielle Curtida", "Ceanataur Férreo", "Nargacuga Lunar", "Rey Dau Curtido", "Arkveld Curtido", "Rathian Curtida", "Narwa de Trueno", "Teostra Curtido", "Diablos Curtido", "Monoblos Blanco", "Teostra Elevado", "Tetsucabra Toro", "Rathian Maldita", "Paolumu Sombrío", "Zinogre Curtido", "Zinogre Estigio", "Nu Udra Curtido", "Fatalis Carmesí", "Gammoth Glacial", "Barioth Gélido", "Rajang Curtido", "Uragaan Vítreo", "Tigrex Curtido", "Dah'ren Mohran", "Omega Planetes", "Shara Ishvalda", "Rathian Dorada", "Zorah Magdaros", "Fatalis Blanco", "Odogaron Ébano", "Plesioth Verde", "Shagaru Magala", "Almudron Magma", "Rajang Rabioso", "Mizutsune Apex", "Fulmen Astalos", "Tigrex Guadaña", "Arzuros Ámbar", "Lao-Shan Lung", "Rathalos Apex", "Kirin Curtido", "Diablos Negra", "Kushala Daora", "Gravios Negro", "Tobi-Kadachi", "Zinogre Apex", "Ludroth Real", "Hypnocatrice", "Rathian Rosa", "Seltas Reina", "Tzitzi-Ya-Ku", "Lagombi Alud", "Rathian Apex", "Arzuros Apex", "Diablos Apex", "Kulve Taroth", "Rakna-Kadaki", "Yama Tsukami", "Tigrex Pardo", "Shen Gaoren", "Pukei-Pukei", "Yian Kut-Ku", "Velocidrome", "Lala Barina", "Kecha Wacha", "Gran Wroggi", "Yian Garuga", "Gore Magala", "Gran Girros", "Gran Izuchi", "Gran Maccao", "Jhen Mohran", "Gran Jagras", "Nergigante", "Velociprey", "Bazelgeuse", "Tetranadon", "Gran Jaggi", "Jin Dahaad", "Ceratonoth", "Khezu Rojo", "Cephadrome", "Chatacabra", "Tetsucabra", "Brachydios", "Goss Harag", "Gran Baggi", "Nibelsnarf", "Quematrice", "Duramboros", "Xeno'jiiva", "Jyuratodus", "Meretseger", "Brachydium", "Somnacanth", "Kulu-Ya-Ku", "Vaal Hazak", "Safi'jiiva", "Gaismagorm", "Nargacuga", "Congalala", "Rompopolo", "Mizutsune", "S. Magala", "Arkvulcan", "Lunagaron", "Lavasioth", "Magnamalo", "Rhenoplos", "Hornetaur", "Garangolm", "Chameleos", "Hermitaur", "Malfestio", "Ceanataur", "Blangonga", "Bullfango", "Bulldrome", "Dalamadur", "Gelfidall", "Gogmazios", "Dalthydon", "Lagiacrus", "Doshaguma", "Nerscylla", "Qurupeco", "Beotodus", "Deviljho", "Cephalos", "Alatreon", "Piragill", "Namielle", "Behemoth", "Rathalos", "Najarala", "Bulaqchi", "Hirabami", "Glavenus", "Nakarkos", "Altaroth", "Volvidon", "Artesano", "Uth Duna", "Velkhana", "Almudron", "Zamtrios", "Gigginox", "Dodogama", "Gastodon", "Seregios", "Bombadgy", "Gendrome", "Balahara", "Anjanath", "Valstrax", "Zoh Shia", "Kestodon", "Comaqchi", "Monoblos", "Plesioth", "Radobaan", "Artesana", "Odogaron", "Basarios", "Ahtal-Ka", "Aptonoth", "Lunastra", "Ajarakan", "Bishaten", "Gypceros", "Slagtoth", "Mosswine", "Bnahabra", "Agnaktor", "Astalos", "Gravios", "Uroktor", "Empress", "Apceros", "Ceadeus", "Zinogre", "Nu Udra", "Remobra", "Ludroth", "Gammoth", "Lagombi", "Shagaru", "Rey Dau", "Banbaro", "Giaprey", "Arzuros", "Rathian", "Barroth", "Fatalis", "Ukanlos", "Aknosom", "Barioth", "Vespoid", "Espinas", "Akantor", "Paolumu", "Uragaan", "Genprey", "Arkveld", "Diablos", "Teostra", "Iodrome", "Talioth", "Drachen", "Malzeno", "Legiana", "Magala", "Shamos", "Jaggia", "Helios", "Moofah", "Kaiser", "Jagras", "Maccao", "Leshen", "Wudwud", "Somnus", "Seltas", "Konchu", "Káiser", "Artian", "Wroggi", "Blango", "Ioprey", "Barnos", "Garuga", "Tigrex", "Girros", "Rajang", "Melynx", "Gargwa", "Felyne", "Amatsu", "Zamite", "Anteka", "Izuchi", "Khezu", "Daora", "Jaggi", "Conga", "Xu Wu", "Omega", "Baggi", "Gajau", "Kirin", "Gogma", "Kelbi", "Neset", "Kulve", "Gobul", "Soul", "Luna", "Xeno", "Popo", "Gore", "Safi", "Rath", "Sol"];
+
+[["wyvern volador","flying wyvern"],["dragón anciano","elder dragon"],
+ ["bestia de colmillos","fanged beast"],["wyvern pájaro","bird wyvern"],
+ ["wyvern bruto","brute wyvern"],["wyvern piscino","piscine wyvern"],
+ ["wyvern de colmillos","fanged wyvern"],["wyvern serpiente","snake wyvern"],
+ ["katana (espada larga)","Long Sword"],["espada larga","long sword"],
+ ["al azar","at random"],["cola cercenada","severed tail"],["daño bruto","raw damage"],
+ ["cuanto antes","as soon as possible"],["al final","in the end"],["lado a lado","side by side"],
+ ["tras romperlo","after breaking it"],["tras romperla","after breaking it"],
+ ["dónde sale cada cosa","where each thing drops"],["sale de / se forja con","drops from / is forged with"],
+ ["res. fuego","Fire Res."],["res. agua","Water Res."],["res. rayo","Thunder Res."],
+ ["res. trueno","Thunder Res."],["res. hielo","Ice Res."],["res. draco","Dragon Res."],
+ ["res. viento","Wind Res."],["de referencia","reference"],["si prefieres","if you prefer"],
+ ["si buscas","if you are looking for"],["hacerte","make yourself"],["para ti","for you"],
+ ["orden pensado","order designed"],["pensado para","designed to"]
+].forEach(function(p){ PHRASES.push(p); });
+Object.assign(WORDS,{
+te:"you",azar:"random",prefieres:"you prefer",buscas:"you are looking for",referencia:"reference",
+uno:"one",cercenada:"severed",cercenado:"severed",indica:"indicates",indican:"indicate",
+bruto:"raw",bruta:"raw",rinde:"performs",rendir:"perform",depender:"depend",cae:"drops",
+caen:"drop",bien:"well",segunda:"second",segundo:"second",dos:"two",tres:"three",cuatro:"four",
+cinco:"five",seis:"six",siete:"seven",ocho:"eight",nueve:"nine",diez:"ten",umbral:"threshold",
+pierdes:"you lose",ganas:"you gain",mejorada:"upgraded",mejorado:"upgraded",maza:"mace",
+habitual:"usual",habituales:"usual",subas:"you raise",subir:"raise",consigues:"you get",
+conseguir:"get",intermedio:"intermediate",intermedia:"intermediate",basta:"is enough",
+puedas:"you can",farmear:"farm",salta:"jumps",saltar:"jump",cuanto:"as much as",
+medios:"means",lista:"list",ponte:"put on",rotas:"broken",roto:"broken",rota:"broken",
+orden:"order",pensado:"designed",pensada:"designed",desbloquear:"unlock",agrupadas:"grouped",
+agrupados:"grouped",da:"gives",dan:"give",luego:"then",ti:"you",cosa:"thing",cosas:"things",
+ropaje:"garb",punzante:"tenderizer",activa:"activates",activar:"activate",romperlo:"breaking it",
+romperla:"breaking it",cuenta:"count",existe:"exists",existen:"exist",néctar:"nectar",
+estómago:"stomach",dé:"give",acába:"finish",aturdiéndolo:"stunning it",evitarás:"you will avoid",
+pasarás:"you will pass",salió:"came out",braquídea:"brachydial",braquídeas:"brachydial",
+pájaros:"birds",confíes:"trust",quitártela:"remove it",eléctrica:"electric",eléctricos:"electric",
+órganos:"organs",pulsación:"press",cápsulas:"capsules",estadística:"statistic",
+colaboración:"collaboration",asustándolo:"scaring it",recupéralo:"recover it",
+repetición:"repetition",estimación:"estimate",máxima:"maximum",aérea:"aerial",síguelo:"follow it",
+progresión:"progression",durísimo:"extremely hard",anómalas:"anomaly",regeneración:"regeneration",
+símbolo:"symbol",fusión:"fusion",cólera:"wrath",gélida:"icy",pegándoles:"hitting them",
+escóndete:"hide",atrás:"back",somnífera:"sleep-inducing",relámpago:"lightning",
+pégate:"stick to it",mayoría:"majority",matándote:"killing you",ígnea:"igneous",
+dirección:"direction",círculo:"circle",complétalo:"complete it",tóxica:"toxic",
+extraño:"strange",pálido:"pale",crías:"young",apoyándose:"leaning",dócil:"docile",
+donación:"donation",afiliación:"affiliation",catálogo:"catalog",generación:"generation",
+generaciones:"generations",récord:"record",tablón:"board",láser:"laser",atácale:"attack it",
+tírale:"throw at it",núcleos:"cores",másc:"mask",oscur:"dark",oscura:"dark",oscuro:"dark",
+dragón:"dragon",káiser:"Kaiser",hacerte:"make yourself",hacer:"make",hace:"makes",
+hacen:"make",hecho:"done",hecha:"done",hechos:"done",hechas:"done"
+});
+
+
+[["mucha más vida y daño, pero las mismas debilidades","much more health and damage, but the same weaknesses"],
+ ["patrones que el normal","patterns as the normal one"],
+ ["da materiales de aumento y joyas mejores","it gives augment materials and better decorations"],
+ ["entra con resistencia a su elemento a 20 y sin confiarte","go in with resistance to its element at 20 and do not get careless"],
+ ["versión curtida de","tempered version of"],["versión curtido de","tempered version of"],
+ ["versión archicurtida de","arch-tempered version of"],["versión archicurtido de","arch-tempered version of"],
+ ["la forma más dura del monstruo, con ataques reforzados","the hardest form of the monster, with stronger attacks"],
+ ["mismas debilidades que el normal","same weaknesses as the normal one"],
+ ["ve con tu mejor equipo","bring your best gear"],["igual que el normal","same as the normal one"],
+ ["se vuelve","it turns"],["se camufla","it camouflages itself"],["se entierra","it burrows"],
+ ["se queda","it stays"],["se acerca","it comes close"],["se aleja","it moves away"],
+ ["bajo la nieve","under the snow"],["bajo tierra","underground"],["bajo el agua","underwater"],
+ ["bajo la","under the"],["en línea recta","in a straight line"],["sin parar","non-stop"],
+ ["sin descanso","without rest"],["sin errores","without mistakes"],["más dura","hardest"],
+ ["más duro","hardest"],["más fuerte","stronger"],["más rápido","faster"],["más vida","more health"],
+ ["armadura de roca","rock armor"],["material raro","rare material"],["de lado","sideways"],
+ ["para que","so that"],["y a castigar","and punish"],["a castigar","to punish"],
+ ["pega a la","hit the"],["pega al","hit the"],["castiga a la","punish the"],
+ ["ataca a la","attack the"],["apunta a la","aim at the"],["golpea a la","hit the"],
+ ["quitarle el veneno","remove its poison"],["cortarle la cola","cut its tail"],
+ ["con más fuerza","with more force"],["a presión","pressurized"],["en grupo","in a group"],
+ ["de aumento","augment"],["joyas mejores","better decorations"],["sin confiarte","without getting careless"],
+ ["resistencia a su elemento","resistance to its element"],["entra con","go in with"],
+ ["sale de","comes from"],["el resto","the rest"],["pega a su punto débil","hit its weak point"],
+ ["pegando a su punto débil","hitting its weak point"]
+].forEach(function(p){ PHRASES.push(p); });
+Object.assign(WORDS,{
+se:"",le:"",mismas:"same",mismos:"same",mejores:"better",confiarte:"get careless",
+quedes:"stay",queda:"stays",quedan:"remain",manada:"pack",escupe:"spits",escupir:"spit",
+distancia:"distance",rueda:"rolls",rodar:"roll",grupo:"group",coletazo:"tail swipe",
+coletazos:"tail swipes",ablanda:"soften",ablandar:"soften",rebota:"bounces",rebotar:"bounce",
+parar:"stopping",igual:"same",alcance:"reach",electricidad:"electricity",ve:"go",
+matadragones:"dragonslayer",forma:"form",constructo:"construct",ellas:"them",ellos:"them",
+venenoso:"poisonous",venenosa:"poisonous",derribarlo:"knock it down",derribar:"knock down",
+recta:"straight",recto:"straight",plagas:"blights",panza:"belly",pelea:"fight",pelear:"fight",
+morder:"bite",roba:"steals",robar:"steal",mordisco:"bite",cadena:"chain",agresiva:"aggressive",
+agresivo:"aggressive",lateral:"side",resbale:"slips",resbalar:"slip",media:"half",
+brille:"shines",huevos:"eggs",huevo:"egg",clave:"key",emerja:"emerges",emerge:"emerges",
+bayas:"berries",solas:"on their own",solos:"on their own",enfadarse:"getting enraged",
+camufla:"camouflages",deje:"stops",deja:"stops",quítale:"strip",frutas:"fruit",fruta:"fruit",
+caigan:"fall",caiga:"falls",llenas:"fill up",resbalarás:"you will slip",limpiador:"cleanser",
+vuelve:"turns",vea:"seen",torre:"tower",acerque:"comes close",acerca:"comes close",
+succionar:"suck",presión:"pressure",pongas:"stand",frente:"front",línea:"line",
+salte:"jumps",minerales:"minerals",descanso:"rest",embiste:"charges",embestir:"charge",
+tierra:"ground",errores:"mistakes",reforzados:"stronger",hoz:"sickle",bosque:"forest",
+escarlata:"scarlet",descuidas:"let your guard down",flota:"floats",flotar:"float",
+guarda:"keeps",guardar:"keep",derriba:"knocks down",tumba:"knocks down",tira:"throws",
+lanza:"throws",lanzar:"throw",dispara:"shoots",disparar:"shoot",carga:"charge",
+cargando:"charging",descargando:"discharging",brillando:"shining",ardiendo:"burning",
+congelado:"frozen",paralizado:"paralyzed",envenenado:"poisoned",dormido:"asleep",
+despertado:"awoken",enfurecido:"enraged",cansado:"tired",herido:"wounded",muerto:"dead",
+vivo:"alive",invisible:"invisible",visible:"visible",oculto:"hidden",escondido:"hidden"
+});
+
+
+[["en qué juego lo vas a cazar","which game are you going to hunt it in"],
+ ["qué versión vas a cazar","which version are you going to hunt"],
+ ["debilidades elementales","elemental weaknesses"],
+ ["arma recomendada para ti en","recommended weapon for you in"],
+ ["partes rompibles y con qué romperlas","breakable parts and what to break them with"],
+ ["dónde pegar con cada daño","where to hit with each damage type"],
+ ["valores exactos de","exact values from"],["rangos de referencia","reference ranges"],
+ ["cuánto pegas en cada parte","how hard you hit each part"],
+ ["armadura y defensa para esta versión","armor and defense for this version"],
+ ["comparador de sets","set comparator"],["checklist de cacería","hunt checklist"],
+ ["objetos para la bolsa","items for your pouch"],
+ ["botín y materiales","loot and materials"],
+ ["patrones de ataque: qué vigilar y cómo responder","attack patterns: what to watch for and how to respond"],
+ ["tu registro de","your log for"],["estadísticas de tu registro","your log statistics"],
+ ["probabilidades exactas","exact chances"],["probabilidades orientativas","approximate chances"],
+ ["es un monstruo pequeño: aparece en todos los rangos y no necesitas un plan por versión","it is a small monster: it appears at every rank and you do not need a plan per version"],
+ ["el plan de abajo (arma, joyas y talismán) está calculado para tu","the plan below (weapon, decorations and charm) is calculated for your"],
+ ["cámbiala aquí y se recalcula sin salir de la ficha","change it here and it recalculates without leaving the page"],
+ ["solo aparece en","only appears in"],["así que todo el plan es para ese juego","so the whole plan is for that game"],
+ ["muy débil","very weak"],["poco","a little"],["inmune","immune"],["tu arma vale","your weapon works"],
+ ["elegir el juego y la versión en la que vas a cazar a","choose the game and version you are going to hunt"],
+ ["juegos en los que aparece","games it appears in"],["versiones de","versions of"],
+ ["tu tipo de arma","your weapon type"],["ojo:","watch out:"],
+ ["esta versión está por encima de tu nivel actual","this version is above your current level"],
+ ["el equipo de abajo es el que necesitas para ella, no uno rebajado a tu nivel","the gear below is what you need for it, not one scaled down to your level"],
+ ["tómalo como objetivo","treat it as a goal"],
+ ["está por encima de esta versión: puedes usar equipo más fuerte, pero el recomendado es el suficiente para ella","is above this version: you can use stronger gear, but the recommended set is enough for it"],
+ ["es tu juego y tu nivel actual","this is your game and your current level"]
+].forEach(function(p){ PHRASES.push(p); });
+
+
+[["sin conexión: listo","offline: ready"],["sin conexión · usando la copia guardada","offline · using the saved copy"],
+ ["descargando para sin conexión","downloading for offline use"],
+ ["preparando sin conexión","preparing offline mode"]
+].forEach(function(p){ PHRASES.push(p); });
+
+
+[["consejo de caza","hunting tip"],["zonas exactas","exact hitzones"],
+ ["estados que suelen funcionar","statuses that usually work"],
+ ["te atacará con","it will attack you with"],["atacará con","will attack with"],
+ ["versión normal de rango alto: el plan de referencia","normal high-rank version: the reference plan"],
+ ["si subes a curtido o archicurtido, el equipo y la defensa recomendados suben con él","if you go up to tempered or arch-tempered, the recommended gear and defense go up with it"],
+ ["plan calculado para","plan calculated for"],["en su versión","in its"],
+ ["toca otro juego u otra versión","tap another game or another version"],
+ ["y el peligro, el arma, la armadura pieza a pieza, las joyas, el talismán, la defensa recomendada y el botín de abajo se recalculan","and the danger, weapon, piece-by-piece armor, decorations, charm, recommended defense and loot below recalculate"],
+ ["lancelot virtuoso (righteous lancelot)","Righteous Lancelot"],
+ ["mostrando","showing"],["fisiología","hitzones"],["calculadora","calculator"],
+ ["comparador","compare"],["cacería","hunt"],["datos","data"],["partes","parts"],
+ ["objetos","items"],["ataques","attacks"],["fases","phases"],["enfurecimiento y fases","enrage and phases"],
+ ["esta versión","this version"],["hazte","craft"],["hacerte","craft"],
+ ["suelen funcionar","usually work"],["estados","statuses"],["estado","status"],
+ ["subes","you go up"],["suben","go up"],["con él","with it"],["con ella","with it"],
+ ["otro juego","another game"],["otra versión","another version"],["u otra","or another"],
+ ["de abajo","below"],["se recalculan","recalculate"],["calculado","calculated"],
+ ["referencia","reference"],["normal de","normal"],["virtuoso","virtuous"]
+].forEach(function(p){ PHRASES.push(p); });
+Object.assign(WORDS,{mostrando:"showing",fisiología:"hitzones",calculadora:"calculator",
+comparador:"compare",consejo:"tip",consejos:"tips",estados:"statuses",suelen:"usually",
+funcionar:"work",funciona:"works",atacará:"will attack",hazte:"craft",subes:"you go up",
+suben:"go up",u:"or",él:"it",ella:"it"});
+
+
+[["versión normal de","normal version of"],["el plan de referencia","the reference plan"],
+ ["esta ficha ya es la versión","this page is already the"],
+ ["el plan está calculado para esa versión","the plan is calculated for that version"],
+ ["para cazar otra versión (rango bajo, alto, curtido…), abre la ficha base de","to hunt another version (low rank, high rank, tempered…), open the base page for"],
+ ["versión de","version of"],["menos vida y daño que en rango alto, materiales de rango bajo y equipo de ese rango basta","less health and damage than in high rank, low-rank materials and gear from that rank is enough"],
+ ["no necesitas el set final para esto","you do not need the final set for this"],
+ ["mucha más vida y daño que en rango alto y materiales superiores","much more health and damage than in high rank and better materials"],
+ ["el equipo recomendado ya es de ese rango","the recommended gear is already from that rank"],
+ ["mucha más vida y daño que el normal, mismas debilidades, zonas de impacto y patrones, pero cada error castiga mucho más","much more health and damage than the normal one, same weaknesses, hitzones and patterns, but every mistake punishes much harder"],
+ ["da materiales de aumento y mejores recompensas","it gives augment materials and better rewards"],
+ ["el qurio lo vuelve mucho más duro, con partes anómalas que hay que romper","the Qurio makes it much tougher, with anomaly parts you have to break"],
+ ["equipo de endgame de rango maestro","master-rank endgame gear"],
+ ["la forma más dura de este monstruo, con ataques reforzados o nuevos","the hardest form of this monster, with stronger or new attacks"],
+ ["no es el normal con más vida: entra con tu mejor equipo mejorado al máximo y la defensa de abajo","it is not the normal one with more health: go in with your best fully upgraded gear and the defense below"],
+ ["ataques nuevos y daño de endgame de sunbreak","new attacks and Sunbreak endgame damage"],
+ ["entra con tu mejor equipo mejorado al máximo y la defensa de abajo","go in with your best fully upgraded gear and the defense below"],
+ ["la misión de evento permanente de dificultad superalta","the permanent super-high-difficulty event quest"],
+ ["protocolo planetes (brutal)","Planetes Protocol (Savage)"],
+ ["de la colaboración con ffxiv: el mismo omega, mucho más fuerte","from the FFXIV collaboration: the same Omega, much stronger"],
+ ["su recompensa clave es","its key reward is"],
+ ["que desbloquea el equipo omega α y las armas verdaderas de omega","which unlocks the Omega α gear and Omega's true weapons"],
+ ["el plan de abajo es el mismo set anti-omega, con la defensa subida de forma orientativa","the plan below is the same anti-Omega set, with the defense raised approximately"],
+ ["rango habitual","usual rank"],["en wilds es el árbol de","in Wilds it is the"],
+ ["es el árbol de","it is the"],["árbol de draco","dragon tree"]
+].forEach(function(p){ PHRASES.push(p); });
+
+
+[["encargo de caza","hunt quest"],["ver detalle","see details"],["katana de hielo","ice Long Sword"],
+ ["katana de fuego","fire Long Sword"],["katana de agua","water Long Sword"],
+ ["katana de rayo","thunder Long Sword"],["katana de draco","dragon Long Sword"],["katana de","Long Sword from"],
+ ["y aún no lo tienes marcado como cazado","and you have not marked it as hunted yet"],
+ ["sus materiales desbloquean piezas del set","its materials unlock pieces of the set"],
+ ["para tu nivel en","for your level in"],["maestro avanzado","advanced master"],
+ ["contadores separados","separate counters"],["aunque tu rc vaya por otro lado","even if your HR is somewhere else"],
+ ["calculado de tus números","calculated from your numbers"],
+ ["sin desplegable que pueda contradecirlos","with no dropdown that can contradict them"],
+ ["mejor racha","best streak"],["qué monstruo es esta silueta","what monster is this silhouette"],
+ ["es un","is a"],["es una","is a"],["base de datos","database"],
+ ["esta base de datos es gratuita para todo el mundo","this database is free for everyone"],
+ ["si quieres, puedes apoyar voluntariamente el tiempo y el mantenimiento del proyecto con una donación en ko-fi, sin recompensas ni acceso exclusivo","if you like, you can voluntarily support the time and upkeep of the project with a donation on Ko-fi, with no rewards or exclusive access"],
+ ["curtidos","tempered"],["desbloquean","unlock"],["racha","streak"],["aciertos","correct"],
+ ["sesión","session"],["silueta","silhouette"],["detalle","details"],["gratuita","free"],
+ ["mundo","world"],["apoyar","support"],["voluntariamente","voluntarily"],["tiempo","time"],
+ ["mantenimiento","upkeep"],["proyecto","project"],["acceso","access"],["exclusivo","exclusive"],
+ ["donación","donation"],["recompensas","rewards"],["encargo","quest"],["ver plan","see plan"],
+ ["en farmeo","in farming"],["tu nivel","your level"],["calculado","calculated"]
+].forEach(function(p){ PHRASES.push(p); });
+Object.assign(WORDS,{curtidos:"tempered",desbloquean:"unlock",racha:"streak",aciertos:"correct",
+sesión:"session",silueta:"silhouette",detalle:"details",gratuita:"free",gratuito:"free",
+mundo:"world",apoyar:"support",voluntariamente:"voluntarily",tiempo:"time",
+mantenimiento:"upkeep",proyecto:"project",acceso:"access",exclusivo:"exclusive",
+donación:"donation",encargo:"quest",avanzado:"advanced",avanzada:"advanced"});
+
+
+[["sin conexión: casi listo","offline: almost ready"],["faltan","missing"],
+ ["imágenes · toca para reintentar","images · tap to retry"]
+].forEach(function(p){ PHRASES.push(p); });
+
+function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
+var MON_KEYS = Object.keys(MON_EN).sort(function(a,b){return b.length-a.length;});
+var PHRASE_LIST = PHRASES.concat(MON_KEYS.map(function(k){return [k,MON_EN[k]];}),
+  Object.keys(SKILL_EN).map(function(k){return [k,SKILL_EN[k]];}))
+  .sort(function(a,b){return b[0].length-a[0].length;});
+var PHRASE_RES = PHRASE_LIST.map(function(p){
+  return {re:new RegExp("(?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9])"+escRe(p[0])+"(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9])","gi"),
+          low:p[0].toLowerCase(), en:p[1]};
+});
+function capLike(src,en){
+  if(src.length>1 && src===src.toUpperCase() && /[A-ZÁÉÍÓÚÑ]/.test(src)) return en.toUpperCase();
+  if(/^[A-ZÁÉÍÓÚÑ]/.test(src)) return en.charAt(0).toUpperCase()+en.slice(1);
+  return en;
+}
+function applyPhrases(t){
+  var low=t.toLowerCase();
+  for(var i=0;i<PHRASE_RES.length;i++){
+    var p=PHRASE_RES[i];
+    if(low.indexOf(p.low)<0) continue;
+    t=t.replace(p.re,function(m){ return capLike(m,p.en); });
+    low=t.toLowerCase();
+  }
+  return t;
+}
+function applyWords(t){
+  return t.replace(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g,function(w){
+    var en=WORDS[w.toLowerCase()];
+    return en!==undefined? capLike(w,en): w;
+  });
+}
+/* Nombre de monstruo en inglés si se reconoce; si no, el texto tal cual
+   pasado por frases (cubre «Rathalos Celeste», «G. Arkveld», etc.). */
+function monEn(name){ return MON_EN[name] || applyWords(applyPhrases(name)); }
+var EN_GEAR = /\b(Jewel|Charm|Helm|Mail|Braces|Coil|Greaves|Vambraces|Faulds|Cap|Vest|Guards|Belt|Boots|Blade|Sword|Hammer|Horn|Bow|Lance|Shell|Scale|Gem|Ruby|Mantle|Crown|Hood|Mask|Gloves|Gauntlets|Cuisses|Wings|Touch|Exploit|Eye|Boost|Resistance|Earplugs|Agitator|Coalescence|Burst|Antivirus|Guts|Sharpness|Sheathe|Eating|Blessing|Prolonger|Counterstrike|Eclipse|Might|Power|Health|Thunder|Dragon|Water|Fire|Ice|Poison|Sleep|Paralysis|Stun|Blast|Bleeding|Stench|Effluvial|Skin|Attack|Expert|Tenderizer|Guard|Artillery|Maestro)\b/;
+var MON_ALT = MON_NAMES.map(escRe).join("|");
+var ARMOR_ALT = Object.keys(ARMOR_NOUN).sort(function(a,b){return b.length-a.length;}).map(escRe).join("|");
+var MAT_ALT = Object.keys(MAT_NOUN).sort(function(a,b){return b.length-a.length;}).map(escRe).join("|");
+function trInner(x){
+  var y=applyPatterns(x);
+  y=applyPhrases(y); y=applyWords(y); return cleanup(y);
+}
+function applyPatterns(t){
+  var m;
+  /* «Español» (English) dentro de una frase: basta el inglés. */
+  t=t.replace(/«([^»]+)»\s*\(\s*([^()]+?)\s*\)/g,function(all,es,en){
+    return EN_GEAR.test(en) && !/sin verificar|orientativ|[áéíóúñ]|\b(cada|una|de|con|para)\b/.test(en) ? "“"+en+"”" : all;
+  });
+  /* «...» suelto: traducir el interior (joyas, piezas, nombres). */
+  t=t.replace(/«([^»]+)»/g,function(all,inner){
+    return "“"+trInner(inner)+"”";
+  });
+  /* Pieza/material + de + monstruo, dentro de frases. */
+  t=t.replace(new RegExp("\\b("+ARMOR_ALT+")\\s+de\\s+("+MON_ALT+")(\\s+[αβγ]\\+?|\\s+(?:S|X|Z|EX S))?(?=[\\s·,;:/).]|$)","g"),
+    function(all,noun,mon,suf){ return monEn(mon)+" "+ARMOR_NOUN[noun]+(suf||""); });
+  t=t.replace(new RegExp("\\b("+MAT_ALT+")\\s+de\\s+("+MON_ALT+")(\\+)?(?=[\\s·,;:/).]|$)","g"),
+    function(all,noun,mon,plus){ return monEn(mon)+" "+MAT_NOUN[noun]+(plus||""); });
+  /* Pieza + monstruo (sin «de»): Brazales Odogaron α */
+  t=t.replace(new RegExp("\\b("+ARMOR_ALT+")\\s+("+MON_ALT+")(\\s+[αβγ]\\+?|\\s+(?:S|X|Z|EX S))?(?=[\\s·,;:/).]|$)","g"),
+    function(all,noun,mon,suf){ return monEn(mon)+" "+ARMOR_NOUN[noun]+(suf||""); });
+  /* Joya/J. dentro de frases */
+  t=t.replace(/\bJ\.\s+dura\s+([a-záéíóúñ]+)\s+(\d+)\b/g,function(all,sk,n){
+    var e=SKILL_EN[sk]||WORDS[sk]||sk; return "Hard "+capLike(sk,e)+" Jewel "+n;
+  });
+  t=t.replace(/\bJoya\s+(?:de\s+)?([a-záéíóúñ]+)\s+(\d+)\b/g,function(all,sk,n){
+    var e=SKILL_EN[sk]||WORDS[sk]||sk; return capLike(sk,e)+" Jewel "+n;
+  });
+  /* «Nombre español» (English Name) o Nombre español (English Name):
+     en inglés basta el nombre inglés entre paréntesis. */
+  m=/^«?([^«»()]+?)»?(\s*\(\s*([^()]+?)\s*\))(\s*[·,;:].*)?$/.exec(t);
+  if(m && EN_GEAR.test(m[3]) && !/sin verificar|orientativ/.test(m[3])){
+    var rest=m[4]||"";
+    var en=m[3].replace(/, de armadura$/," (armor)").replace(/, de arma$/," (weapon)");
+    return en+rest;
+  }
+  /* Joya de X N / Joya X N / J. X N -> X Jewel [N] (con habilidad traducida) */
+  m=/^(?:Joya|J\.)\s+(?:de\s+)?(.+?)(?:\s*\+\s*|\s+)(\d+)$/.exec(t);
+  if(m){
+    var sk=SKILL_EN[m[1]]||applyPhrases(m[1]);
+    sk=sk.replace(/\s*Resistance$/," Res").replace(/^Attack$/,"Attack");
+    return sk+" Jewel ["+m[2]+"]";
+  }
+  m=/^(?:Joya|J\.)\s+(?:de\s+)?(.+?)\+$/.exec(t);
+  if(m){ var sk2=SKILL_EN[m[1]]||applyPhrases(m[1]); return sk2+" Jewel+"; }
+  m=/^(?:Joya|J\.)\s+(?:de\s+)?(.+)$/.exec(t);
+  if(m && t.length<40 && !/[.,;:]/.test(t)){
+    var sk3=SKILL_EN[m[1]]||applyWords(applyPhrases(m[1]));
+    return sk3+" Jewel";
+  }
+  /* Material: Sustantivo de Monstruo[+] / Sustantivo Monstruo */
+  m=/^([A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÜÑáéíóúüñ.]*?(?:\s+(?:infernal|pesado|pesada|gigante|oscura|oscuro|ligera|ligero|duro|dura|blando|blanda|salvaje|anciano|anciana))?)\s+de\s+(.+?)(\+)?$/.exec(t);
+  if(m && MAT_NOUN[m[1]] && t.length<60){
+    return monEn(m[2])+" "+MAT_NOUN[m[1]]+(m[3]||"");
+  }
+  m=/^(Esq\.|Córtex|Caparazón|Coraza|Escama|Garra|Cola|Manto|Ala|Hueso|Placa|Asta|Látigo|Cresta|Pico|Piel|Pelaje)\s+([A-ZÁÉÍÓÚÑ][^.,;:()]{1,40}?)(\+)?$/.exec(t);
+  if(m && !/\b(de|en|y|con|para|que)\b/.test(m[2])){
+    return monEn(m[2])+" "+MAT_NOUN[m[1]]+(m[3]||"");
+  }
+  /* Pieza: Yelmo de X / Grebas X S / Casco Tigrex X */
+  m=/^([A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÜÑáéíóúüñ.]*)\s+de\s+(.+?)(\s+[αβγ]\+?|\s+(?:S|X|Z|EX S|\+))?$/.exec(t);
+  if(m && ARMOR_NOUN[m[1]] && t.length<60){
+    return monEn(m[2])+" "+ARMOR_NOUN[m[1]]+(m[3]||"");
+  }
+  m=/^(Yelmo|Casco|Corona|Capucha|Cota|Malla|Coraza|Brazales|Brazal|Guantes|Faja|Cinturón|Muslera|Grebas|Botas)\s+([A-ZÁÉÍÓÚÑ][^.,;:()]{1,40}?)(\s+[αβγ]\+?|\s+(?:S|X|Z|EX S|\+))?$/.exec(t);
+  if(m && !/\b(de|en|y|con|para|que)\b/.test(m[2])){
+    return monEn(m[2])+" "+ARMOR_NOUN[m[1]]+(m[3]||"");
+  }
+  /* Set X completa / X β+ completa */
+  m=/^(.+?)\s+completa$/.exec(t);
+  if(m && t.length<60) return applyPhrases(m[1])+" full set";
+  m=/^(.+?)\s+completo$/.exec(t);
+  if(m && t.length<60) return applyPhrases(m[1])+" full set";
+  return t;
+}
+function cleanup(t){
+  t=t.replace(/¿/g,"").replace(/¡/g,"");
+  t=t.replace(/«/g,"“").replace(/»/g,"”");
+  t=t.replace(/\bnv\s*(\d+)/gi,"Lv. $1");
+  t=t.replace(/(?<![A-Za-z])RC(?![A-Za-z])/g,"HR").replace(/(?<![A-Za-z])RM(?![A-Za-z])/g,"MR");
+  t=t.replace(/(\d),(\d)/g,"$1.$2");
+  t=t.replace(/\bthe the\b/gi,"the").replace(/\bof of\b/gi,"of").replace(/\bto to\b/gi,"to");
+  t=t.replace(/\s+([,.;:!?%])/g,"$1").replace(/\(\s+/g,"(").replace(/\s+\)/g,")");
+  t=t.replace(/\s{2,}/g," ");
+  /* Mayúscula tras punto */
+  t=t.replace(/(^|[.!?]\s+)([a-záéíóúñ])/g,function(m,p,c){return p+c.toUpperCase();});
+  return t;
+}
+var trCache = new Map();
+function trText(s){
+  if(!s || typeof s!=="string") return s;
+  if(trCache.has(s)) return trCache.get(s);
+  var out = trTextRaw(s);
+  if(trCache.size < 20000) trCache.set(s, out);
+  return out;
+}
+function trTextRaw(s){
+  var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s);
+  var core=m[2];
+  if(!core || !/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(core)) return s;
+  if(EXACT[core]) return m[1]+EXACT[core]+m[3];
+  if(MON_EN[core]) return m[1]+MON_EN[core]+m[3];
+  var t=applyPatterns(core);
+  t=applyPhrases(t);
+  t=applyWords(t);
+  t=cleanup(t);
+  return m[1]+t+m[3];
+}
+/* ================= Aplicación al DOM ================= */
+var LANG_KEY = "mh-lang";
+var lang = "es";
+try{
+  var qLang = new URLSearchParams(location.search).get("lang");
+  var saved = null;
+  try{ saved = window.localStorage.getItem(LANG_KEY); }catch(e){}
+  if(qLang === "en" || qLang === "es") lang = qLang;
+  else if(saved === "en" || saved === "es") lang = saved;
+}catch(e){}
+var origText = new WeakMap();
+var origAttr = new WeakMap();
+var ATTRS = ["placeholder","title","aria-label","alt"];
+var observer = null;
+function isUserText(node){
+  var el = node.parentElement;
+  if(!el) return true;
+  if(el.closest && el.closest("script,style,textarea,.notes,[data-no-i18n]")) return true;
+  return false;
+}
+function translateNode(node){
+  if(node.nodeType === 3){
+    if(isUserText(node)) return;
+    var cur = node.nodeValue;
+    if(!origText.has(node)) origText.set(node, cur);
+    var src = origText.get(node);
+    /* Si la página repintó el nodo en español, el original es lo nuevo. */
+    if(cur !== src && cur !== trText(src)) { origText.set(node, cur); src = cur; }
+    var en = trText(src);
+    if(en !== cur) node.nodeValue = en;
+  } else if(node.nodeType === 1){
+    if(node.closest && node.closest("script,style,[data-no-i18n]")) return;
+    var stored = origAttr.get(node) || {};
+    ATTRS.forEach(function(a){
+      var v = node.getAttribute && node.getAttribute(a);
+      if(v == null) return;
+      if(stored[a] === undefined) stored[a] = v;
+      else if(v !== stored[a] && v !== trText(stored[a])) stored[a] = v;
+      var en = trText(stored[a]);
+      if(en !== v) node.setAttribute(a, en);
+    });
+    origAttr.set(node, stored);
+    var w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    var n; while(n = w.nextNode()) translateNode(n);
+    if(node.querySelectorAll) node.querySelectorAll("*").forEach(function(el){
+      var st = origAttr.get(el) || {};
+      ATTRS.forEach(function(a){
+        var v = el.getAttribute && el.getAttribute(a);
+        if(v == null) return;
+        if(st[a] === undefined) st[a] = v;
+        else if(v !== st[a] && v !== trText(st[a])) st[a] = v;
+        var en = trText(st[a]);
+        if(en !== v) el.setAttribute(a, en);
+      });
+      origAttr.set(el, st);
+    });
+  }
+}
+function restoreNode(root){
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  var n;
+  while(n = w.nextNode()){
+    if(origText.has(n) && n.nodeValue !== origText.get(n)) n.nodeValue = origText.get(n);
+  }
+  if(root.querySelectorAll) root.querySelectorAll("*").forEach(function(el){
+    var st = origAttr.get(el);
+    if(!st) return;
+    ATTRS.forEach(function(a){
+      if(st[a] !== undefined && el.getAttribute(a) !== st[a]) el.setAttribute(a, st[a]);
+    });
+  });
+}
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dataset.lang = lang;
+  var btn = document.getElementById("langBtn");
+  if(btn){
+    btn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    btn.setAttribute("aria-label", lang === "en" ? "Cambiar a español" : "Switch to English");
+    btn.title = lang === "en" ? "Español" : "English";
+    var es = btn.querySelector(".lang-es"), en = btn.querySelector(".lang-en");
+    if(es) es.classList.toggle("on", lang === "es");
+    if(en) en.classList.toggle("on", lang === "en");
+  }
+  var metaDesc = document.querySelector('meta[name="description"]');
+  if(metaDesc){
+    if(!metaDesc.dataset.es) metaDesc.dataset.es = metaDesc.getAttribute("content") || "";
+    metaDesc.setAttribute("content", lang === "en"
+      ? "Fan-made Monster Hunter database: 310 monsters from 10 games with weaknesses, hitzones, loot and a piece-by-piece hunt plan (weapon, armor, decorations and charm) for the version you are going to hunt."
+      : metaDesc.dataset.es);
+  }
+  if(observer) observer.disconnect();
+  if(lang === "en"){
+    translateNode(document.body);
+    document.title = trText(document.title);
+  } else {
+    restoreNode(document.body);
+    if(document.title.indexOf("Monster Hunter Database") >= 0 && document.title !== "Monster Hunter Database")
+      document.title = document.title.replace("weakness, loot and hunt plan","debilidad, botín y plan de caza");
+  }
+  if(observer) observer.observe(document.body, {childList:true, subtree:true, characterData:true,
+    attributes:true, attributeFilter:ATTRS});
+  try{ window.localStorage.setItem(LANG_KEY, lang); }catch(e){}
+  try{
+    var params = new URLSearchParams(location.search);
+    if(lang === "en") params.set("lang","en"); else params.delete("lang");
+    var qs = params.toString();
+    history.replaceState(null,"",location.pathname + (qs ? "?" + qs : "") + location.hash);
+  }catch(e){}
+}
+window.__mhLang = function(){ return lang; };
+window.__mhEn = function(s){ return trText(s); };
+/* Textos que no pasan por el DOM: copiar al portapapeles y la tarjeta
+   como imagen (canvas) también salen en el idioma elegido. */
+try{
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    var origWrite = navigator.clipboard.writeText.bind(navigator.clipboard);
+    navigator.clipboard.writeText = function(text){
+      return origWrite(lang === "en" && typeof text === "string" ? trText(text) : text);
+    };
+  }
+}catch(e){}
+try{
+  var proto = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
+  if(proto && proto.fillText){
+    var origFill = proto.fillText;
+    proto.fillText = function(text){
+      var args = Array.prototype.slice.call(arguments);
+      if(lang === "en" && typeof text === "string") args[0] = trText(text);
+      return origFill.apply(this, args);
+    };
+  }
+}catch(e){}
+function initLang(){
+  var btn = document.getElementById("langBtn");
+  if(btn) btn.addEventListener("click", function(){
+    lang = lang === "en" ? "es" : "en";
+    applyLang();
+    /* Repintar lo que depende del idioma: orden por nombre y pestañas. */
+    if(typeof render === "function") render();
+    var dlg = document.getElementById("detail");
+    if(dlg && dlg.open && typeof renderDetail === "function" && window.__mhCurrentDetail){
+      var c = window.__mhCurrentDetail;
+      renderDetail(c.m, c.game, c.version);
+    }
+    if(lang === "en") translateNode(document.body);
+  });
+  if(window.MutationObserver){
+    observer = new MutationObserver(function(records){
+      if(lang !== "en") return;
+      observer.disconnect();
+      records.forEach(function(r){
+        if(r.type === "characterData") translateNode(r.target);
+        else if(r.type === "attributes") translateNode(r.target);
+        else r.addedNodes.forEach(function(n){ translateNode(n); });
+      });
+      /* El título de la ficha se pone por JS al abrirla. */
+      if(document.title) document.title = trText(document.title);
+      observer.observe(document.body, {childList:true, subtree:true, characterData:true,
+        attributes:true, attributeFilter:ATTRS});
+    });
+  }
+  applyLang();
+}
+initLang();
+})();
+
+</script>
+<script data-goatcounter="https://monsterhunterdatabase.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
 </html>
