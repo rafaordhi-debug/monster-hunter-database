@@ -6095,6 +6095,34 @@ html[data-theme="light"] .hero .offlinepill.ready{color:#33270f}
 @media(max-width:720px){
   html[data-theme] body .toolbar{flex-wrap:wrap}
 }
+/* Entrar con Google (Supabase): en la fila superior de la cabecera, a la
+   izquierda; el selector ES/EN y el tema quedan a la derecha como estaban.
+   Mismo aspecto oscuro que el selector de idioma para no romper el diseño
+   Wilds. En móvil la fila puede envolver: el estado de sincronización baja
+   a la siguiente línea antes que tapar el buscador. */
+html[data-theme] body .hero-top{flex-wrap:wrap}
+html[data-theme] .hero .authbox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+html[data-theme] .hero .authbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;
+  padding:8px 14px;border-radius:6px;background:rgba(7,16,23,.8);
+  border:2px solid rgba(170,200,215,.5);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+html[data-theme] .hero .authbtn:hover{border-color:#82d8ff;background:rgba(7,16,23,.92)}
+html[data-theme] .hero .authbtn:focus-visible{outline:3px solid #82d8ff;outline-offset:2px}
+html[data-theme] .hero .authbtn svg{width:18px;height:18px;flex:none}
+html[data-theme] .hero .authuser{display:inline-flex;align-items:center;min-height:46px;
+  max-width:190px;padding:8px 12px;border-radius:6px;background:rgba(7,16,23,.8);
+  border:2px solid rgba(170,200,215,.5);color:#fff;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme] .hero .authstatus{display:inline-flex;align-items:center;gap:6px;
+  font-size:.86rem;font-weight:600;color:#e8e2d2}
+html[data-theme] .hero .authstatus .dot{width:9px;height:9px;border-radius:50%;flex:none;background:#f0b45a}
+html[data-theme] .hero .authstatus.synced .dot{background:#58c98a}
+html[data-theme] .hero .authstatus.error{color:#ffb4a2}
+html[data-theme] .hero .authstatus.error .dot{background:#ff7a5c}
+html[data-theme] .hero .authbox [hidden]{display:none!important}
+@media(max-width:560px){
+  html[data-theme] .hero .authbtn{padding:8px 9px;font-size:.86rem;gap:6px}
+  html[data-theme] .hero .authuser{max-width:112px;padding:8px 9px;font-size:.92rem}
+}
 </style>
 </head>
 <body>
@@ -6106,6 +6134,12 @@ html[data-theme="light"] .hero .offlinepill.ready{color:#33270f}
       <div class="sign-shade" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-top">
+          <div class="authbox" id="authBox" data-no-i18n>
+            <button class="authbtn" id="authIn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.6 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span id="authInTxt">Entrar con Google</span></button>
+            <span class="authuser" id="authUser" hidden></span>
+            <button class="authbtn" id="authOut" type="button" hidden>Salir</button>
+            <span class="authstatus" id="authStatus" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="authStatusTxt"></span></span>
+          </div>
           <button class="langbtn" id="langBtn" type="button" data-no-i18n aria-pressed="false" aria-label="Switch to English" title="English"><span class="lang-es on">ES</span><span class="lang-en">EN</span></button>
           <button class="themebtn" id="themeBtn" type="button" aria-pressed="false" aria-label="Cambiar a la sabana de día" title="Sabana de día"><span id="themeIcon" aria-hidden="true">☀</span></button>
         </div>
@@ -6311,7 +6345,7 @@ html[data-theme="light"] .hero .offlinepill.ready{color:#33270f}
     <details class="panelbox fold" id="progFold" hidden>
       <summary><h2>Mi progreso</h2><span class="foldhint" id="progHint">World / Iceborne · rango maestro avanzado · RM 74 · katana</span></summary>
       <p class="sub">Pon tu juego y tus rangos y la web calcula tu nivel sola: ya no hay un desplegable «Tu punto» que pueda decir «rango bajo» con un 75 al lado. En Wilds y en los clásicos hay un solo número, tu rango de cazador (RC) —en los clásicos el rango G es ese mismo contador al llegar a cierto RC, y en Wilds aún no hay maestro ni G—; en World/Iceborne y Rise/Sunbreak son dos contadores separados, RC y rango maestro (RM), así que puedes ser RC 100 y RM 35 a la vez. Tu progreso no rebaja el plan: el equipo recomendado depende de la versión del monstruo (no es lo mismo un Rathalos de rango bajo que uno curtido), y tu nivel solo sirve de referencia y para tu siguiente objetivo. Si es tu primera vez viene precargado un punto de partida (Iceborne, RM 74 y katana, con el RC sin indicar); cámbialo aquí y todo se recalcula. Si venías de la versión anterior, tu número pasa a ser tu RC y, en World/Rise, tu RM inicial se estima desde tu punto anterior: revísalos y pon tus números reales. Tus cazados, favoritos y registro no se tocan.</p>
-      <p class="storagenote"><b>Se guarda solo en este navegador, sin cuenta ni login.</b> Tu progreso y tu registro se guardan automáticamente en este dispositivo y vuelven tal cual al entrar otra vez desde el mismo navegador. Si cambias de dispositivo o borras los datos del navegador se pierden, salvo que exportes una copia desde «Mi registro». Nada sale de tu navegador.<span class="storagestatus" id="progStorageStatus" role="status"></span></p>
+      <p class="storagenote"><b>Se guarda en este navegador y, si entras con Google, también en tu cuenta.</b> Tu progreso y tu registro se guardan automáticamente en este dispositivo y vuelven tal cual al entrar otra vez desde el mismo navegador. Sin sesión, si cambias de dispositivo o borras los datos del navegador se pierden, salvo que exportes una copia desde «Mi registro»; con sesión de Google, tu progreso se sincroniza entre tus dispositivos.<span class="storagestatus" id="progStorageStatus" role="status"></span></p>
       <div class="prow">
         <div class="field">
           <label for="progGame">Tu juego</label>
@@ -6339,7 +6373,7 @@ html[data-theme="light"] .hero .offlinepill.ready{color:#33270f}
     <details class="panelbox fold" id="logFold" hidden>
       <summary><h2>Mi registro y lista de farmeo</h2><span class="foldhint">favoritos, cazados y materiales</span></summary>
       <p class="sub">Marca favoritos, cazados y pendientes en cada tarjeta, apunta notas en la ficha y añade materiales a tu lista de farmeo desde el botín de cada monstruo o desde «Qué me falta para este plan» en cada plan de caza, donde puedes marcar lo que ya tienes. Cada vez que marcas un monstruo como «Cazado» suma una cacería con fecha a tus estadísticas; si lo cazas otra vez, desmárcalo y vuelve a marcarlo.</p>
-      <p class="storagenote"><b>Se guarda solo en este navegador, sin cuenta ni login.</b> Favoritos, cazados, notas, lista de farmeo, marcas «lo tengo» y tu progreso se guardan automáticamente en este dispositivo y vuelven tal cual al entrar otra vez desde el mismo navegador. Si cambias de dispositivo o borras los datos del navegador se pierden, salvo que exportes una copia. Nada sale de tu navegador.<span class="storagestatus" id="logStorageStatus" role="status"></span></p>
+      <p class="storagenote"><b>Se guarda en este navegador y, si entras con Google, también en tu cuenta.</b> Favoritos, cazados, notas, lista de farmeo, marcas «lo tengo» y tu progreso se guardan automáticamente en este dispositivo y vuelven tal cual al entrar otra vez desde el mismo navegador. Sin sesión, si cambias de dispositivo o borras los datos del navegador se pierden, salvo que exportes una copia; con sesión de Google, tu progreso se sincroniza entre tus dispositivos.<span class="storagestatus" id="logStorageStatus" role="status"></span></p>
       <div class="logcounts" id="logCounts"></div>
       <div id="logStats"></div>
       <div class="prow" style="grid-template-columns:1fr">
@@ -6399,6 +6433,7 @@ html[data-theme="light"] .hero .offlinepill.ready{color:#33270f}
   </div>
 </dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script>
 "use strict";
 /* ================= Datos =================
@@ -6975,6 +7010,9 @@ function paintStorageStatus(){
   });
 }
 function saveState(){
+  /* Con sesión de Google, cada guardado local programa también la subida
+     a la nube (con debounce); sin sesión no hace nada y todo sigue local. */
+  if(typeof scheduleCloudSync === "function") scheduleCloudSync();
   if(!storageOK){ paintStorageStatus(); return false; }
   try{
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(buildPayload()));
@@ -7011,6 +7049,7 @@ window.addEventListener("storage", function(e){
   renderLogPanel();
   render();
   paintStorageStatus();
+  if(typeof scheduleCloudSync === "function") scheduleCloudSync();
 });
 /* Refleja progreso/arma en todos los controles (tras restaurar, importar o borrar). */
 function syncProgressUI(){
@@ -9725,6 +9764,7 @@ function initPanel(){
     syncProgressUI();
     renderLogPanel(); render();
     paintStorageStatus();
+    if(typeof scheduleCloudSync === "function") scheduleCloudSync();
     $("logMsg").textContent = "Datos borrados de este navegador: progreso y registro han vuelto al punto de partida.";
     $("logClear").focus();
   });
@@ -12031,6 +12071,312 @@ render();
     openDetail(m);
   }catch(e){}
 })();
+
+/* ================= Entrar con Google + sincronización (Supabase) =================
+   Sin sesión, todo sigue como siempre: progreso y registro solo en
+   localStorage. Con sesión, al entrar se descarga la fila del usuario de la
+   tabla «progreso» y se fusiona con lo local sin perder datos (unión de
+   favoritos/cazados/registro/materiales, rangos el mayor, resto nube si
+   existe); después, cada guardado local sube el estado completo con
+   debounce. La tabla lleva RLS: cada usuario solo puede ver y tocar su
+   fila. Aquí solo va la clave publicable, pensada para el navegador; nunca
+   la service role ni el secreto de Google. Si Supabase o el CDN fallan, la
+   web sigue funcionando en local y el estado lo avisa sin bloquear nada. */
+var SUPABASE_URL = "https://bzkifhhhtmybhfkkdjwf.supabase.co";
+var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_gmHz7YNodtiHDOeUQs75kQ_YDjAfbtJ";
+var sbClient = null, sbUser = null, sbStatus = "idle";
+var sbSyncTimer = null, sbPushing = false, sbPushAgain = false, sbMergedFor = null;
+var sbPreserved = null; /* claves desconocidas de la nube: se conservan al resubir */
+
+function authLang(){
+  if(window.__mhLang) return window.__mhLang() === "en" ? "en" : "es";
+  try{
+    var q = new URLSearchParams(location.search).get("lang");
+    if(q === "en" || q === "es") return q;
+    if(window.localStorage.getItem("mh-lang") === "en") return "en";
+  }catch(e){}
+  return "es";
+}
+var AUTH_TXT = {
+  es:{ signIn:"Entrar con Google", signOut:"Salir", saving:"Guardando…",
+       synced:"Sincronizado", error:"Error de sincronización" },
+  en:{ signIn:"Sign in with Google", signOut:"Sign out", saving:"Saving…",
+       synced:"Synced", error:"Sync error" }
+};
+function paintAuth(){
+  var t = AUTH_TXT[authLang()];
+  var inBtn = $("authIn"), outBtn = $("authOut"), userEl = $("authUser"),
+      st = $("authStatus"), stTxt = $("authStatusTxt"), inTxt = $("authInTxt");
+  if(!inBtn) return;
+  if(inTxt) inTxt.textContent = t.signIn;
+  if(outBtn) outBtn.textContent = t.signOut;
+  var name = "";
+  if(sbUser){
+    var md = sbUser.user_metadata || {};
+    name = md.full_name || md.name || sbUser.email || "";
+  }
+  inBtn.hidden = !!sbUser;
+  if(outBtn) outBtn.hidden = !sbUser;
+  if(userEl){
+    userEl.hidden = !sbUser || !name;
+    userEl.textContent = name;
+    userEl.title = sbUser && sbUser.email ? sbUser.email : name;
+  }
+  if(st && stTxt){
+    var show = sbStatus === "saving" || sbStatus === "synced" || sbStatus === "error";
+    st.hidden = !show;
+    st.className = "authstatus " + sbStatus;
+    stTxt.textContent = show ? t[sbStatus] : "";
+  }
+}
+function setSyncStatus(s){ sbStatus = s; paintAuth(); }
+
+/* Normaliza un payload guardado (formato actual o antiguo de solo registro)
+   sin tocar el estado; devuelve null si no se reconoce nada. */
+function normalizePayload(data){
+  if(!data || typeof data !== "object" || Array.isArray(data)) return null;
+  var hasLog = !!(data.log && typeof data.log === "object" && !Array.isArray(data.log));
+  var hasProgress = !!(data.progress && typeof data.progress === "object" && !Array.isArray(data.progress));
+  var oldLog = !hasLog && !!(data.fav || data.status || data.notes || data.farm || data.have || data.hunts);
+  if(!hasLog && !hasProgress && !oldLog) return null;
+  return {
+    log: sanitizeLog(hasLog ? data.log : (oldLog ? data : {})),
+    progress: hasProgress ? sanitizeProgress(data.progress) : null,
+    weapon: hasProgress && data.progress.weapon != null
+      ? sanitizeWeapon(data.progress.weapon) : null
+  };
+}
+function mergeFlagObjs(a, b){
+  var out = {};
+  [a, b].forEach(function(o){
+    Object.keys(o || {}).forEach(function(k){ out[k] = 1; });
+  });
+  return out;
+}
+function mergeStatusObjs(cloud, local){
+  var out = {};
+  [local, cloud].forEach(function(o){
+    Object.keys(o || {}).forEach(function(k){
+      if(out[k] !== "cazado") out[k] = o[k]; /* cazado gana a pendiente */
+    });
+  });
+  return out;
+}
+function mergeNotesObjs(cloud, local){
+  var out = {};
+  Object.keys(local || {}).forEach(function(k){ out[k] = local[k]; });
+  Object.keys(cloud || {}).forEach(function(k){ out[k] = cloud[k]; });
+  return out;
+}
+function mergeFarmLists(cloud, local){
+  var byKey = {}, order = [];
+  [local || [], cloud || []].forEach(function(list){
+    list.forEach(function(f){
+      var key = f.monster + "|" + f.material + "|" + f.source;
+      if(!byKey[key]){
+        byKey[key] = { monster:f.monster, material:f.material, source:f.source,
+          qty:f.qty, done:!!f.done };
+        order.push(key);
+      }else{
+        byKey[key].qty = Math.max(byKey[key].qty, f.qty);
+        byKey[key].done = byKey[key].done || !!f.done;
+      }
+    });
+  });
+  return order.map(function(k){ return byKey[k]; });
+}
+function mergeHuntLists(cloud, local){
+  var seen = {}, out = [];
+  [local || [], cloud || []].forEach(function(list){
+    list.forEach(function(h){
+      var key = h.name + "|" + h.game + "|" + h.date;
+      if(!seen[key]){ seen[key] = 1; out.push(h); }
+    });
+  });
+  out.sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  return out.slice(-2000);
+}
+/* Fusión nube + local sin perder datos: unión de favoritos, cazados,
+   registro de cacerías, materiales («lo tengo» y farmeo) y notas; rangos,
+   el mayor; juego, modo y arma, los de la nube si existen. */
+function mergePayloads(cloudData, localData){
+  var cloud = normalizePayload(cloudData), local = normalizePayload(localData);
+  if(!cloud) return localData;
+  if(!local) return cloudData;
+  var mergedLog = {
+    fav: mergeFlagObjs(cloud.log.fav, local.log.fav),
+    status: mergeStatusObjs(cloud.log.status, local.log.status),
+    notes: mergeNotesObjs(cloud.log.notes, local.log.notes),
+    farm: mergeFarmLists(cloud.log.farm, local.log.farm),
+    have: mergeFlagObjs(cloud.log.have, local.log.have),
+    hunts: mergeHuntLists(cloud.log.hunts, local.log.hunts)
+  };
+  var progress;
+  if(cloud.progress){
+    progress = { enabled:cloud.progress.enabled, game:cloud.progress.game,
+      rc: local.progress ? Math.max(cloud.progress.rc, local.progress.rc) : cloud.progress.rc,
+      rm: local.progress ? Math.max(cloud.progress.rm, local.progress.rm) : cloud.progress.rm,
+      weapon: cloud.weapon != null ? cloud.weapon : local.weapon };
+  }else{
+    progress = { enabled:local.progress.enabled, game:local.progress.game,
+      rc:local.progress.rc, rm:local.progress.rm, weapon:local.weapon };
+  }
+  if(progress.weapon == null) progress.weapon = state.weapon;
+  return { version:STORAGE_VERSION, savedAt:new Date().toISOString(),
+    progress:progress, log:mergedLog };
+}
+/* Claves que esta versión no conoce (coronas, checklist u otros campos
+   futuros guardados en la nube) se conservan tal cual al volver a subir. */
+function preservedFromCloud(data){
+  var keep = { top:{}, log:{}, progress:{} };
+  if(!data || typeof data !== "object") return keep;
+  Object.keys(data).forEach(function(k){
+    if(["version", "savedAt", "progress", "log"].indexOf(k) < 0) keep.top[k] = data[k];
+  });
+  if(data.log && typeof data.log === "object" && !Array.isArray(data.log))
+    Object.keys(data.log).forEach(function(k){
+      if(["fav", "status", "notes", "farm", "have", "hunts"].indexOf(k) < 0)
+        keep.log[k] = data.log[k];
+    });
+  if(data.progress && typeof data.progress === "object" && !Array.isArray(data.progress))
+    Object.keys(data.progress).forEach(function(k){
+      if(["enabled", "game", "rc", "rm", "weapon"].indexOf(k) < 0)
+        keep.progress[k] = data.progress[k];
+    });
+  return keep;
+}
+function cloudDatos(){
+  var datos = buildPayload();
+  if(sbPreserved){
+    Object.keys(sbPreserved.top).forEach(function(k){ datos[k] = sbPreserved.top[k]; });
+    Object.keys(sbPreserved.log).forEach(function(k){ datos.log[k] = sbPreserved.log[k]; });
+    Object.keys(sbPreserved.progress).forEach(function(k){ datos.progress[k] = sbPreserved.progress[k]; });
+  }
+  return datos;
+}
+function scheduleCloudSync(){
+  if(!sbClient || !sbUser) return;
+  setSyncStatus("saving");
+  if(sbSyncTimer) clearTimeout(sbSyncTimer);
+  sbSyncTimer = setTimeout(function(){ sbSyncTimer = null; pushCloud(); }, 1200);
+}
+function pushCloud(){
+  if(!sbClient || !sbUser) return;
+  if(sbPushing){ sbPushAgain = true; return; }
+  sbPushing = true;
+  var row = { user_id:sbUser.id, datos:cloudDatos(),
+    actualizado_en:new Date().toISOString() };
+  sbClient.from("progreso").upsert(row, { onConflict:"user_id" }).then(function(res){
+    if(res && res.error && /actualizado_en/.test(res.error.message || "")){
+      /* Por si la tabla no tuviera esa columna: reintenta sin ella. */
+      delete row.actualizado_en;
+      return sbClient.from("progreso").upsert(row, { onConflict:"user_id" });
+    }
+    return res;
+  }).then(function(res){
+    sbPushing = false;
+    if(sbUser) setSyncStatus(res && res.error ? "error" : "synced");
+    if(sbPushAgain){ sbPushAgain = false; scheduleCloudSync(); }
+  }).catch(function(){
+    sbPushing = false;
+    if(sbUser) setSyncStatus("error");
+    if(sbPushAgain){ sbPushAgain = false; scheduleCloudSync(); }
+  });
+}
+function pullAndMerge(user){
+  if(!sbClient || !user || sbMergedFor === user.id) return;
+  sbMergedFor = user.id;
+  setSyncStatus("saving");
+  sbClient.from("progreso").select("datos").eq("user_id", user.id).maybeSingle()
+  .then(function(res){
+    if(!sbUser || sbUser.id !== user.id) return;
+    if(res && res.error){ sbMergedFor = null; setSyncStatus("error"); return; }
+    var cloud = res && res.data ? res.data.datos : null;
+    if(cloud && normalizePayload(cloud)){
+      sbPreserved = preservedFromCloud(cloud);
+      applyPayload(mergePayloads(cloud, buildPayload()));
+      saveState(); /* guarda lo fusionado en local y programa su subida */
+      syncProgressUI();
+      renderLogPanel();
+      render();
+      scheduleCloudSync();
+    }else{
+      scheduleCloudSync(); /* nube vacía: sube el progreso local */
+    }
+  }).catch(function(){
+    if(sbUser && sbUser.id === user.id){ sbMergedFor = null; setSyncStatus("error"); }
+  });
+}
+function cleanAuthHash(){
+  try{
+    if(/(access_token|refresh_token|error_description|error_code)=/.test(location.hash))
+      history.replaceState(null, "", location.pathname + location.search);
+  }catch(e){}
+}
+function onSession(session){
+  var user = session && session.user ? session.user : null;
+  if(user){
+    if(!sbUser || sbUser.id !== user.id){ sbPreserved = null; sbMergedFor = null; }
+    sbUser = user;
+    paintAuth();
+    cleanAuthHash();
+    /* Fuera del callback de auth: supabase-js desaconseja llamar a su API
+       dentro de onAuthStateChange. */
+    setTimeout(function(){ pullAndMerge(user); }, 0);
+  }else{
+    sbUser = null; sbMergedFor = null; sbPreserved = null;
+    if(sbSyncTimer){ clearTimeout(sbSyncTimer); sbSyncTimer = null; }
+    setSyncStatus("idle");
+  }
+}
+function initAuth(){
+  paintAuth();
+  var inBtn = $("authIn"), outBtn = $("authOut"), langBtn = $("langBtn");
+  if(langBtn) langBtn.addEventListener("click", function(){
+    setTimeout(paintAuth, 0); /* repinta tras el cambio ES/EN */
+  });
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "hidden" && sbSyncTimer){
+      clearTimeout(sbSyncTimer); sbSyncTimer = null; pushCloud();
+    }
+  });
+  if(inBtn) inBtn.addEventListener("click", function(){
+    if(!sbClient){ setSyncStatus("error"); return; }
+    setSyncStatus("saving");
+    /* redirectTo a la URL actual sin hash: funciona igual en GitHub Pages
+       y en cualquier otro alojamiento de esta misma página. */
+    sbClient.auth.signInWithOAuth({ provider:"google",
+      options:{ redirectTo:window.location.origin + window.location.pathname } })
+    .then(function(res){ if(res && res.error) setSyncStatus("error"); })
+    .catch(function(){ setSyncStatus("error"); });
+  });
+  if(outBtn) outBtn.addEventListener("click", function(){
+    /* Salir no borra el progreso local: sigue guardado en el navegador. */
+    if(!sbClient){ onSession(null); return; }
+    sbClient.auth.signOut()
+      .then(function(){ onSession(null); })
+      .catch(function(){ onSession(null); });
+  });
+  try{
+    if(/error_description=|error_code=/.test(location.hash)){
+      setSyncStatus("error"); /* vuelta de Google con error */
+      cleanAuthHash();
+    }
+  }catch(e){}
+  if(typeof supabase === "undefined" || !supabase.createClient){
+    /* Sin la librería (primera visita sin conexión, CDN caído) la web sigue
+       en local como siempre; el botón avisa si se toca. */
+    return;
+  }
+  try{
+    sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  }catch(e){ sbClient = null; return; }
+  sbClient.auth.onAuthStateChange(function(event, session){ onSession(session); });
+  sbClient.auth.getSession().then(function(res){
+    if(res && res.data && res.data.session) onSession(res.data.session);
+  }).catch(function(){});
+}
+initAuth();
 </script>
 
 <script>
@@ -12205,7 +12551,7 @@ render();
       /* La página y los iconos, a la caché principal (sin contarlos). */
       return caches.open("mh-core-v2").then(function(c){
         return Promise.all(["index.html", "assets/icon-192.png",
-          "assets/icon-192.png"].map(function(u){
+          "assets/icon-512.png"].map(function(u){
             return c.add(u).catch(function(){});
           }));
       }).catch(function(){});
@@ -12412,7 +12758,7 @@ var EXACT = {
 "Apoya en Ko-fi":"Support on Ko-fi","Modo reto: adivina el monstruo":"Challenge mode: guess the monster",
 "Siguiente":"Next","Objetivo de caza":"Hunt target","Completado":"Completed",
 "Cambiar pestaña":"Switch tab","Toca fuera de la imagen para cerrar":"Tap outside the image to close",
-"Panel":"Panel","Se guarda solo en este navegador, sin cuenta ni login.":"Saved only in this browser, no account or login.",
+"Panel":"Panel","Se guarda en este navegador y, si entras con Google, también en tu cuenta.":"Saved in this browser and, if you sign in with Google, in your account too.",
 "Tu juego":"Your game","Rango de cazador (RC)":"Hunter Rank (HR)","0 si aún no lo sabes.":"0 if you don't know it yet.",
 "Rango maestro (RM)":"Master Rank (MR)",
 "Solo World/Iceborne y Rise/Sunbreak. 0 si aún no tienes rango maestro.":"World/Iceborne and Rise/Sunbreak only. 0 if you have no Master Rank yet.",
@@ -12495,6 +12841,8 @@ var EXACT = {
 "PLAN DE CAZA":"HUNT PLAN","Proyecto fan no oficial · Monster Hunter Database":"Unofficial fan project · Monster Hunter Database"
 };
 var PHRASES = [
+["Sin sesión, si cambias de dispositivo o borras los datos del navegador se pierden, salvo que exportes una copia desde «Mi registro»; con sesión de Google, tu progreso se sincroniza entre tus dispositivos.","If you are not signed in and you switch devices or clear your browser data, it is lost unless you export a copy from \u201cMy log\u201d; signed in with Google, your progress syncs across your devices."],
+["Sin sesión, si cambias de dispositivo o borras los datos del navegador se pierden, salvo que exportes una copia; con sesión de Google, tu progreso se sincroniza entre tus dispositivos.","If you are not signed in and you switch devices or clear your browser data, it is lost unless you export a copy; signed in with Google, your progress syncs across your devices."],
 ["plan de caza","hunt plan"],["Plan de caza","Hunt plan"],["PLAN DE CAZA","HUNT PLAN"],
 ["versión que vas a cazar","version you are going to hunt"],["Versión que vas a cazar","Version you are going to hunt"],
 ["cazar en","hunt in"],["Cazar en","Hunt in"],["tu siguiente objetivo","your next target"],
